@@ -1,0 +1,285 @@
+{
+ "note": "Drafts the checker rejected in the first recorded run (2026-12-06, claude-sonnet-5-5). The 2026-11-02 and 2026-10-26 drafts were rejected partly or only because the checker read \"GA4\" as a number; source names are allowed since.",
+ "drafts": [
+  {
+   "week_start": "2026-09-14",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "checker_at_the_time": [
+    "two",
+    "two"
+   ],
+   "draft": {
+    "subject": "Steady week: sales flat, two wholesale deals lost",
+    "headline": "Sales held steady, but no wholesale deals were won and two were lost, so spend time this week on the {pipeline.open.count} open deals worth {pipeline.open.value} a year.",
+    "watch": [],
+    "sections": [
+     {
+      "heading": "Sales",
+      "sentences": [
+       "Net sales were {sales.net} on {sales.orders} orders, and net sales slipped {sales.net.vs_base} against the 4-week average.",
+       "Average order value fell {sales.aov.vs_base} to {sales.aov}, so order count is carrying the week rather than basket size.",
+       "Refunds were small at {refunds.amount}, and the one refunded order included {refunds.top_product.name}."
+      ]
+     },
+     {
+      "heading": "Subscriptions",
+      "sentences": [
+       "MRR ended the week at {subs.mrr} across {subs.active} active subscriptions, up {subs.mrr.change_4w} over four weeks.",
+       "New signups were {subs.new}, down {subs.new.vs_base} against the 4-week average, while cancellations rose {subs.canceled.vs_base} to {subs.canceled}.",
+       "Weekly churn was {subs.churn_rate}, which is worth watching if signups keep softening."
+      ]
+     },
+     {
+      "heading": "Wholesale",
+      "sentences": [
+       "No deals were won this week and {deals.lost.count} were lost, leaving {pipeline.open.count} open deals.",
+       "Nothing sits at proposal stage, so there is no near-term close to count on.",
+       "No open deals are stalled past the {deals.stall_threshold} threshold."
+      ]
+     },
+     {
+      "heading": "Traffic",
+      "sentences": [
+       "Sessions were {traffic.sessions}, down {traffic.sessions.vs_base} against the 4-week average.",
+       "Conversion edged up to {traffic.conversion} from {traffic.conversion.base}, which is why orders still came in ahead of average."
+      ]
+     },
+     {
+      "heading": "Cash",
+      "sentences": [
+       "Money in was {cash.in} against {cash.out} going out.",
+       "The bank balance closed the week at {cash.balance}."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week_start": "2026-09-21",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "checker_at_the_time": [
+    "doubled"
+   ],
+   "draft": {
+    "subject": "Sales up strongly, but subscription cancellations doubled-plus",
+    "headline": "Net sales beat the 4-week average, but cancellations outpaced new subscriptions, so look into why subscribers are leaving.",
+    "watch": [],
+    "sections": [
+     {
+      "heading": "Sales",
+      "sentences": [
+       "Net sales rose {sales.net.vs_base} against the 4-week average, to {sales.net}, on {sales.orders} orders.",
+       "Average order value climbed {sales.aov.vs_base} to {sales.aov}, which drove most of the gain since order count rose only {sales.orders.vs_base}.",
+       "Refunds were {refunds.amount} this week, down from a usual {refunds.amount.base}."
+      ]
+     },
+     {
+      "heading": "Subscriptions",
+      "sentences": [
+       "Canceled subscriptions rose {subs.canceled.vs_base} above the 4-week average, reaching {subs.canceled}, while new sign-ups fell {subs.new.vs_base} to {subs.new}.",
+       "Weekly churn was {subs.churn_rate} and active subscriptions ended at {subs.active}.",
+       "MRR stands at {subs.mrr}, up {subs.mrr.change_4w} over four weeks, so the base is still growing but the trend this week is the wrong way."
+      ]
+     },
+     {
+      "heading": "Wholesale",
+      "sentences": [
+       "There are {pipeline.open.count} open deals worth {pipeline.open.value} a year, and {deals.stalled.count} are stalled.",
+       "No deals were won or lost this week; the one at proposal stage is worth {pipeline.proposal.value} a year and is the next to push."
+      ]
+     },
+     {
+      "heading": "Traffic",
+      "sentences": [
+       "Sessions came to {traffic.sessions}, up {traffic.sessions.vs_base} on the 4-week average.",
+       "Orders per session held at {traffic.conversion}, so the sales gain came from order size rather than a shift in conversion."
+      ]
+     },
+     {
+      "heading": "Cash",
+      "sentences": [
+       "Money in was {cash.in} against {cash.out} going out, a small net outflow for the week.",
+       "The bank balance ended the week at {cash.balance}."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week_start": "2026-10-19",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "checker_at_the_time": [
+    "two"
+   ],
+   "draft": {
+    "subject": "Net sales up {sales.net.vs_base} and a hotel account won",
+    "headline": "Close out the {deals.won.1.name} onboarding and push the two proposals now that sales and traffic are running ahead of average.",
+    "watch": [],
+    "sections": [
+     {
+      "heading": "Sales",
+      "sentences": [
+       "Net sales rose {sales.net.vs_base} against the 4-week average to {sales.net}, on {sales.orders} orders.",
+       "Refunds were {refunds.amount} against a usual {refunds.amount.base}, which explains why net sales grew faster than product sales did.",
+       "Average order value held steady at {sales.aov}."
+      ]
+     },
+     {
+      "heading": "Subscriptions",
+      "sentences": [
+       "MRR ended the week at {subs.mrr}, up {subs.mrr.change_4w} over the last four weeks.",
+       "New sign-ups slipped {subs.new.vs_base} below average, but cancellations fell {subs.canceled.vs_base} against average, so weekly churn stayed low at {subs.churn_rate}."
+      ]
+     },
+     {
+      "heading": "Wholesale",
+      "sentences": [
+       "{deals.won.1.name} closed, adding {deals.won.value} in annual value.",
+       "The open pipeline is worth {pipeline.open.value}, and the proposal stage holds {pipeline.proposal.value} of that.",
+       "No deals have stalled."
+      ]
+     },
+     {
+      "heading": "Traffic",
+      "sentences": [
+       "Sessions rose {traffic.sessions.vs_base} against the 4-week average to {traffic.sessions}.",
+       "Orders per session held at {traffic.conversion}, so the extra sales came from more visitors rather than better conversion."
+      ]
+     },
+     {
+      "heading": "Cash",
+      "sentences": [
+       "Money in was {cash.in} against {cash.out} going out.",
+       "The bank balance closed the week at {cash.balance}."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week_start": "2026-10-26",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "checker_at_the_time": [
+    "4",
+    "halved",
+    "4",
+    "4"
+   ],
+   "draft": {
+    "subject": "Sessions halved but orders rose: check GA4 tracking",
+    "headline": "Check your GA4 tracking first, because sessions fell {traffic.sessions.vs_base} while orders and net sales both climbed.",
+    "watch": [
+     {
+      "anomaly_id": "anomaly.tracking",
+      "sentence": "Website sessions fell to {traffic.sessions} while orders rose to {sales.orders}, so orders per session jumped to {traffic.conversion} from {traffic.conversion.base}, which points to a tracking problem rather than lost demand.",
+      "action": "Open GA4 today, confirm the tag fired on every page including checkout, and check for a theme, consent banner or plugin change made last week."
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Sales",
+      "sentences": [
+       "Net sales came in at {sales.net}, up {sales.net.vs_base} against the 4-week average, on {sales.orders} orders.",
+       "There were no refunds this week, against an average of {refunds.amount.base} in the usual week, which explains part of the gap between product sales growth and net sales growth.",
+       "Average order value held steady at {sales.aov}."
+      ]
+     },
+     {
+      "heading": "Subscriptions",
+      "sentences": [
+       "New subscriptions fell {subs.new.vs_base} against the average, to {subs.new}, while {subs.canceled} canceled, so growth was flat.",
+       "MRR ended the week at {subs.mrr} across {subs.active} active subscriptions, and weekly churn was {subs.churn_rate}."
+      ]
+     },
+     {
+      "heading": "Wholesale",
+      "sentences": [
+       "No deals were won this week and {deals.lost.count} was lost, leaving {pipeline.open.count} open deals worth {pipeline.open.value} a year.",
+       "The {pipeline.proposal.count} deals at proposal stage hold {pipeline.proposal.value} of that, so those are the ones to push toward a close. None are stalled."
+      ]
+     },
+     {
+      "heading": "Traffic",
+      "sentences": [
+       "Sessions are well below normal, but with orders up this looks like a measurement gap, so treat the traffic numbers as unreliable until the tag is checked."
+      ]
+     },
+     {
+      "heading": "Cash",
+      "sentences": [
+       "Money in was {cash.in} against {cash.out} going out, leaving a bank balance of {cash.balance}."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week_start": "2026-11-02",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "checker_at_the_time": [
+    "4",
+    "4",
+    "4"
+   ],
+   "draft": {
+    "subject": "Co-op deal stalled and website traffic data looks off",
+    "headline": "Nudge Blue Ridge Food Co-op on the stalled proposal and check GA4 tracking before trusting this week's traffic numbers.",
+    "watch": [
+     {
+      "anomaly_id": "anomaly.stalled.18273641007",
+      "sentence": "{deal.18273641007.name} has sat at {deal.18273641007.stage} since {deal.18273641007.stage_since}, which is {deal.18273641007.days_in_stage} without a stage change, and it carries {deal.18273641007.amount} a year.",
+      "action": "Call your contact at the co-op this week, ask what is blocking a decision, and offer a tasting or a revised proposal."
+     },
+     {
+      "anomaly_id": "anomaly.tracking",
+      "sentence": "Sessions fell {traffic.sessions.vs_base} to {traffic.sessions}, yet orders rose {sales.orders.vs_base} to {sales.orders}, so orders per session jumped to {traffic.conversion} from {traffic.conversion.base}, which points to a tracking gap rather than lost demand.",
+      "action": "Check that the GA4 tag is firing on every page and the checkout, and look for site or consent banner changes made last week."
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Sales",
+      "sentences": [
+       "Net sales came in at {sales.net} on {sales.orders} orders, slightly lower than the 4-week average, as net sales fell {sales.net.vs_base}.",
+       "Average order value fell {sales.aov.vs_base} to {sales.aov}, so customers are buying smaller baskets even though order count is up.",
+       "Refunds were unusually light at {refunds.amount}, which helped hold net sales close to normal."
+      ]
+     },
+     {
+      "heading": "Subscriptions",
+      "sentences": [
+       "MRR ended the week at {subs.mrr} across {subs.active} active subscriptions, up {subs.mrr.change_4w} over four weeks.",
+       "New signups were {subs.new} against {subs.canceled} cancellations, and weekly churn stayed at {subs.churn_rate}."
+      ]
+     },
+     {
+      "heading": "Wholesale",
+      "sentences": [
+       "You won {deals.won.1.name}, worth {deals.won.value} a year.",
+       "The open pipeline is {pipeline.open.value} across {pipeline.open.count} deals, and the Co-op deal makes up a large share of it."
+      ]
+     },
+     {
+      "heading": "Traffic",
+      "sentences": [
+       "GA4 shows sessions well below normal while Shopify orders held steady, so treat the traffic figures as unreliable until tracking is checked.",
+       "Do not make marketing decisions off this week's conversion rate."
+      ]
+     },
+     {
+      "heading": "Cash",
+      "sentences": [
+       "Money in was {cash.in} against {cash.out} going out, leaving a small surplus for the week.",
+       "The bank balance ended at {cash.balance}."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

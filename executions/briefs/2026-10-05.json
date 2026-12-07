@@ -3,52 +3,54 @@
   "status": "claude",
   "model": "claude-sonnet-5-5",
   "attempts": 1,
-  "subject": "Quiet week: sales steady, new subscriptions well ahead",
+  "subject": "Quiet week: sales flat, subscription signups strong",
   "input_tokens": 4209,
-  "output_tokens": 605,
-  "cost_usd": 0.014468,
-  "generated_at": "2026-12-07T01:03:46.456Z",
+  "output_tokens": 594,
+  "cost_usd": 0.014358,
+  "generated_at": "2026-12-07T01:11:56.498Z",
   "drafts": [
     {
       "attempt": 1,
       "ok": true,
       "draft": {
-        "subject": "Quiet week: sales steady, new subscriptions well ahead",
-        "headline": "Nothing needs fixing this week, so use the jump in new subscriptions to decide whether to push the subscription offer harder.",
+        "subject": "Quiet week: sales flat, subscription signups strong",
+        "headline": "Nothing needs fixing this week, so use the {subs.new} new subscriptions as a cue to find out what drove them and repeat it.",
         "watch": [],
         "sections": [
           {
             "heading": "Sales",
             "sentences": [
-              "Net sales came in at {sales.net} across {sales.orders} orders, and fell {sales.net.vs_base} against the 4-week average.",
-              "Orders rose {sales.orders.vs_base}, but average order value fell {sales.aov.vs_base} to {sales.aov}, so more small baskets offset the extra volume.",
-              "Refunds were minor at {refunds.amount}, with {refunds.top_product.name} on the one refunded order."
+              "Net sales were {sales.net} on {sales.orders} orders, down {sales.net.vs_base} against the 4-week average.",
+              "Orders rose {sales.orders.vs_base}, but average order value fell {sales.aov.vs_base} to {sales.aov}, which is why revenue did not follow.",
+              "Refunds were small at {refunds.amount}, and the {refunds.top_product.name} was on the one refunded order."
             ]
           },
           {
             "heading": "Subscriptions",
             "sentences": [
-              "New subscriptions reached {subs.new}, up {subs.new.vs_base} on the 4-week average, against only {subs.canceled} cancellation.",
-              "Active subscriptions stand at {subs.active} and MRR is {subs.mrr}, up {subs.mrr.change_4w} over four weeks."
+              "New subscriptions were up {subs.new.vs_base} against the 4-week average, while cancellations fell {subs.canceled.vs_base}.",
+              "That leaves {subs.active} active subscriptions and MRR at {subs.mrr}, with weekly churn at {subs.churn_rate}."
             ]
           },
           {
             "heading": "Wholesale",
             "sentences": [
               "There are {pipeline.open.count} open deals worth {pipeline.open.value} a year, and none are stalled.",
-              "The deal at proposal stage is worth {pipeline.proposal.value} annually and is the one to close next. No deals were won or lost this week."
+              "The deal at proposal stage is worth {pipeline.proposal.value} a year, and no deals were won or lost this week."
             ]
           },
           {
             "heading": "Traffic",
             "sentences": [
-              "Sessions rose {traffic.sessions.vs_base} to {traffic.sessions}, and the share of sessions that ordered held at {traffic.conversion}, in line with its recent average."
+              "Sessions rose {traffic.sessions.vs_base} to {traffic.sessions}.",
+              "Orders per session held at {traffic.conversion}, so the extra visitors converted at the usual rate."
             ]
           },
           {
             "heading": "Cash",
             "sentences": [
-              "Money in was {cash.in} against {cash.out} going out, leaving a bank balance of {cash.balance}."
+              "Money in was {cash.in} against {cash.out} out.",
+              "The bank balance closed the week at {cash.balance}."
             ]
           }
         ]
@@ -80,7 +82,7 @@
       "value": 130,
       "unit": "count",
       "source": "Shopify orders",
-      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> orders with created_at in the week"
+      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> orders with created_at in the week"
     },
     {
       "id": "sales.orders.base",
@@ -88,7 +90,7 @@
       "value": 123.5,
       "unit": "count",
       "source": "Shopify orders",
-      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> orders with created_at in the week"
+      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> orders with created_at in the week"
     },
     {
       "id": "sales.orders.vs_base",
@@ -104,7 +106,7 @@
       "value": 4950.9,
       "unit": "usd",
       "source": "Shopify orders",
-      "query": "sum(total_price - shipping) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> orders with created_at in the week"
+      "query": "sum(total_price - shipping) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> orders with created_at in the week"
     },
     {
       "id": "sales.gross.base",
@@ -112,7 +114,7 @@
       "value": 5002.05,
       "unit": "usd",
       "source": "Shopify orders",
-      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: sum(total_price - shipping) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> orders with created_at in the week"
+      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: sum(total_price - shipping) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> orders with created_at in the week"
     },
     {
       "id": "sales.gross.vs_base",
@@ -128,7 +130,7 @@
       "value": 23.5,
       "unit": "usd",
       "source": "Shopify orders",
-      "query": "sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week"
+      "query": "sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.amount.base",
@@ -136,7 +138,7 @@
       "value": 29.7,
       "unit": "usd",
       "source": "Shopify orders",
-      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week"
+      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.amount.vs_base",
@@ -152,7 +154,7 @@
       "value": 1,
       "unit": "count",
       "source": "Shopify orders",
-      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week"
+      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.count.base",
@@ -160,7 +162,7 @@
       "value": 0.75,
       "unit": "count",
       "source": "Shopify orders",
-      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week"
+      "query": "mean of the 4 weeks 2026-09-07 to 2026-10-04 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.count.vs_base",
@@ -232,7 +234,7 @@
       "value": "Hearthside House Blend",
       "unit": "text",
       "source": "Shopify orders",
-      "query": "line_items.title most common among GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week"
+      "query": "line_items.title most common among GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.top_product.count",
@@ -240,7 +242,7 @@
       "value": 1,
       "unit": "count",
       "source": "Shopify orders",
-      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week with a line item titled refunds.top_product.name"
+      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week with a line item titled refunds.top_product.name"
     },
     {
       "id": "subs.mrr",
@@ -467,6 +469,6 @@
       "query": "Balance on the last line dated on or before the last day of the week"
     }
   ],
-  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 5–11\n\nNothing needs fixing this week, so use the jump in new subscriptions to decide whether to push the subscription offer harder.\n\nSALES\nNet sales came in at $4,927 across 130 orders, and fell 0.9% against the 4-week average.\nOrders rose 5.3%, but average order value fell 6.0% to $38.08, so more small baskets offset the extra volume.\nRefunds were minor at $24, with Hearthside House Blend on the one refunded order.\n\nSUBSCRIPTIONS\nNew subscriptions reached 11, up 144% on the 4-week average, against only 1 cancellation.\nActive subscriptions stand at 226 and MRR is $6,919, up $490 over four weeks.\n\nWHOLESALE\nThere are 5 open deals worth $44,400 a year, and none are stalled.\nThe deal at proposal stage is worth $16,800 annually and is the one to close next. No deals were won or lost this week.\n\nTRAFFIC\nSessions rose 4.8% to 4,933, and the share of sessions that ordered held at 2.6%, in line with its recent average.\n\nCASH\nMoney in was $7,686 against $6,912 going out, leaving a bank balance of $14,862.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $4,927 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 0.9% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 130 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 5.3% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $6,919 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-10-12T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[6] MRR change over the last 4 weeks: $490 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $44,400 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 4,933 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-07..2026-10-11, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 4.8% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $14,862 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $7,686 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-07-13..2026-10-11\n[13] Money out: $6,912 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-07-13..2026-10-11\n[14] Average order value, change against the 4-week average: 6.0% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[15] Average order value: $38.08 (Shopify orders) sales.gross / sales.orders\n[16] Refunds: $24 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z -> refunds[] with created_at in the week\n[17] New subscriptions: 11 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[18] New subscriptions, change against the 4-week average: 144% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[19] Canceled subscriptions: 1 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[20] Active subscriptions at the end of the week: 226 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[21] Annual value at proposal stage: $16,800 (HubSpot deals) sum(amount) of open deals at contractsent\n[22] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude and passed the number check on the first draft.",
-  "slack": "*Weekly brief · Oct 5–11*\nNothing needs fixing this week, so use the jump in new subscriptions to decide whether to push the subscription offer harder.\n\nNet sales: $4,927 · Orders: 130 · Subscription MRR at the end of the week: $6,919 · Website sessions: 4,933 · Bank balance at the end of the week: $14,862"
+  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 5–11\n\nNothing needs fixing this week, so use the 11 new subscriptions as a cue to find out what drove them and repeat it.\n\nSALES\nNet sales were $4,927 on 130 orders, down 0.9% against the 4-week average.\nOrders rose 5.3%, but average order value fell 6.0% to $38.08, which is why revenue did not follow.\nRefunds were small at $24, and the Hearthside House Blend was on the one refunded order.\n\nSUBSCRIPTIONS\nNew subscriptions were up 144% against the 4-week average, while cancellations fell 69%.\nThat leaves 226 active subscriptions and MRR at $6,919, with weekly churn at 0.5%.\n\nWHOLESALE\nThere are 5 open deals worth $44,400 a year, and none are stalled.\nThe deal at proposal stage is worth $16,800 a year, and no deals were won or lost this week.\n\nTRAFFIC\nSessions rose 4.8% to 4,933.\nOrders per session held at 2.6%, so the extra visitors converted at the usual rate.\n\nCASH\nMoney in was $7,686 against $6,912 out.\nThe bank balance closed the week at $14,862.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $4,927 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 0.9% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 130 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 5.3% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $6,919 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-10-12T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[6] MRR change over the last 4 weeks: $490 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $44,400 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 4,933 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-07..2026-10-11, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 4.8% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $14,862 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $7,686 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-07-13..2026-10-11\n[13] Money out: $6,912 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-07-13..2026-10-11\n[14] New subscriptions: 11 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[15] Average order value, change against the 4-week average: 6.0% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[16] Average order value: $38.08 (Shopify orders) sales.gross / sales.orders\n[17] Refunds: $24 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-07T04:00:00.000Z&created_at_max=2026-10-12T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[18] New subscriptions, change against the 4-week average: 144% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[19] Canceled subscriptions, change against the 4-week average: 69% (Stripe subscriptions) (subs.canceled - subs.canceled.base) / subs.canceled.base\n[20] Active subscriptions at the end of the week: 226 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1791777599\n[21] Weekly churn: 0.5% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[22] Annual value at proposal stage: $16,800 (HubSpot deals) sum(amount) of open deals at contractsent\n[23] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude and passed the number check on the first draft.",
+  "slack": "*Weekly brief · Oct 5–11*\nNothing needs fixing this week, so use the 11 new subscriptions as a cue to find out what drove them and repeat it.\n\nNet sales: $4,927 · Orders: 130 · Subscription MRR at the end of the week: $6,919 · Website sessions: 4,933 · Bank balance at the end of the week: $14,862"
 }

@@ -26,20 +26,28 @@ export function createStandins({ dataDir = path.join(root, 'data') } = {}) {
   const ga = JSON.parse(read('ga4-sessions.json'));
   const bankCsv = read('bank-statement.csv');
   const slack = [];
+  const cursors = new Map(); // page_info -> the filtered list it pages through
 
   const lastChange = o => Math.max(Date.parse(o.updated_at), ...o.refunds.map(r => Date.parse(r.created_at)));
 
   return {
     slack,
     shopifyOrders(q) {
+      // Like Shopify: a page_info cursor may only travel with limit and fields.
+      if (q.get('page_info') && [...q.keys()].some(k => !['page_info', 'limit', 'fields'].includes(k))) {
+        throw Object.assign(new Error('page_info cannot be combined with other filters'), { status: 400 });
+      }
       const min = q.get('updated_at_min') ? Date.parse(q.get('updated_at_min')) : -Infinity;
       const max = q.get('updated_at_max') ? Date.parse(q.get('updated_at_max')) : Infinity;
       const createdMax = q.get('created_at_max') ? Date.parse(q.get('created_at_max')) : Infinity;
+      const sinceId = Number(q.get('since_id') ?? 0);
       const limit = Math.min(Number(q.get('limit') ?? 50), 250);
-      const offset = q.get('page_info') ? Number(Buffer.from(q.get('page_info'), 'base64url').toString()) : 0;
-      const all = orders.filter(o => { const t = lastChange(o); return t >= min && t <= max && Date.parse(o.created_at) <= createdMax; });
+      let all = cursors.get(q.get('page_info'));
+      if (!all) all = orders.filter(o => { const t = lastChange(o); return t >= min && t <= max && Date.parse(o.created_at) <= createdMax && o.id > sinceId; }).sort((a, b) => a.id - b.id);
+      const offset = q.get('page_info') ? Number(q.get('page_info').split('.')[1]) : 0;
       const page = all.slice(offset, offset + limit);
-      const next = offset + limit < all.length ? Buffer.from(String(offset + limit)).toString('base64url') : null;
+      let next = null;
+      if (offset + limit < all.length) { next = `c${cursors.size}.${offset + limit}`; cursors.set(next, all); }
       return { body: { orders: page }, next };
     },
     stripeSubscriptions(q) {

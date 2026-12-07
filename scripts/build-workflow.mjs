@@ -26,8 +26,6 @@ function modules(...wanted) {
   wanted.forEach(visit);
   return ORDER.filter(n => need.has(n)).map(n => `// ---- src/${n}.js (inlined by scripts/build-workflow.mjs)\n${SRC[n]}`).join('\n\n');
 }
-const code = (mods, glue) => `${glue.trim()}\n\n${mods.length ? modules(...mods) : ''}`.trim();
-// Code nodes evaluate top to bottom, so the glue goes first only as a comment header; real order below.
 const codeNode = (mods, header, glue) => `${header.trim()}\n\n${mods.length ? modules(...mods) + '\n\n' : ''}// ---- this node\n${glue.trim()}`;
 
 // ---------------------------------------------------------------- nodes
@@ -100,13 +98,14 @@ return [{ json: { week_start: row.week_start, subject: row.subject, html: row.ht
 const H = (name, value) => ({ name, value });
 const http = (name, position, p, extra = {}) => add(name, 'n8n-nodes-base.httpRequest', 4.2, position, p, { executeOnce: true, retryOnFail: true, maxTries: 3, waitBetweenTries: 2000, ...extra });
 const due = `$('Who is due now?').first().json`;
+// Shopify's page_info cursor cannot be combined with filters, and n8n re-sends the node's query parameters on
+// every page, so the pages are walked with since_id instead (a filter, so it combines with the others).
 http('Shopify orders', [1560, 40], {
   url: `={{ ${env('SHOPIFY_API_BASE')} }}/admin/api/2025-10/orders.json`,
-  sendQuery: true, queryParameters: { parameters: [H('status', 'any'), H('limit', '250'), H('updated_at_min', `={{ ${due}.fetch.updated_at_min }}`), H('created_at_max', `={{ ${due}.fetch.created_at_max }}`)] },
+  sendQuery: true, queryParameters: { parameters: [H('status', 'any'), H('limit', '250'), H('updated_at_min', `={{ ${due}.fetch.updated_at_min }}`), H('created_at_max', `={{ ${due}.fetch.created_at_max }}`), H('since_id', '0')] },
   sendHeaders: true, headerParameters: { parameters: [H('X-Shopify-Access-Token', `={{ ${env('SHOPIFY_ADMIN_TOKEN')} }}`)] },
   options: {
-    response: { response: { fullResponse: false } },
-    pagination: { pagination: { paginationMode: 'responseContainsNextURL', nextURL: '={{ ($response.headers.link || "").match(/<([^>]+)>;\\s*rel="next"/)?.[1] }}', paginationCompleteWhen: 'other', completeExpression: '={{ !/rel="next"/.test($response.headers.link || "") }}', limitPagesFetched: true, maxRequests: 40 } },
+    pagination: { pagination: { paginationMode: 'updateAParameterInEachRequest', parameters: { parameters: [{ type: 'qs', name: 'since_id', value: '={{ $response.body.orders.at(-1)?.id }}' }] }, paginationCompleteWhen: 'other', completeExpression: '={{ $response.body.orders.length < 250 }}', limitPagesFetched: true, maxRequests: 40 } },
   },
 });
 http('Stripe subscriptions', [1780, 40], {
@@ -146,7 +145,7 @@ const table = __facts.buildFacts({
   ga4: pages('GA4 sessions')[0],
   bankCsv: pages('Bank statement')[0].csv,
   requests: {
-    shopify: \`GET /admin/api/2025-10/orders.json?status=any&updated_at_min=\${f.updated_at_min}&created_at_max=\${f.created_at_max}\`,
+    shopify: \`GET /admin/api/2025-10/orders.json?status=any&updated_at_min=\${f.updated_at_min}&created_at_max=\${f.created_at_max}&since_id=…\`,
     stripe: \`GET /v1/subscriptions?status=all&created[lte]=\${f.created_lte}\`,
     hubspot: 'GET /crm/v3/objects/deals?propertiesWithHistory=dealstage',
     ga4: \`POST runReport dateRanges \${f.from_date}..\${f.to_date}, dimensions date + sessionDefaultChannelGroup, metric sessions\`,
@@ -256,12 +255,23 @@ link('Plain template', 'Render');
 link('Render', 'Archive'); link('Render', 'Post to Slack'); link('Render', 'One email per recipient');
 link('One email per recipient', 'Send the brief'); link('Send the brief', 'Delivery log');
 
+// ---------------------------------------------------------------- layout (three rows and a delivery column)
+const POS = {
+  'Every hour': [0, -80], 'Run for a given time': [0, 100], Clock: [220, 0], Recipients: [420, 0], 'Who is due now?': [620, 0],
+  'Anyone due?': [820, 0], 'Nobody due this hour': [1040, 160], 'Already written?': [1040, -20], 'Written already?': [1240, -20],
+  'Use the archived brief': [1760, -20],
+  'Shopify orders': [220, 420], 'Stripe subscriptions': [420, 420], 'HubSpot deals': [620, 420], 'GA4 sessions': [820, 420], 'Bank statement': [1020, 420], 'Build facts': [1240, 420],
+  Prompt: [220, 820], 'Claude writes the brief': [420, 820], 'Check numbers': [620, 820], 'Passed?': [820, 820], 'Try again?': [1020, 980], 'Plain template': [1240, 980], Render: [1440, 820],
+  Archive: [1760, 640], 'Post to Slack': [1760, 820], 'One email per recipient': [1760, 1000], 'Send the brief': [1960, 1000], 'Delivery log': [2160, 1000],
+};
+for (const n of nodes) if (POS[n.name]) n.position = POS[n.name];
+
 // ---------------------------------------------------------------- sticky notes
 const note = (name, position, width, height, content, color = 7) => add(name, 'n8n-nodes-base.stickyNote', 1, position, { content, width, height, color });
-note('1 · When', [-60, -140], 1080, 520, '## 1 · Who is due this hour?\nThe schedule fires hourly. Each reader gets the brief at **07:00 Monday in their own timezone**, DST included. The brief is written once a week, at the first reader\'s 07:00; later readers get the archived copy.');
-note('2 · Facts', [1060, -140], 1720, 520, '## 2 · Facts first\nShopify orders, Stripe subscriptions, HubSpot deals, GA4 sessions and the bank CSV for the week and the 4 weeks before. **Build facts** computes every number in code, each with an id, unit, source and query, and flags anomalies.');
-note('3 · Write', [2800, -140], 1340, 600, '## 3 · Claude cites, code checks\nClaude (`claude-sonnet-5-5`) writes sentences that cite `{fact.id}` and never types a number. **Check numbers** rejects any typed number, unknown fact, wrong-way change or missed anomaly. One retry, then the plain template.', 4);
-note('4 · Deliver', [4160, -300], 900, 760, '## 4 · Deliver and archive\nThe HTML email with a footnote for every number (SMTP), a Slack-shaped post, the archive row and a delivery log line per reader.');
+note('1 · When', [-80, -220], 1500, 500, '## 1 · Who is due this hour?\nThe schedule fires hourly. Each reader gets the brief at **07:00 Monday in their own timezone**, across DST changes. It is written once a week, at the first reader\'s 07:00; later readers get the archived copy.');
+note('2 · Facts', [140, 300], 1280, 300, '## 2 · Facts first\nThe week and the 4 weeks before from Shopify, Stripe, HubSpot, GA4 and the bank CSV. **Build facts** computes every number in code (id, unit, source, query) and flags anomalies.');
+note('3 · Write', [140, 660], 1420, 500, '## 3 · Claude cites, code checks\nClaude writes `{fact.id}` where a number goes and never types one. **Check numbers** rejects typed numbers, unknown facts, wrong-way changes and missed anomalies. One retry, then the plain template.', 4);
+note('4 · Deliver', [1620, -220], 720, 1380, '## 4 · Deliver and archive\nThe HTML email with a footnote for every number (SMTP), a Slack-shaped post, the archive row, and a delivery log line per reader.');
 
 const workflow = {
   name: 'Hearthwood · Weekly brief',

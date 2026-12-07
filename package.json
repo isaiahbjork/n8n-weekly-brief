@@ -7,7 +7,7 @@
   "private": true,
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "sample-data": "node scripts/make-sample-data.mjs",
     "standins": "node standins/server.mjs",
     "build": "node scripts/build-workflow.mjs",
