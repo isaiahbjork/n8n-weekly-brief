@@ -3,60 +3,60 @@
   "status": "claude",
   "model": "claude-sonnet-5-5",
   "attempts": 1,
-  "subject": "Refunds spiked this week, mostly on Kenya Nyeri Gatomboya AA",
-  "input_tokens": 4283,
-  "output_tokens": 758,
-  "cost_usd": 0.016146,
-  "generated_at": "2026-12-07T01:23:40.148Z",
+  "subject": "Refunds spiked on Kenya Nyeri Gatomboya AA, cutting net sales",
+  "input_tokens": 4304,
+  "output_tokens": 787,
+  "cost_usd": 0.016478,
+  "generated_at": "2026-12-07T01:49:03.065Z",
   "drafts": [
     {
       "attempt": 1,
       "ok": true,
       "draft": {
-        "subject": "Refunds spiked this week, mostly on Kenya Nyeri Gatomboya AA",
-        "headline": "Find out what went wrong with Kenya Nyeri Gatomboya AA today, because refunds ate a large share of an otherwise strong sales week.",
+        "subject": "Refunds spiked on Kenya Nyeri Gatomboya AA, cutting net sales",
+        "headline": "Look into the {refunds.top_product.name} lot today, because refunds of {refunds.amount} pulled net sales down {sales.net.vs_base} against the 4-week average.",
         "watch": [
           {
             "anomaly_id": "anomaly.refunds",
-            "sentence": "{refunds.count} orders were refunded for {refunds.amount}, against a 4-week average of {refunds.count.base} refunded order, and {refunds.top_product.count} of them included {refunds.top_product.name}.",
-            "action": "Check the Kenya Nyeri Gatomboya AA lot for a roast, packaging or shipping problem, read the refund reasons, and pause the listing if the cause is still active."
+            "sentence": "{refunds.count} orders were refunded, against a 4-week average of {refunds.count.base}, for {refunds.amount} in total, and {refunds.top_product.count} of those orders included {refunds.top_product.name}.",
+            "action": "Pull the refunded orders for {refunds.top_product.name}, find the shared reason (roast date, packaging or a shipping problem), and email affected customers before more refund requests arrive."
           }
         ],
         "sections": [
           {
             "heading": "Sales",
             "sentences": [
-              "Orders rose {sales.orders.vs_base} and product sales rose {sales.gross.vs_base} against the 4-week average.",
-              "Refunds took the gain away: net sales fell {sales.net.vs_base} against the 4-week average to {sales.net}.",
-              "Refunds equal {refunds.rate} of product sales, so the Kenya issue is the main thing to fix this week."
+              "Orders rose {sales.orders.vs_base} and product sales rose {sales.gross.vs_base} against the 4-week average, so demand was healthy.",
+              "Refunds took {refunds.rate} of product sales, so net sales fell to {sales.net} against a 4-week average of {sales.net.base}.",
+              "Average order value slipped {sales.aov.vs_base} to {sales.aov}."
             ]
           },
           {
             "heading": "Subscriptions",
             "sentences": [
-              "MRR ended the week at {subs.mrr}, up {subs.mrr.change_4w} over four weeks.",
-              "New subscriptions were {subs.new} against {subs.canceled} cancellations, and weekly churn was {subs.churn_rate}."
+              "MRR ended the week at {subs.mrr}, up {subs.mrr.change_4w} over the last 4 weeks.",
+              "New subscriptions ran in line with the 4-week average and cancellations dipped slightly, leaving weekly churn at {subs.churn_rate}."
             ]
           },
           {
             "heading": "Wholesale",
             "sentences": [
-              "{pipeline.open.count} deals are open, worth {pipeline.open.value} a year, and {pipeline.proposal.value} of that sits at proposal stage.",
-              "No deals were won or lost this week and none are stalled, so the next gain comes from closing the proposals."
+              "There are {pipeline.open.count} open deals worth {pipeline.open.value} a year, with {pipeline.proposal.value} of that at proposal stage.",
+              "No deals were won or lost this week, and none are stalled past the {deals.stall_threshold} threshold."
             ]
           },
           {
             "heading": "Traffic",
             "sentences": [
               "Website sessions rose {traffic.sessions.vs_base} against the 4-week average.",
-              "Orders per session held at {traffic.conversion}, so the extra orders came from more visitors rather than better conversion."
+              "Orders per session held at {traffic.conversion}, so the extra traffic converted as usual."
             ]
           },
           {
             "heading": "Cash",
             "sentences": [
-              "Money in was {cash.in} and money out was {cash.out}.",
-              "The bank balance ended the week at {cash.balance}."
+              "Money in was {cash.in} against {cash.out} out.",
+              "The bank balance closed the week at {cash.balance}, which is enough to cover the refund hit."
             ]
           }
         ]
@@ -274,7 +274,7 @@
       "id": "subs.mrr.change_4w",
       "label": "MRR change over the last 4 weeks",
       "value": 396,
-      "unit": "usd",
+      "unit": "usd_change",
       "source": "Stripe subscriptions",
       "query": "subs.mrr minus MRR at the end of the week 4 weeks earlier"
     },
@@ -487,6 +487,6 @@
       "query": "Balance on the last line dated on or before the last day of the week"
     }
   ],
-  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 12–18\n\nFind out what went wrong with Kenya Nyeri Gatomboya AA today, because refunds ate a large share of an otherwise strong sales week.\n\nNEEDS ATTENTION\n- 29 orders were refunded for $1,314, against a 4-week average of 1 refunded order, and 26 of them included Kenya Nyeri Gatomboya AA. Next: Check the Kenya Nyeri Gatomboya AA lot for a roast, packaging or shipping problem, read the refund reasons, and pause the listing if the cause is still active.\n\nSALES\nOrders rose 11% and product sales rose 8.5% against the 4-week average.\nRefunds took the gain away: net sales fell 17% against the 4-week average to $4,125.\nRefunds equal 24.2% of product sales, so the Kenya issue is the main thing to fix this week.\n\nSUBSCRIPTIONS\nMRR ended the week at $6,978, up $396 over four weeks.\nNew subscriptions were 6 against 3 cancellations, and weekly churn was 1.3%.\n\nWHOLESALE\n5 deals are open, worth $44,400 a year, and $37,200 of that sits at proposal stage.\nNo deals were won or lost this week and none are stalled, so the next gain comes from closing the proposals.\n\nTRAFFIC\nWebsite sessions rose 14% against the 4-week average.\nOrders per session held at 2.6%, so the extra orders came from more visitors rather than better conversion.\n\nCASH\nMoney in was $6,564 and money out was $5,066.\nThe bank balance ended the week at $16,360.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $4,125 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 17% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 141 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 11% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $6,978 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-10-19T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1792382399\n[6] MRR change over the last 4 weeks: $396 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $44,400 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 5,520 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-14..2026-10-18, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 14% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $16,360 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $6,564 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-07-20..2026-10-18\n[13] Money out: $5,066 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-07-20..2026-10-18\n[14] Refunded orders: 29 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[15] Refunds: $1,314 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[16] Refunded orders, 4-week average: 1 (Shopify orders) mean of the 4 weeks 2026-09-14 to 2026-10-11 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[17] Refunded orders that included that product: 26 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week with a line item titled refunds.top_product.name\n[18] Product sales, change against the 4-week average: 8.5% (Shopify orders) (sales.gross - sales.gross.base) / sales.gross.base\n[19] Refunds as a share of product sales: 24.2% (Shopify orders) refunds.amount / sales.gross\n[20] New subscriptions: 6 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1792382399\n[21] Canceled subscriptions: 3 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1792382399\n[22] Weekly churn: 1.3% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[23] Annual value at proposal stage: $37,200 (HubSpot deals) sum(amount) of open deals at contractsent\n[24] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude and passed the number check on the first draft.",
-  "slack": "*Weekly brief · Oct 12–18*\nFind out what went wrong with Kenya Nyeri Gatomboya AA today, because refunds ate a large share of an otherwise strong sales week.\n\n*Needs attention*\n• 29 orders were refunded for $1,314, against a 4-week average of 1 refunded order, and 26 of them included Kenya Nyeri Gatomboya AA. _Next: Check the Kenya Nyeri Gatomboya AA lot for a roast, packaging or shipping problem, read the refund reasons, and pause the listing if the cause is still active._\n\nNet sales: $4,125 · Orders: 141 · Subscription MRR at the end of the week: $6,978 · Website sessions: 5,520 · Bank balance at the end of the week: $16,360"
+  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 12–18\n\nLook into the Kenya Nyeri Gatomboya AA lot today, because refunds of $1,314 pulled net sales down 17% against the 4-week average.\n\nNEEDS ATTENTION\n- 29 orders were refunded, against a 4-week average of 1, for $1,314 in total, and 26 of those orders included Kenya Nyeri Gatomboya AA. Next: Pull the refunded orders for Kenya Nyeri Gatomboya AA, find the shared reason (roast date, packaging or a shipping problem), and email affected customers before more refund requests arrive.\n\nSALES\nOrders rose 11% and product sales rose 8.5% against the 4-week average, so demand was healthy.\nRefunds took 24.2% of product sales, so net sales fell to $4,125 against a 4-week average of $4,996.\nAverage order value slipped 2.2% to $38.58.\n\nSUBSCRIPTIONS\nMRR ended the week at $6,978, up $396 over the last 4 weeks.\nNew subscriptions ran in line with the 4-week average and cancellations dipped slightly, leaving weekly churn at 1.3%.\n\nWHOLESALE\nThere are 5 open deals worth $44,400 a year, with $37,200 of that at proposal stage.\nNo deals were won or lost this week, and none are stalled past the 21 days threshold.\n\nTRAFFIC\nWebsite sessions rose 14% against the 4-week average.\nOrders per session held at 2.6%, so the extra traffic converted as usual.\n\nCASH\nMoney in was $6,564 against $5,066 out.\nThe bank balance closed the week at $16,360, which is enough to cover the refund hit.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Refunds: $1,314 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[2] Net sales, change against the 4-week average: 17% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Net sales: $4,125 (Shopify orders) sales.gross - refunds.amount\n[4] Orders: 141 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[5] Orders, change against the 4-week average: 11% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[6] Subscription MRR at the end of the week: $6,978 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-10-19T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1792382399\n[7] MRR change over the last 4 weeks: $396 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[8] Open pipeline, annual value: $44,400 (HubSpot deals) sum(amount) of those deals\n[9] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[10] Website sessions: 5,520 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-14..2026-10-18, dimensions date + sessionDefaultChannelGroup, metric sessions\n[11] Website sessions, change against the 4-week average: 14% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[12] Bank balance at the end of the week: $16,360 (Bank statement) Balance on the last line dated on or before the last day of the week\n[13] Money in: $6,564 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-07-20..2026-10-18\n[14] Money out: $5,066 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-07-20..2026-10-18\n[15] Refunded orders: 29 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[16] Refunded orders, 4-week average: 1 (Shopify orders) mean of the 4 weeks 2026-09-14 to 2026-10-11 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[17] Refunded orders that included that product: 26 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-14T04:00:00.000Z&created_at_max=2026-10-19T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week with a line item titled refunds.top_product.name\n[18] Product sales, change against the 4-week average: 8.5% (Shopify orders) (sales.gross - sales.gross.base) / sales.gross.base\n[19] Refunds as a share of product sales: 24.2% (Shopify orders) refunds.amount / sales.gross\n[20] Net sales, 4-week average: $4,996 (Shopify orders) mean of the 4 weeks 2026-09-14 to 2026-10-11 of: sales.gross - refunds.amount\n[21] Average order value, change against the 4-week average: 2.2% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[22] Average order value: $38.58 (Shopify orders) sales.gross / sales.orders\n[23] Weekly churn: 1.3% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[24] Annual value at proposal stage: $37,200 (HubSpot deals) sum(amount) of open deals at contractsent\n[25] Days without a stage change before a deal counts as stalled: 21 days (Report settings) STALL_DAYS in src/facts.js\n[26] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude and passed the number check on the first draft.",
+  "slack": "*Weekly brief · Oct 12–18*\nLook into the Kenya Nyeri Gatomboya AA lot today, because refunds of $1,314 pulled net sales down 17% against the 4-week average.\n\n*Needs attention*\n• 29 orders were refunded, against a 4-week average of 1, for $1,314 in total, and 26 of those orders included Kenya Nyeri Gatomboya AA. _Next: Pull the refunded orders for Kenya Nyeri Gatomboya AA, find the shared reason (roast date, packaging or a shipping problem), and email affected customers before more refund requests arrive._\n\nNet sales: $4,125 · Orders: 141 · Subscription MRR at the end of the week: $6,978 · Website sessions: 5,520 · Bank balance at the end of the week: $16,360"
 }

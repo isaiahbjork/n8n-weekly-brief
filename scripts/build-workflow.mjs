@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { BUSINESS } from '../src/config.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const uuid = name => { const h = crypto.createHash('sha1').update('weekly-brief:' + name).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`; };
 
 // ---------------------------------------------------------------- module inlining
-const ORDER = ['time', 'format', 'facts', 'checker', 'prompt', 'template', 'render'];
+const ORDER = ['config', 'time', 'format', 'facts', 'checker', 'audit', 'prompt', 'template', 'render'];
 const DEPS = {};
 const SRC = {};
 for (const name of ORDER) {
@@ -38,7 +39,7 @@ const link = (from, to, fromOutput = 0, toInput = 0) => {
   connections[from].main[fromOutput].push({ node: to, type: 'main', index: toInput });
 };
 const env = name => `$env.${name}`;
-const BIZ_TZ = 'America/New_York';
+const BIZ_TZ = BUSINESS.timezone;
 const dt = name => ({ __rl: true, mode: 'name', value: name });
 const column = (id, type = 'string') => ({ id, displayName: id, required: false, defaultMatch: false, display: true, type, readOnly: false, removed: false });
 const ifNode = (name, position, left, op = { type: 'boolean', operation: 'true', singleValue: true }) => add(name, 'n8n-nodes-base.if', 2.2, position, {
@@ -49,27 +50,43 @@ const ifNode = (name, position, left, op = { type: 'boolean', operation: 'true',
 // 1 · when
 add('Every hour', 'n8n-nodes-base.scheduleTrigger', 1.2, [0, 0], { rule: { interval: [{ field: 'cronExpression', expression: '0 * * * *' }] } });
 add('Run for a given time', 'n8n-nodes-base.webhook', 2.1, [0, 200], { httpMethod: 'POST', path: 'weekly-brief/run', responseMode: 'lastNode', responseData: 'firstEntryJson', options: {} }, { webhookId: uuid('webhook') });
-add('Clock', 'n8n-nodes-base.code', 2, [240, 100], { jsCode: codeNode([], `// The time this run acts for. The hourly schedule uses the real clock. "Run for a given time" re-runs a past
-// hour (a missed Monday, a backfill, the recorded weeks) and needs the BRIEF_RUN_TOKEN header.`, `
+add('Clock', 'n8n-nodes-base.code', 2, [240, 100], { jsCode: codeNode(['time'], `// The time this run acts for, and the business week it reports on. The hourly schedule uses the real clock.
+// "Run for a given time" re-runs a past hour (a missed Monday, a backfill, the recorded weeks) and needs the
+// BRIEF_RUN_TOKEN header.`, `
+const BUSINESS_TZ = $env.BUSINESS_TZ || '${BIZ_TZ}';
 const j = $input.first().json;
+let now, trigger;
 if (j.body !== undefined || j.headers !== undefined) {
   const token = $env.BRIEF_RUN_TOKEN;
   if (!token || j.headers?.['x-brief-token'] !== token) throw new Error('Run for a given time: missing or wrong x-brief-token header');
-  const now = Date.parse(j.body?.now);
+  now = Date.parse(j.body?.now);
   if (!Number.isFinite(now)) throw new Error('Run for a given time: body.now must be an ISO timestamp, e.g. 2026-10-19T11:00:00Z');
-  return [{ json: { now: new Date(now).toISOString(), trigger: 'run for a given time' } }];
+  trigger = 'run for a given time';
+} else {
+  now = Date.parse(j.timestamp ?? new Date().toISOString());
+  trigger = 'hourly schedule';
 }
-return [{ json: { now: new Date(j.timestamp ?? Date.now()).toISOString(), trigger: 'hourly schedule' } }];`) });
+const weekStart = __time.lastCompleteWeekStart(now, BUSINESS_TZ);
+return [{ json: { now: new Date(now).toISOString(), trigger, week_start: weekStart, previous_week_start: __time.addDays(weekStart, -7) } }];`) });
 add('Recipients', 'n8n-nodes-base.dataTable', 1.1, [460, 100], { resource: 'row', operation: 'get', dataTableId: dt('brief_recipients'), returnAll: true }, { alwaysOutputData: true });
-add('Who is due now?', 'n8n-nodes-base.code', 2, [680, 100], { jsCode: codeNode(['time'], `// Each recipient gets the brief at 07:00 on Monday in their own timezone. The schedule fires every hour, so
-// each recipient matches exactly one firing a week, across DST changes. The week is the business's last
-// complete week (Monday 00:00 to Monday 00:00, ${BIZ_TZ}).`, `
+add('Delivered this week', 'n8n-nodes-base.dataTable', 1.1, [560, 0], {
+  resource: 'row', operation: 'get', dataTableId: dt('brief_deliveries'),
+  // this week and the one before: a reader east of the business can still be on the previous week
+  matchType: 'anyCondition',
+  filters: { conditions: [{ keyName: 'week_start', condition: 'eq', keyValue: "={{ $('Clock').first().json.week_start }}" }, { keyName: 'week_start', condition: 'eq', keyValue: "={{ $('Clock').first().json.previous_week_start }}" }] }, returnAll: true,
+}, { alwaysOutputData: true, executeOnce: true });
+add('Who is due now?', 'n8n-nodes-base.code', 2, [680, 100], { jsCode: codeNode(['time'], `// Each reader gets the brief at 07:00 Monday in their own timezone. The schedule fires every hour; a reader is
+// due from 07:00 their Monday until the delivery log has them, so a missed hour catches up and nothing repeats.
+// The week is the business's last complete week (Monday 00:00 to Monday 00:00, ${BIZ_TZ}).`, `
 const BUSINESS_TZ = $env.BUSINESS_TZ || '${BIZ_TZ}';
 const now = Date.parse($('Clock').first().json.now);
-const recipients = $input.all().map(i => i.json).filter(r => r.email && r.timezone);
-const due = __time.dueRecipients(now, recipients, { businessTz: BUSINESS_TZ, weekday: 1, hour: 7 });
-if (!due.length) return [{ json: { due: false, now: new Date(now).toISOString() } }];
-const weekStart = due[0].week_start;
+const recipients = $('Recipients').all().map(i => i.json).filter(r => r.email && r.timezone);
+const delivered = $input.all().map(i => i.json).filter(d => d.email && d.week_start);
+const all = __time.dueRecipients(now, recipients, { businessTz: BUSINESS_TZ, weekday: 1, hour: 7, delivered });
+if (!all.length) return [{ json: { due: false, now: new Date(now).toISOString(), already_delivered: delivered.length } }];
+// One week per run: if catch-ups put readers on different weeks, the earliest goes now and the rest next hour.
+const weekStart = all.map(r => r.week_start).sort()[0];
+const due = all.filter(r => r.week_start === weekStart);
 const from = __time.addDays(weekStart, -28);               // the 4 weeks before, for the baseline
 const weekEnd = __time.zonedToUtc(__time.parseDate(__time.addDays(weekStart, 7)), BUSINESS_TZ);
 const fromUtc = __time.zonedToUtc(__time.parseDate(from), BUSINESS_TZ);
@@ -137,6 +154,11 @@ add('Build facts', 'n8n-nodes-base.code', 2, [2660, 40], { jsCode: codeNode(['fa
 const due = $('Who is due now?').first().json;
 const pages = name => $(name).all().map(i => i.json);
 const f = due.fetch;
+// The HTTP nodes stop at a page cap. A cap reached with more to fetch would undercount, so fail loudly instead.
+const [shop, stripe, hub] = ['Shopify orders', 'Stripe subscriptions', 'HubSpot deals'].map(pages);
+if (shop.length >= 40 && (shop.at(-1).orders ?? []).length === 250) throw new Error('Shopify orders: page cap reached with more to fetch; raise maxRequests');
+if (stripe.at(-1)?.has_more) throw new Error('Stripe subscriptions: page cap reached with more to fetch; raise maxRequests');
+if (hub.at(-1)?.paging?.next) throw new Error('HubSpot deals: page cap reached with more to fetch; raise maxRequests');
 const table = __facts.buildFacts({
   weekStart: due.week_start, tz: due.business_tz,
   orders: pages('Shopify orders').flatMap(p => p.orders ?? []),
@@ -185,12 +207,16 @@ const { request, ...rest } = s;
 return [{ json: { ...rest, last_draft: draft, last_check: check, attempts } }];`) });
 ifNode('Passed?', [3540, 40], '={{ $json.last_check.ok }}');
 ifNode('Try again?', [3760, 220], '={{ $json.attempt < 2 }}');
-add('Plain template', 'n8n-nodes-base.code', 2, [3980, 220], { jsCode: codeNode(['template'], `// Two rejected drafts (or the API is down): send the plain template, which cites facts only.`, `
+add('Plain template', 'n8n-nodes-base.code', 2, [3980, 220], { jsCode: codeNode(['template', 'checker'], `// Two rejected drafts (or the API is down): the plain template, which cites facts only. It goes through the
+// same checker; if even that fails, the brief is the headline and the numbers in the tiles.`, `
 const base = $('Build facts').first().json;
 const j = $input.first().json;
 const attempts = j.attempts ?? [];
 const apiError = j.error ? (j.error.message ?? String(j.error)) : null;
-return [{ json: { ...base, attempts, api_error: apiError, last_draft: __template.plainDraft(base), template: true } }];`) });
+let draft = __template.plainDraft(base);
+const check = __checker.checkDraft(draft, base);
+if (!check.ok) draft = { subject: 'Weekly brief: week of {week.start}', headline: 'This week\\'s numbers are below; the written summary could not be checked.', watch: [], sections: [] };
+return [{ json: { ...base, attempts, api_error: apiError, last_draft: draft, template: true, template_check: check.violations } }];`) });
 add('Render', 'n8n-nodes-base.code', 2, [4200, 40], { jsCode: codeNode(['render'], `// Every number in the email is written here from the facts table and links to a footnote with its query.`, `
 const s = $input.first().json;
 const status = s.template ? 'plain_template' : s.attempts.length > 1 ? 'claude_after_retry' : 'claude';
@@ -226,10 +252,10 @@ const when = local => { const [, m, d] = local.slice(0, 10).split('-').map(Numbe
 return b.recipients.map(r => ({ json: {
   week_start: b.week_start, to: \`\${r.name} <\${r.email}>\`, email: r.email, name: r.name, timezone: r.timezone, local_time: r.local_time,
   subject: b.subject, text: b.text, from_archive: !!b.from_archive,
-  html: b.html.replace('<!--RECIPIENT-->', \` · for \${r.name}, Monday \${when(r.local_time)}, 07:00 \${r.timezone.split('/').pop().replace(/_/g, ' ')} time\`),
+  html: b.html.replace('<!--RECIPIENT-->', \` · for \${r.name}, Monday \${when(r.local_time)}, \${r.local_time.slice(11)} \${r.timezone.split('/').pop().replace(/_/g, ' ')} time\`),
 } }));`) });
 add('Send the brief', 'n8n-nodes-base.emailSend', 2.1, [4640, 260], {
-  fromEmail: '={{ $env.BRIEF_FROM || "Hearthwood Weekly Brief <brief@hearthwood.example>" }}', toEmail: '={{ $json.to }}', subject: '={{ $json.subject }}',
+  fromEmail: `={{ $env.BRIEF_FROM || ${JSON.stringify(BUSINESS.sender)} }}`, toEmail: '={{ $json.to }}', subject: '={{ $json.subject }}',
   emailFormat: 'both', text: '={{ $json.text }}', html: '={{ $json.html }}', options: { appendAttribution: false },
 }, { retryOnFail: true, maxTries: 3, waitBetweenTries: 3000 });
 const LOG_COLS = [['week_start'], ['email'], ['timezone'], ['local_time'], ['sent_at'], ['from_archive', 'boolean']];
@@ -241,7 +267,7 @@ add('Delivery log', 'n8n-nodes-base.dataTable', 1.1, [4860, 260], {
 
 // ---------------------------------------------------------------- wiring
 link('Every hour', 'Clock'); link('Run for a given time', 'Clock');
-link('Clock', 'Recipients'); link('Recipients', 'Who is due now?'); link('Who is due now?', 'Anyone due?');
+link('Clock', 'Recipients'); link('Recipients', 'Delivered this week'); link('Delivered this week', 'Who is due now?'); link('Who is due now?', 'Anyone due?');
 link('Anyone due?', 'Already written?', 0); link('Anyone due?', 'Nobody due this hour', 1);
 link('Already written?', 'Written already?');
 link('Written already?', 'Use the archived brief', 0); link('Written already?', 'Shopify orders', 1);
@@ -259,8 +285,8 @@ link('One email per recipient', 'Send the brief'); link('Send the brief', 'Deliv
 
 // ---------------------------------------------------------------- layout (three rows and a delivery column)
 const POS = {
-  'Every hour': [0, -80], 'Run for a given time': [0, 100], Clock: [220, 0], Recipients: [420, 0], 'Who is due now?': [620, 0],
-  'Anyone due?': [820, 0], 'Nobody due this hour': [1040, 160], 'Already written?': [1040, -20], 'Written already?': [1240, -20],
+  'Every hour': [0, -80], 'Run for a given time': [0, 100], Clock: [200, 0], Recipients: [380, 0], 'Delivered this week': [560, 0], 'Who is due now?': [740, 0],
+  'Anyone due?': [920, 0], 'Nobody due this hour': [1100, 160], 'Already written?': [1100, -20], 'Written already?': [1280, -20],
   'Use the archived brief': [1760, -20],
   'Shopify orders': [220, 420], 'Stripe subscriptions': [420, 420], 'HubSpot deals': [620, 420], 'GA4 sessions': [820, 420], 'Bank statement': [1020, 420], 'Build facts': [1240, 420],
   Prompt: [220, 820], 'Claude writes the brief': [420, 820], 'Check numbers': [620, 820], 'Passed?': [820, 820], 'Try again?': [1020, 980], 'Plain template': [1240, 980], Render: [1440, 820],
@@ -282,6 +308,56 @@ const workflow = {
   pinData: {},
   meta: { templateCredsSetupCompleted: true },
 };
-fs.mkdirSync(path.join(root, 'workflows'), { recursive: true });
-fs.writeFileSync(path.join(root, 'workflows', 'weekly-brief.json'), JSON.stringify(workflow, null, 2) + '\n');
-console.log(`workflows/weekly-brief.json: ${nodes.filter(n => n.type !== 'n8n-nodes-base.stickyNote').length} nodes, ${nodes.filter(n => n.type === 'n8n-nodes-base.stickyNote').length} notes`);
+
+// ---------------------------------------------------------------- the error workflow (set as the main one's)
+const errorWorkflow = {
+  name: 'Hearthwood · Weekly brief alerts',
+  nodes: [
+    { id: uuid('err-trigger'), name: 'When the brief fails', type: 'n8n-nodes-base.errorTrigger', typeVersion: 1, position: [0, 0], parameters: {} },
+    { id: uuid('err-describe'), name: 'Describe the failure', type: 'n8n-nodes-base.code', typeVersion: 2, position: [220, 0], parameters: { jsCode: `const e = $input.first().json;
+const node = e.execution?.lastNodeExecuted ?? 'unknown node';
+const message = e.execution?.error?.message ?? 'no message';
+return [{ json: { text: \`*Weekly brief failed* at "\${node}": \${message}\\nExecution \${e.execution?.id ?? '?'}: \${e.execution?.url ?? ''}\\nReaders not yet in the delivery log are retried at the next hourly run.\` } }];` } },
+    { id: uuid('err-slack'), name: 'Alert in Slack', type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: [440, 0], retryOnFail: true, maxTries: 3, waitBetweenTries: 3000,
+      parameters: { method: 'POST', url: `={{ ${env('SLACK_WEBHOOK_URL')} }}`, sendBody: true, specifyBody: 'json', jsonBody: '={{ JSON.stringify({ text: $json.text }) }}', options: {} } },
+  ],
+  connections: { 'When the brief fails': { main: [[{ node: 'Describe the failure', type: 'main', index: 0 }]] }, 'Describe the failure': { main: [[{ node: 'Alert in Slack', type: 'main', index: 0 }]] } },
+  settings: { executionOrder: 'v1' }, pinData: {},
+};
+
+// ---------------------------------------------------------------- the evaluation workflow (n8n Evaluations)
+const evalNodes = [
+  { id: uuid('ev-trigger'), name: 'When fetching a dataset row', type: 'n8n-nodes-base.evaluationTrigger', typeVersion: 4.7, position: [0, 0], parameters: { source: 'dataTable', dataTableId: dt('brief_eval_weeks') } },
+  { id: uuid('ev-archive'), name: 'Archived brief', type: 'n8n-nodes-base.dataTable', typeVersion: 1.1, position: [220, 0], parameters: { resource: 'row', operation: 'get', dataTableId: dt('weekly_briefs'), matchType: 'allConditions', filters: { conditions: [{ keyName: 'week_start', condition: 'eq', keyValue: '={{ $json.week_start }}' }] }, limit: 1 } },
+  { id: uuid('ev-score'), name: 'Score the brief', type: 'n8n-nodes-base.code', typeVersion: 2, position: [440, 0], parameters: { jsCode: codeNode(['audit'], `// Scores one archived brief: was the planted problem named, was every flagged anomaly covered, did any number
+// in the sent text escape the facts table, did the first draft pass, what did it cost.`, `
+const row = $('When fetching a dataset row').first().json;
+const b = $input.first().json;
+const drafts = JSON.parse(b.drafts), facts = JSON.parse(b.facts), anomalies = JSON.parse(b.anomalies);
+const final = drafts.at(-1).draft;
+const watched = new Set((final.watch ?? []).map(w => w.anomaly_id));
+return [{ json: {
+  planted_named: !row.expected || watched.has(row.expected) ? 1 : 0,
+  anomalies_covered: anomalies.length ? anomalies.filter(a => watched.has(a.id)).length / anomalies.length : 1,
+  untraced_numbers: __audit.untracedNumbers(b.text, facts).length,
+  first_draft_passed: drafts[0].ok ? 1 : 0,
+  cost_usd: b.cost_usd,
+} }];`) } },
+  { id: uuid('ev-metrics'), name: 'Set metrics', type: 'n8n-nodes-base.evaluation', typeVersion: 4.7, position: [660, 0], parameters: {
+    operation: 'setMetrics', metric: 'customMetrics',
+    metrics: { assignments: ['planted_named', 'anomalies_covered', 'untraced_numbers', 'first_draft_passed', 'cost_usd'].map(n => ({ id: uuid('m-' + n), name: n, value: `={{ $json.${n} }}`, type: 'number' })) },
+  } },
+];
+const evaluation = {
+  name: 'Hearthwood · Weekly brief evaluation',
+  nodes: evalNodes,
+  connections: Object.fromEntries(evalNodes.slice(0, -1).map((n, i) => [n.name, { main: [[{ node: evalNodes[i + 1].name, type: 'main', index: 0 }]] }])),
+  settings: { executionOrder: 'v1' }, pinData: {},
+};
+
+const outDir = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : path.join(root, 'workflows');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'weekly-brief.json'), JSON.stringify(workflow, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'error-alert.json'), JSON.stringify(errorWorkflow, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'weekly-brief-evaluation.json'), JSON.stringify(evaluation, null, 2) + '\n');
+console.log(`${path.relative(root, outDir) || '.'}/: weekly-brief.json (${nodes.filter(n => n.type !== 'n8n-nodes-base.stickyNote').length} nodes, ${nodes.filter(n => n.type === 'n8n-nodes-base.stickyNote').length} notes), error-alert.json, weekly-brief-evaluation.json`);

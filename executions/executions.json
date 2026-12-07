@@ -1,25 +1,25 @@
 [
   {
-    "execution_id": "152",
+    "execution_id": "188",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-09-14T06:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 6244,
+    "ms": 6099,
     "week_start": "2026-09-07",
     "recipients": [
       "Ines 2026-09-14 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Quiet week: sales up, Laurel Park Cafe signed",
+      "subject": "Quiet week: sales up, Laurel Park Cafe won",
       "status": "claude",
       "model": "claude-sonnet-5-5",
       "attempts": 1,
-      "input_tokens": 4278,
-      "output_tokens": 671,
-      "cost_usd": 0.015266,
-      "footnotes": 25
+      "input_tokens": 4299,
+      "output_tokens": 657,
+      "cost_usd": 0.015168,
+      "footnotes": 22
     },
     "checker": [
       {
@@ -34,37 +34,38 @@
     },
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (20 ms)",
+      "Clock (25 ms)",
       "Recipients (4 ms)",
-      "Who is due now? (11 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (10 ms)",
+      "Delivered this week (23 ms)",
+      "Who is due now? (15 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (9 ms)",
       "Written already? (1 ms)",
-      "Shopify orders (28 ms)",
+      "Shopify orders (29 ms)",
       "Stripe subscriptions (16 ms)",
       "HubSpot deals (5 ms)",
-      "GA4 sessions (5 ms)",
-      "Bank statement (4 ms)",
-      "Build facts (79 ms)",
-      "Prompt (11 ms)",
-      "Claude writes the brief (5519 ms)",
-      "Check numbers (17 ms)",
-      "Passed? (1 ms)",
-      "Render (12 ms)",
-      "Archive (16 ms)",
-      "Post to Slack (7 ms)",
-      "One email per recipient (9 ms)",
-      "Send the brief (35 ms)",
-      "Delivery log (15 ms)"
+      "GA4 sessions (7 ms)",
+      "Bank statement (5 ms)",
+      "Build facts (46 ms)",
+      "Prompt (13 ms)",
+      "Claude writes the brief (5112 ms)",
+      "Check numbers (30 ms)",
+      "Passed? (2 ms)",
+      "Render (23 ms)",
+      "Archive (44 ms)",
+      "Post to Slack (13 ms)",
+      "One email per recipient (28 ms)",
+      "Send the brief (46 ms)",
+      "Delivery log (19 ms)"
     ]
   },
   {
-    "execution_id": "153",
+    "execution_id": "189",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-09-14T11:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 133,
+    "ms": 259,
     "week_start": "2026-09-07",
     "recipients": [
       "Maya 2026-09-14 07:00 America/New_York"
@@ -72,64 +73,66 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (8 ms)",
+      "Clock (14 ms)",
+      "Recipients (14 ms)",
+      "Delivered this week (33 ms)",
+      "Who is due now? (14 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (9 ms)",
+      "Already written? (11 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (7 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (11 ms)",
-      "Delivery log (10 ms)"
+      "Use the archived brief (9 ms)",
+      "One email per recipient (9 ms)",
+      "Send the brief (14 ms)",
+      "Delivery log (14 ms)"
     ]
   },
   {
-    "execution_id": "154",
+    "execution_id": "190",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-09-14T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 178,
+    "ms": 445,
     "week_start": "2026-09-07",
     "recipients": [
       "Theo 2026-09-14 07:00 America/Phoenix"
     ],
     "outcome": "sent the archived brief",
     "path": [
-      "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (3 ms)",
-      "Who is due now? (8 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (16 ms)",
-      "Written already? (0 ms)",
-      "Use the archived brief (11 ms)",
-      "One email per recipient (10 ms)",
-      "Send the brief (14 ms)",
-      "Delivery log (12 ms)"
+      "Run for a given time (1 ms)",
+      "Clock (13 ms)",
+      "Recipients (9 ms)",
+      "Delivered this week (22 ms)",
+      "Who is due now? (16 ms)",
+      "Anyone due? (4 ms)",
+      "Already written? (70 ms)",
+      "Written already? (3 ms)",
+      "Use the archived brief (28 ms)",
+      "One email per recipient (14 ms)",
+      "Send the brief (28 ms)",
+      "Delivery log (32 ms)"
     ]
   },
   {
-    "execution_id": "155",
+    "execution_id": "191",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-09-21T06:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 11295,
+    "ms": 14024,
     "week_start": "2026-09-14",
     "recipients": [
       "Ines 2026-09-21 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Steady week: sales flat, wholesale pipeline thinning",
+      "subject": "Quiet week: sales flat, wholesale deals lost",
       "status": "claude_after_retry",
       "model": "claude-sonnet-5-5",
       "attempts": 2,
-      "input_tokens": 9294,
-      "output_tokens": 1421,
-      "cost_usd": 0.032798,
+      "input_tokens": 9222,
+      "output_tokens": 1797,
+      "cost_usd": 0.036414,
       "footnotes": 26
     },
     "checker": [
@@ -141,17 +144,271 @@
             "where": "subject",
             "found": "two",
             "detail": "a quantity in words; cite a fact or reword without it"
-          },
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "violations": []
+      }
+    ],
+    "source_pages": {
+      "shopify": 3,
+      "stripe": 3,
+      "hubspot": 1
+    },
+    "path": [
+      "Run for a given time (1 ms)",
+      "Clock (11 ms)",
+      "Recipients (7 ms)",
+      "Delivered this week (14 ms)",
+      "Who is due now? (16 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (14 ms)",
+      "Written already? (1 ms)",
+      "Shopify orders (37 ms)",
+      "Stripe subscriptions (41 ms)",
+      "HubSpot deals (6 ms)",
+      "GA4 sessions (6 ms)",
+      "Bank statement (6 ms)",
+      "Build facts (41 ms)",
+      "Prompt #1 (12 ms)",
+      "Claude writes the brief #1 (4818 ms)",
+      "Check numbers #1 (15 ms)",
+      "Passed? #1 (1 ms)",
+      "Try again? (1 ms)",
+      "Prompt #2 (9 ms)",
+      "Claude writes the brief #2 (7898 ms)",
+      "Check numbers #2 (17 ms)",
+      "Passed? #2 (1 ms)",
+      "Render (12 ms)",
+      "Archive (16 ms)",
+      "Post to Slack (55 ms)",
+      "One email per recipient (34 ms)",
+      "Send the brief (28 ms)",
+      "Delivery log (13 ms)"
+    ]
+  },
+  {
+    "execution_id": "192",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-09-21T11:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 169,
+    "week_start": "2026-09-14",
+    "recipients": [
+      "Maya 2026-09-21 07:00 America/New_York"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (8 ms)",
+      "Recipients (5 ms)",
+      "Delivered this week (9 ms)",
+      "Who is due now? (9 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (8 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (7 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (10 ms)",
+      "Delivery log (13 ms)"
+    ]
+  },
+  {
+    "execution_id": "193",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-09-21T14:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 197,
+    "week_start": "2026-09-14",
+    "recipients": [
+      "Theo 2026-09-21 07:00 America/Phoenix"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (1 ms)",
+      "Clock (9 ms)",
+      "Recipients (7 ms)",
+      "Delivered this week (22 ms)",
+      "Who is due now? (11 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (10 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (8 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (9 ms)",
+      "Delivery log (10 ms)"
+    ]
+  },
+  {
+    "execution_id": "194",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-09-28T06:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 10049,
+    "week_start": "2026-09-21",
+    "recipients": [
+      "Ines 2026-09-28 07:00 Europe/London"
+    ],
+    "outcome": "wrote the brief",
+    "brief": {
+      "subject": "Net sales up 18%, but cancellations are climbing",
+      "status": "claude_after_retry",
+      "model": "claude-sonnet-5-5",
+      "attempts": 2,
+      "input_tokens": 9064,
+      "output_tokens": 1446,
+      "cost_usd": 0.032588,
+      "footnotes": 27
+    },
+    "checker": [
+      {
+        "ok": false,
+        "violations": [
           {
             "kind": "typed_number",
-            "where": "headline",
-            "found": "two",
+            "where": "subject",
+            "found": "doubled",
             "detail": "a quantity in words; cite a fact or reword without it"
           },
           {
             "kind": "typed_number",
-            "where": "Wholesale[0]",
-            "found": "Two",
+            "where": "Wholesale[1]",
+            "found": "One",
+            "detail": "a quantity in words; cite a fact or reword without it"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "violations": []
+      }
+    ],
+    "source_pages": {
+      "shopify": 3,
+      "stripe": 3,
+      "hubspot": 1
+    },
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (13 ms)",
+      "Recipients (4 ms)",
+      "Delivered this week (9 ms)",
+      "Who is due now? (9 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (10 ms)",
+      "Written already? (1 ms)",
+      "Shopify orders (23 ms)",
+      "Stripe subscriptions (13 ms)",
+      "HubSpot deals (6 ms)",
+      "GA4 sessions (6 ms)",
+      "Bank statement (6 ms)",
+      "Build facts (40 ms)",
+      "Prompt #1 (12 ms)",
+      "Claude writes the brief #1 (4986 ms)",
+      "Check numbers #1 (16 ms)",
+      "Passed? #1 (1 ms)",
+      "Try again? (1 ms)",
+      "Prompt #2 (15 ms)",
+      "Claude writes the brief #2 (4133 ms)",
+      "Check numbers #2 (13 ms)",
+      "Passed? #2 (1 ms)",
+      "Render (15 ms)",
+      "Archive (40 ms)",
+      "Post to Slack (8 ms)",
+      "One email per recipient (11 ms)",
+      "Send the brief (44 ms)",
+      "Delivery log (20 ms)"
+    ]
+  },
+  {
+    "execution_id": "195",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-09-28T11:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 238,
+    "week_start": "2026-09-21",
+    "recipients": [
+      "Maya 2026-09-28 07:00 America/New_York"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (1 ms)",
+      "Clock (23 ms)",
+      "Recipients (6 ms)",
+      "Delivered this week (14 ms)",
+      "Who is due now? (14 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (15 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (8 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (17 ms)",
+      "Delivery log (13 ms)"
+    ]
+  },
+  {
+    "execution_id": "196",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-09-28T14:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 440,
+    "week_start": "2026-09-21",
+    "recipients": [
+      "Theo 2026-09-28 07:00 America/Phoenix"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (9 ms)",
+      "Recipients (6 ms)",
+      "Delivered this week (10 ms)",
+      "Who is due now? (10 ms)",
+      "Anyone due? (3 ms)",
+      "Already written? (13 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (13 ms)",
+      "One email per recipient (36 ms)",
+      "Send the brief (69 ms)",
+      "Delivery log (66 ms)"
+    ]
+  },
+  {
+    "execution_id": "197",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-10-05T06:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 9931,
+    "week_start": "2026-09-28",
+    "recipients": [
+      "Ines 2026-10-05 07:00 Europe/London"
+    ],
+    "outcome": "wrote the brief",
+    "brief": {
+      "subject": "Quiet week: sales and traffic slipped, a wholesale win landed",
+      "status": "claude_after_retry",
+      "model": "claude-sonnet-5-5",
+      "attempts": 2,
+      "input_tokens": 9053,
+      "output_tokens": 1226,
+      "cost_usd": 0.030366,
+      "footnotes": 23
+    },
+    "checker": [
+      {
+        "ok": false,
+        "violations": [
+          {
+            "kind": "typed_number",
+            "where": "subject",
+            "found": "one",
             "detail": "a quantity in words; cite a fact or reword without it"
           }
         ]
@@ -170,108 +427,128 @@
       "Run for a given time (0 ms)",
       "Clock (10 ms)",
       "Recipients (5 ms)",
+      "Delivered this week (13 ms)",
       "Who is due now? (10 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (10 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (14 ms)",
       "Written already? (1 ms)",
       "Shopify orders (28 ms)",
-      "Stripe subscriptions (20 ms)",
-      "HubSpot deals (12 ms)",
+      "Stripe subscriptions (14 ms)",
+      "HubSpot deals (6 ms)",
       "GA4 sessions (5 ms)",
       "Bank statement (5 ms)",
-      "Build facts (37 ms)",
+      "Build facts (36 ms)",
       "Prompt #1 (9 ms)",
-      "Claude writes the brief #1 (5148 ms)",
-      "Check numbers #1 (29 ms)",
-      "Passed? #1 (16 ms)",
-      "Try again? (2 ms)",
-      "Prompt #2 (29 ms)",
-      "Claude writes the brief #2 (4104 ms)",
-      "Check numbers #2 (42 ms)",
+      "Claude writes the brief #1 (4620 ms)",
+      "Check numbers #1 (19 ms)",
+      "Passed? #1 (1 ms)",
+      "Try again? (1 ms)",
+      "Prompt #2 (11 ms)",
+      "Claude writes the brief #2 (4209 ms)",
+      "Check numbers #2 (88 ms)",
       "Passed? #2 (1 ms)",
-      "Render (19 ms)",
-      "Archive (32 ms)",
-      "Post to Slack (16 ms)",
-      "One email per recipient (21 ms)",
-      "Send the brief (29 ms)",
-      "Delivery log (605 ms)"
-    ]
-  },
-  {
-    "execution_id": "156",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-09-21T11:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 184,
-    "week_start": "2026-09-14",
-    "recipients": [
-      "Maya 2026-09-21 07:00 America/New_York"
-    ],
-    "outcome": "sent the archived brief",
-    "path": [
-      "Run for a given time (1 ms)",
-      "Clock (9 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (12 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (10 ms)",
-      "Written already? (1 ms)",
-      "Use the archived brief (7 ms)",
-      "One email per recipient (8 ms)",
-      "Send the brief (17 ms)",
+      "Render (28 ms)",
+      "Archive (24 ms)",
+      "Post to Slack (9 ms)",
+      "One email per recipient (13 ms)",
+      "Send the brief (15 ms)",
       "Delivery log (23 ms)"
     ]
   },
   {
-    "execution_id": "157",
+    "execution_id": "198",
     "status": "success",
     "mode": "webhook",
-    "acting_for": "2026-09-21T14:00:00.000Z",
+    "acting_for": "2026-10-05T11:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 212,
-    "week_start": "2026-09-14",
+    "ms": 286,
+    "week_start": "2026-09-28",
     "recipients": [
-      "Theo 2026-09-21 07:00 America/Phoenix"
+      "Maya 2026-10-05 07:00 America/New_York"
     ],
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (8 ms)",
-      "Who is due now? (7 ms)",
-      "Anyone due? (9 ms)",
-      "Already written? (11 ms)",
+      "Clock (17 ms)",
+      "Recipients (7 ms)",
+      "Delivered this week (15 ms)",
+      "Who is due now? (27 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (15 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (11 ms)",
-      "One email per recipient (9 ms)",
-      "Send the brief (11 ms)",
-      "Delivery log (17 ms)"
+      "Use the archived brief (13 ms)",
+      "One email per recipient (13 ms)",
+      "Send the brief (13 ms)",
+      "Delivery log (24 ms)"
     ]
   },
   {
-    "execution_id": "158",
+    "execution_id": "199",
     "status": "success",
     "mode": "webhook",
-    "acting_for": "2026-09-28T06:00:00.000Z",
+    "acting_for": "2026-10-05T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 6027,
-    "week_start": "2026-09-21",
+    "ms": 268,
+    "week_start": "2026-09-28",
     "recipients": [
-      "Ines 2026-09-28 07:00 Europe/London"
+      "Theo 2026-10-05 07:00 America/Phoenix"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (18 ms)",
+      "Recipients (8 ms)",
+      "Delivered this week (18 ms)",
+      "Who is due now? (19 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (20 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (9 ms)",
+      "One email per recipient (11 ms)",
+      "Send the brief (17 ms)",
+      "Delivery log (24 ms)"
+    ]
+  },
+  {
+    "execution_id": "200",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-10-12T06:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 10237,
+    "week_start": "2026-10-05",
+    "recipients": [
+      "Ines 2026-10-12 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Net sales up on the 4-week average, but cancellations rose",
-      "status": "claude",
+      "subject": "Quiet week: sales flat, new subscriptions well ahead of pace",
+      "status": "claude_after_retry",
       "model": "claude-sonnet-5-5",
-      "attempts": 1,
-      "input_tokens": 4085,
-      "output_tokens": 703,
-      "cost_usd": 0.0152,
-      "footnotes": 27
+      "attempts": 2,
+      "input_tokens": 9264,
+      "output_tokens": 1357,
+      "cost_usd": 0.032098,
+      "footnotes": 25
     },
     "checker": [
+      {
+        "ok": false,
+        "violations": [
+          {
+            "kind": "typed_number",
+            "where": "Sales[2]",
+            "found": "single",
+            "detail": "a quantity in words; cite a fact or reword without it"
+          },
+          {
+            "kind": "typed_number",
+            "where": "Wholesale[1]",
+            "found": "one",
+            "detail": "a quantity in words; cite a fact or reword without it"
+          }
+        ]
+      },
       {
         "ok": true,
         "violations": []
@@ -283,104 +560,112 @@
       "hubspot": 1
     },
     "path": [
-      "Run for a given time (0 ms)",
-      "Clock (17 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (8 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (8 ms)",
-      "Written already? (1 ms)",
-      "Shopify orders (23 ms)",
-      "Stripe subscriptions (17 ms)",
-      "HubSpot deals (6 ms)",
-      "GA4 sessions (5 ms)",
-      "Bank statement (4 ms)",
-      "Build facts (55 ms)",
-      "Prompt (9 ms)",
-      "Claude writes the brief (5401 ms)",
-      "Check numbers (18 ms)",
-      "Passed? (2 ms)",
-      "Render (14 ms)",
-      "Archive (17 ms)",
-      "Post to Slack (5 ms)",
-      "One email per recipient (8 ms)",
-      "Send the brief (14 ms)",
-      "Delivery log (18 ms)"
-    ]
-  },
-  {
-    "execution_id": "159",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-09-28T11:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 206,
-    "week_start": "2026-09-21",
-    "recipients": [
-      "Maya 2026-09-28 07:00 America/New_York"
-    ],
-    "outcome": "sent the archived brief",
-    "path": [
       "Run for a given time (1 ms)",
-      "Clock (7 ms)",
-      "Recipients (19 ms)",
-      "Who is due now? (17 ms)",
+      "Clock (15 ms)",
+      "Recipients (12 ms)",
+      "Delivered this week (12 ms)",
+      "Who is due now? (20 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (9 ms)",
+      "Already written? (11 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (8 ms)",
-      "One email per recipient (8 ms)",
-      "Send the brief (10 ms)",
-      "Delivery log (15 ms)"
+      "Shopify orders (36 ms)",
+      "Stripe subscriptions (18 ms)",
+      "HubSpot deals (6 ms)",
+      "GA4 sessions (7 ms)",
+      "Bank statement (7 ms)",
+      "Build facts (57 ms)",
+      "Prompt #1 (12 ms)",
+      "Claude writes the brief #1 (4923 ms)",
+      "Check numbers #1 (27 ms)",
+      "Passed? #1 (9 ms)",
+      "Try again? (5 ms)",
+      "Prompt #2 (16 ms)",
+      "Claude writes the brief #2 (4117 ms)",
+      "Check numbers #2 (18 ms)",
+      "Passed? #2 (1 ms)",
+      "Render (18 ms)",
+      "Archive (28 ms)",
+      "Post to Slack (6 ms)",
+      "One email per recipient (9 ms)",
+      "Send the brief (17 ms)",
+      "Delivery log (20 ms)"
     ]
   },
   {
-    "execution_id": "160",
+    "execution_id": "201",
     "status": "success",
     "mode": "webhook",
-    "acting_for": "2026-09-28T14:00:00.000Z",
+    "acting_for": "2026-10-12T11:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 207,
-    "week_start": "2026-09-21",
+    "ms": 297,
+    "week_start": "2026-10-05",
     "recipients": [
-      "Theo 2026-09-28 07:00 America/Phoenix"
+      "Maya 2026-10-12 07:00 America/New_York"
     ],
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (7 ms)",
-      "Who is due now? (11 ms)",
+      "Clock (15 ms)",
+      "Recipients (10 ms)",
+      "Delivered this week (13 ms)",
+      "Who is due now? (12 ms)",
       "Anyone due? (3 ms)",
-      "Already written? (15 ms)",
-      "Written already? (1 ms)",
-      "Use the archived brief (11 ms)",
-      "One email per recipient (9 ms)",
-      "Send the brief (12 ms)",
-      "Delivery log (21 ms)"
+      "Already written? (12 ms)",
+      "Written already? (3 ms)",
+      "Use the archived brief (23 ms)",
+      "One email per recipient (17 ms)",
+      "Send the brief (16 ms)",
+      "Delivery log (27 ms)"
     ]
   },
   {
-    "execution_id": "161",
+    "execution_id": "202",
     "status": "success",
     "mode": "webhook",
-    "acting_for": "2026-10-05T06:00:00.000Z",
+    "acting_for": "2026-10-12T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 5814,
-    "week_start": "2026-09-28",
+    "ms": 246,
+    "week_start": "2026-10-05",
     "recipients": [
-      "Ines 2026-10-05 07:00 Europe/London"
+      "Theo 2026-10-12 07:00 America/Phoenix"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (16 ms)",
+      "Recipients (9 ms)",
+      "Delivered this week (12 ms)",
+      "Who is due now? (12 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (10 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (19 ms)",
+      "One email per recipient (12 ms)",
+      "Send the brief (13 ms)",
+      "Delivery log (14 ms)"
+    ]
+  },
+  {
+    "execution_id": "203",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-10-19T06:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 6505,
+    "week_start": "2026-10-12",
+    "recipients": [
+      "Ines 2026-10-19 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Quiet week: sales and traffic slightly soft, one wholesale win",
+      "subject": "Refunds spiked on Kenya Nyeri Gatomboya AA, cutting net sales",
       "status": "claude",
       "model": "claude-sonnet-5-5",
       "attempts": 1,
-      "input_tokens": 4156,
-      "output_tokens": 691,
-      "cost_usd": 0.015222,
-      "footnotes": 24
+      "input_tokens": 4304,
+      "output_tokens": 787,
+      "cost_usd": 0.016478,
+      "footnotes": 26
     },
     "checker": [
       {
@@ -396,284 +681,64 @@
     "path": [
       "Run for a given time (0 ms)",
       "Clock (13 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (9 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (17 ms)",
-      "Written already? (1 ms)",
-      "Shopify orders (38 ms)",
-      "Stripe subscriptions (32 ms)",
-      "HubSpot deals (9 ms)",
-      "GA4 sessions (5 ms)",
-      "Bank statement (4 ms)",
-      "Build facts (37 ms)",
-      "Prompt (8 ms)",
-      "Claude writes the brief (4870 ms)",
-      "Check numbers (21 ms)",
-      "Passed? (2 ms)",
-      "Render (81 ms)",
-      "Archive (33 ms)",
-      "Post to Slack (6 ms)",
-      "One email per recipient (29 ms)",
-      "Send the brief (24 ms)",
-      "Delivery log (19 ms)"
-    ]
-  },
-  {
-    "execution_id": "162",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-10-05T11:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 228,
-    "week_start": "2026-09-28",
-    "recipients": [
-      "Maya 2026-10-05 07:00 America/New_York"
-    ],
-    "outcome": "sent the archived brief",
-    "path": [
-      "Run for a given time (0 ms)",
-      "Clock (26 ms)",
       "Recipients (7 ms)",
-      "Who is due now? (24 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (13 ms)",
-      "Written already? (1 ms)",
-      "Use the archived brief (18 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (13 ms)",
-      "Delivery log (20 ms)"
-    ]
-  },
-  {
-    "execution_id": "163",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-10-05T14:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 645,
-    "week_start": "2026-09-28",
-    "recipients": [
-      "Theo 2026-10-05 07:00 America/Phoenix"
-    ],
-    "outcome": "sent the archived brief",
-    "path": [
-      "Run for a given time (2 ms)",
-      "Clock (17 ms)",
-      "Recipients (10 ms)",
-      "Who is due now? (14 ms)",
+      "Delivered this week (12 ms)",
+      "Who is due now? (10 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (13 ms)",
-      "Written already? (2 ms)",
-      "Use the archived brief (10 ms)",
-      "One email per recipient (6 ms)",
-      "Send the brief (21 ms)",
-      "Delivery log (228 ms)"
-    ]
-  },
-  {
-    "execution_id": "164",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-10-12T06:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 6573,
-    "week_start": "2026-10-05",
-    "recipients": [
-      "Ines 2026-10-12 07:00 Europe/London"
-    ],
-    "outcome": "wrote the brief",
-    "brief": {
-      "subject": "Quiet week: sales flat, new subscriptions well ahead of normal",
-      "status": "claude",
-      "model": "claude-sonnet-5-5",
-      "attempts": 1,
-      "input_tokens": 4209,
-      "output_tokens": 620,
-      "cost_usd": 0.014618,
-      "footnotes": 24
-    },
-    "checker": [
-      {
-        "ok": true,
-        "violations": []
-      }
-    ],
-    "source_pages": {
-      "shopify": 3,
-      "stripe": 3,
-      "hubspot": 1
-    },
-    "path": [
-      "Run for a given time (2 ms)",
-      "Clock (24 ms)",
-      "Recipients (18 ms)",
-      "Who is due now? (16 ms)",
-      "Anyone due? (5 ms)",
-      "Already written? (23 ms)",
+      "Already written? (14 ms)",
       "Written already? (1 ms)",
-      "Shopify orders (31 ms)",
-      "Stripe subscriptions (19 ms)",
-      "HubSpot deals (6 ms)",
-      "GA4 sessions (9 ms)",
-      "Bank statement (12 ms)",
-      "Build facts (54 ms)",
-      "Prompt (15 ms)",
-      "Claude writes the brief (5504 ms)",
-      "Check numbers (51 ms)",
-      "Passed? (4 ms)",
-      "Render (35 ms)",
-      "Archive (25 ms)",
+      "Shopify orders (27 ms)",
+      "Stripe subscriptions (17 ms)",
+      "HubSpot deals (7 ms)",
+      "GA4 sessions (7 ms)",
+      "Bank statement (10 ms)",
+      "Build facts (49 ms)",
+      "Prompt (10 ms)",
+      "Claude writes the brief (5761 ms)",
+      "Check numbers (31 ms)",
+      "Passed? (2 ms)",
+      "Render (19 ms)",
+      "Archive (21 ms)",
       "Post to Slack (7 ms)",
-      "One email per recipient (8 ms)",
-      "Send the brief (15 ms)",
-      "Delivery log (16 ms)"
-    ]
-  },
-  {
-    "execution_id": "165",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-10-12T11:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 225,
-    "week_start": "2026-10-05",
-    "recipients": [
-      "Maya 2026-10-12 07:00 America/New_York"
-    ],
-    "outcome": "sent the archived brief",
-    "path": [
-      "Run for a given time (0 ms)",
-      "Clock (10 ms)",
-      "Recipients (8 ms)",
-      "Who is due now? (9 ms)",
-      "Anyone due? (5 ms)",
-      "Already written? (12 ms)",
-      "Written already? (3 ms)",
-      "Use the archived brief (14 ms)",
       "One email per recipient (11 ms)",
       "Send the brief (13 ms)",
-      "Delivery log (24 ms)"
+      "Delivery log (15 ms)"
     ]
   },
   {
-    "execution_id": "166",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-10-12T14:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 159,
-    "week_start": "2026-10-05",
-    "recipients": [
-      "Theo 2026-10-12 07:00 America/Phoenix"
-    ],
-    "outcome": "sent the archived brief",
-    "path": [
-      "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (8 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (12 ms)",
-      "Written already? (1 ms)",
-      "Use the archived brief (8 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (14 ms)",
-      "Delivery log (13 ms)"
-    ]
-  },
-  {
-    "execution_id": "167",
-    "status": "success",
-    "mode": "webhook",
-    "acting_for": "2026-10-19T06:00:00.000Z",
-    "trigger": "run for a given time",
-    "ms": 6516,
-    "week_start": "2026-10-12",
-    "recipients": [
-      "Ines 2026-10-19 07:00 Europe/London"
-    ],
-    "outcome": "wrote the brief",
-    "brief": {
-      "subject": "Refunds spiked this week, mostly on Kenya Nyeri Gatomboya AA",
-      "status": "claude",
-      "model": "claude-sonnet-5-5",
-      "attempts": 1,
-      "input_tokens": 4283,
-      "output_tokens": 758,
-      "cost_usd": 0.016146,
-      "footnotes": 24
-    },
-    "checker": [
-      {
-        "ok": true,
-        "violations": []
-      }
-    ],
-    "source_pages": {
-      "shopify": 3,
-      "stripe": 3,
-      "hubspot": 1
-    },
-    "path": [
-      "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (7 ms)",
-      "Who is due now? (11 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (11 ms)",
-      "Written already? (1 ms)",
-      "Shopify orders (34 ms)",
-      "Stripe subscriptions (21 ms)",
-      "HubSpot deals (6 ms)",
-      "GA4 sessions (5 ms)",
-      "Bank statement (5 ms)",
-      "Build facts (44 ms)",
-      "Prompt (10 ms)",
-      "Claude writes the brief (5495 ms)",
-      "Check numbers (32 ms)",
-      "Passed? (5 ms)",
-      "Render (26 ms)",
-      "Archive (32 ms)",
-      "Post to Slack (21 ms)",
-      "One email per recipient (31 ms)",
-      "Send the brief (44 ms)",
-      "Delivery log (50 ms)"
-    ]
-  },
-  {
-    "execution_id": "168",
+    "execution_id": "204",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-10-19T11:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 499,
+    "ms": 210,
     "week_start": "2026-10-12",
     "recipients": [
       "Maya 2026-10-19 07:00 America/New_York"
     ],
     "outcome": "sent the archived brief",
     "path": [
-      "Run for a given time (1 ms)",
-      "Clock (34 ms)",
-      "Recipients (24 ms)",
-      "Who is due now? (16 ms)",
-      "Anyone due? (16 ms)",
-      "Already written? (36 ms)",
-      "Written already? (2 ms)",
-      "Use the archived brief (23 ms)",
-      "One email per recipient (10 ms)",
-      "Send the brief (26 ms)",
-      "Delivery log (43 ms)"
+      "Run for a given time (0 ms)",
+      "Clock (13 ms)",
+      "Recipients (10 ms)",
+      "Delivered this week (13 ms)",
+      "Who is due now? (13 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (8 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (9 ms)",
+      "One email per recipient (13 ms)",
+      "Send the brief (13 ms)",
+      "Delivery log (15 ms)"
     ]
   },
   {
-    "execution_id": "169",
+    "execution_id": "205",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-10-19T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 183,
+    "ms": 276,
     "week_start": "2026-10-12",
     "recipients": [
       "Theo 2026-10-19 07:00 America/Phoenix"
@@ -681,38 +746,39 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (11 ms)",
-      "Recipients (11 ms)",
-      "Who is due now? (11 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (14 ms)",
+      "Clock (16 ms)",
+      "Recipients (8 ms)",
+      "Delivered this week (13 ms)",
+      "Who is due now? (22 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (24 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (9 ms)",
+      "Use the archived brief (14 ms)",
       "One email per recipient (12 ms)",
-      "Send the brief (15 ms)",
+      "Send the brief (9 ms)",
       "Delivery log (13 ms)"
     ]
   },
   {
-    "execution_id": "170",
+    "execution_id": "206",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-10-26T07:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 9708,
+    "ms": 9751,
     "week_start": "2026-10-19",
     "recipients": [
       "Ines 2026-10-26 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Net sales up 18% and the Riverside Hotel deal is won",
+      "subject": "Net sales up 18% and Riverside Hotel signed",
       "status": "claude_after_retry",
       "model": "claude-sonnet-5-5",
       "attempts": 2,
-      "input_tokens": 9043,
-      "output_tokens": 1302,
-      "cost_usd": 0.031106,
+      "input_tokens": 9031,
+      "output_tokens": 1191,
+      "cost_usd": 0.029972,
       "footnotes": 24
     },
     "checker": [
@@ -740,41 +806,42 @@
     "path": [
       "Run for a given time (0 ms)",
       "Clock (10 ms)",
-      "Recipients (10 ms)",
-      "Who is due now? (12 ms)",
+      "Recipients (5 ms)",
+      "Delivered this week (9 ms)",
+      "Who is due now? (11 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (15 ms)",
+      "Already written? (12 ms)",
       "Written already? (2 ms)",
-      "Shopify orders (33 ms)",
-      "Stripe subscriptions (24 ms)",
-      "HubSpot deals (35 ms)",
+      "Shopify orders (40 ms)",
+      "Stripe subscriptions (17 ms)",
+      "HubSpot deals (8 ms)",
       "GA4 sessions (7 ms)",
-      "Bank statement (5 ms)",
-      "Build facts (51 ms)",
-      "Prompt #1 (17 ms)",
-      "Claude writes the brief #1 (4664 ms)",
-      "Check numbers #1 (22 ms)",
-      "Passed? #1 (4 ms)",
-      "Try again? (4 ms)",
-      "Prompt #2 (26 ms)",
-      "Claude writes the brief #2 (3767 ms)",
-      "Check numbers #2 (23 ms)",
-      "Passed? #2 (1 ms)",
-      "Render (13 ms)",
-      "Archive (36 ms)",
-      "Post to Slack (6 ms)",
-      "One email per recipient (8 ms)",
-      "Send the brief (22 ms)",
-      "Delivery log (16 ms)"
+      "Bank statement (6 ms)",
+      "Build facts (47 ms)",
+      "Prompt #1 (11 ms)",
+      "Claude writes the brief #1 (4452 ms)",
+      "Check numbers #1 (21 ms)",
+      "Passed? #1 (1 ms)",
+      "Try again? (3 ms)",
+      "Prompt #2 (220 ms)",
+      "Claude writes the brief #2 (3726 ms)",
+      "Check numbers #2 (29 ms)",
+      "Passed? #2 (2 ms)",
+      "Render (21 ms)",
+      "Archive (32 ms)",
+      "Post to Slack (11 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (19 ms)",
+      "Delivery log (23 ms)"
     ]
   },
   {
-    "execution_id": "171",
+    "execution_id": "207",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-10-26T11:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 166,
+    "ms": 255,
     "week_start": "2026-10-19",
     "recipients": [
       "Maya 2026-10-26 07:00 America/New_York"
@@ -782,25 +849,26 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (10 ms)",
+      "Clock (19 ms)",
+      "Recipients (4 ms)",
+      "Delivered this week (9 ms)",
       "Who is due now? (9 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (9 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (8 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (8 ms)",
-      "One email per recipient (8 ms)",
+      "Use the archived brief (34 ms)",
+      "One email per recipient (10 ms)",
       "Send the brief (14 ms)",
-      "Delivery log (16 ms)"
+      "Delivery log (18 ms)"
     ]
   },
   {
-    "execution_id": "172",
+    "execution_id": "208",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-10-26T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 138,
+    "ms": 269,
     "week_start": "2026-10-19",
     "recipients": [
       "Theo 2026-10-26 07:00 America/Phoenix"
@@ -808,41 +876,53 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (1 ms)",
-      "Clock (8 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (9 ms)",
+      "Clock (19 ms)",
+      "Recipients (9 ms)",
+      "Delivered this week (23 ms)",
+      "Who is due now? (17 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (8 ms)",
+      "Already written? (16 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (7 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (9 ms)",
-      "Delivery log (10 ms)"
+      "Use the archived brief (9 ms)",
+      "One email per recipient (9 ms)",
+      "Send the brief (21 ms)",
+      "Delivery log (19 ms)"
     ]
   },
   {
-    "execution_id": "173",
+    "execution_id": "209",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-02T07:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 6979,
+    "ms": 15226,
     "week_start": "2026-10-26",
     "recipients": [
       "Ines 2026-11-02 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Sessions fell sharply but orders rose: check GA4 tracking",
-      "status": "claude",
+      "subject": "Sessions fell but orders rose: check GA4 tracking",
+      "status": "claude_after_retry",
       "model": "claude-sonnet-5-5",
-      "attempts": 1,
-      "input_tokens": 4177,
-      "output_tokens": 860,
-      "cost_usd": 0.016954,
-      "footnotes": 28
+      "attempts": 2,
+      "input_tokens": 9327,
+      "output_tokens": 2081,
+      "cost_usd": 0.039464,
+      "footnotes": 26
     },
     "checker": [
+      {
+        "ok": false,
+        "violations": [
+          {
+            "kind": "typed_number",
+            "where": "subject",
+            "found": "halved",
+            "detail": "a quantity in words; cite a fact or reword without it"
+          }
+        ]
+      },
       {
         "ok": true,
         "violations": []
@@ -854,38 +934,44 @@
       "hubspot": 1
     },
     "path": [
-      "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (10 ms)",
+      "Run for a given time (1 ms)",
+      "Clock (10 ms)",
+      "Recipients (12 ms)",
+      "Delivered this week (33 ms)",
+      "Who is due now? (20 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (10 ms)",
+      "Already written? (11 ms)",
       "Written already? (1 ms)",
-      "Shopify orders (27 ms)",
-      "Stripe subscriptions (16 ms)",
-      "HubSpot deals (6 ms)",
-      "GA4 sessions (5 ms)",
-      "Bank statement (4 ms)",
-      "Build facts (42 ms)",
-      "Prompt (11 ms)",
-      "Claude writes the brief (6274 ms)",
-      "Check numbers (32 ms)",
-      "Passed? (2 ms)",
-      "Render (21 ms)",
+      "Shopify orders (35 ms)",
+      "Stripe subscriptions (24 ms)",
+      "HubSpot deals (15 ms)",
+      "GA4 sessions (12 ms)",
+      "Bank statement (15 ms)",
+      "Build facts (55 ms)",
+      "Prompt #1 (13 ms)",
+      "Claude writes the brief #1 (6437 ms)",
+      "Check numbers #1 (27 ms)",
+      "Passed? #1 (3 ms)",
+      "Try again? (1 ms)",
+      "Prompt #2 (14 ms)",
+      "Claude writes the brief #2 (7644 ms)",
+      "Check numbers #2 (48 ms)",
+      "Passed? #2 (2 ms)",
+      "Render (34 ms)",
       "Archive (24 ms)",
-      "Post to Slack (6 ms)",
+      "Post to Slack (5 ms)",
       "One email per recipient (10 ms)",
-      "Send the brief (11 ms)",
-      "Delivery log (17 ms)"
+      "Send the brief (28 ms)",
+      "Delivery log (18 ms)"
     ]
   },
   {
-    "execution_id": "174",
+    "execution_id": "210",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-02T12:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 168,
+    "ms": 346,
     "week_start": "2026-10-26",
     "recipients": [
       "Maya 2026-11-02 07:00 America/New_York"
@@ -893,25 +979,26 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (8 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (12 ms)",
+      "Clock (14 ms)",
+      "Recipients (12 ms)",
+      "Delivered this week (19 ms)",
+      "Who is due now? (14 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (12 ms)",
-      "Written already? (2 ms)",
-      "Use the archived brief (8 ms)",
-      "One email per recipient (8 ms)",
-      "Send the brief (13 ms)",
-      "Delivery log (13 ms)"
+      "Already written? (23 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (14 ms)",
+      "One email per recipient (9 ms)",
+      "Send the brief (24 ms)",
+      "Delivery log (46 ms)"
     ]
   },
   {
-    "execution_id": "175",
+    "execution_id": "211",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-02T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 199,
+    "ms": 317,
     "week_start": "2026-10-26",
     "recipients": [
       "Theo 2026-11-02 07:00 America/Phoenix"
@@ -919,41 +1006,53 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (1 ms)",
-      "Clock (13 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (12 ms)",
+      "Clock (16 ms)",
+      "Recipients (7 ms)",
+      "Delivered this week (15 ms)",
+      "Who is due now? (11 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (9 ms)",
-      "Written already? (1 ms)",
-      "Use the archived brief (8 ms)",
-      "One email per recipient (24 ms)",
-      "Send the brief (10 ms)",
-      "Delivery log (18 ms)"
+      "Already written? (10 ms)",
+      "Written already? (0 ms)",
+      "Use the archived brief (11 ms)",
+      "One email per recipient (9 ms)",
+      "Send the brief (12 ms)",
+      "Delivery log (13 ms)"
     ]
   },
   {
-    "execution_id": "176",
+    "execution_id": "212",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-09T07:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 8009,
+    "ms": 12969,
     "week_start": "2026-11-02",
     "recipients": [
       "Ines 2026-11-09 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Co-op deal stalled; traffic data looks broken, not demand",
-      "status": "claude",
+      "subject": "Co-op deal stalled; traffic dip looks like a tracking gap",
+      "status": "claude_after_retry",
       "model": "claude-sonnet-5-5",
-      "attempts": 1,
-      "input_tokens": 4867,
-      "output_tokens": 980,
-      "cost_usd": 0.019534,
-      "footnotes": 29
+      "attempts": 2,
+      "input_tokens": 10840,
+      "output_tokens": 1944,
+      "cost_usd": 0.04112,
+      "footnotes": 30
     },
     "checker": [
+      {
+        "ok": false,
+        "violations": [
+          {
+            "kind": "typed_number",
+            "where": "watch[1].action",
+            "found": "two",
+            "detail": "a quantity in words; cite a fact or reword without it"
+          }
+        ]
+      },
       {
         "ok": true,
         "violations": []
@@ -965,38 +1064,44 @@
       "hubspot": 1
     },
     "path": [
-      "Run for a given time (1 ms)",
-      "Clock (10 ms)",
-      "Recipients (3 ms)",
-      "Who is due now? (17 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (11 ms)",
-      "Written already? (2 ms)",
-      "Shopify orders (23 ms)",
-      "Stripe subscriptions (13 ms)",
-      "HubSpot deals (5 ms)",
-      "GA4 sessions (5 ms)",
+      "Run for a given time (0 ms)",
+      "Clock (15 ms)",
+      "Recipients (4 ms)",
+      "Delivered this week (10 ms)",
+      "Who is due now? (14 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (21 ms)",
+      "Written already? (1 ms)",
+      "Shopify orders (42 ms)",
+      "Stripe subscriptions (22 ms)",
+      "HubSpot deals (10 ms)",
+      "GA4 sessions (9 ms)",
       "Bank statement (8 ms)",
-      "Build facts (112 ms)",
-      "Prompt (14 ms)",
-      "Claude writes the brief (7077 ms)",
-      "Check numbers (39 ms)",
-      "Passed? (3 ms)",
-      "Render (27 ms)",
-      "Archive (24 ms)",
-      "Post to Slack (10 ms)",
+      "Build facts (76 ms)",
+      "Prompt #1 (10 ms)",
+      "Claude writes the brief #1 (6759 ms)",
+      "Check numbers #1 (23 ms)",
+      "Passed? #1 (2 ms)",
+      "Try again? (1 ms)",
+      "Prompt #2 (16 ms)",
+      "Claude writes the brief #2 (5167 ms)",
+      "Check numbers #2 (13 ms)",
+      "Passed? #2 (2 ms)",
+      "Render (18 ms)",
+      "Archive (16 ms)",
+      "Post to Slack (6 ms)",
       "One email per recipient (10 ms)",
-      "Send the brief (18 ms)",
-      "Delivery log (28 ms)"
+      "Send the brief (15 ms)",
+      "Delivery log (20 ms)"
     ]
   },
   {
-    "execution_id": "177",
+    "execution_id": "213",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-09T12:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 582,
+    "ms": 225,
     "week_start": "2026-11-02",
     "recipients": [
       "Maya 2026-11-09 07:00 America/New_York"
@@ -1004,51 +1109,53 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (25 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (11 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (10 ms)",
-      "Written already? (2 ms)",
-      "Use the archived brief (16 ms)",
-      "One email per recipient (12 ms)",
-      "Send the brief (33 ms)",
-      "Delivery log (114 ms)"
+      "Clock (12 ms)",
+      "Recipients (4 ms)",
+      "Delivered this week (12 ms)",
+      "Who is due now? (10 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (11 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (9 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (16 ms)",
+      "Delivery log (17 ms)"
     ]
   },
   {
-    "execution_id": "178",
+    "execution_id": "214",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-09T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 442,
+    "ms": 264,
     "week_start": "2026-11-02",
     "recipients": [
       "Theo 2026-11-09 07:00 America/Phoenix"
     ],
     "outcome": "sent the archived brief",
     "path": [
-      "Run for a given time (0 ms)",
-      "Clock (10 ms)",
-      "Recipients (16 ms)",
-      "Who is due now? (33 ms)",
-      "Anyone due? (4 ms)",
-      "Already written? (20 ms)",
-      "Written already? (1 ms)",
+      "Run for a given time (1 ms)",
+      "Clock (13 ms)",
+      "Recipients (21 ms)",
+      "Delivered this week (16 ms)",
+      "Who is due now? (16 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (12 ms)",
+      "Written already? (2 ms)",
       "Use the archived brief (9 ms)",
       "One email per recipient (8 ms)",
-      "Send the brief (13 ms)",
-      "Delivery log (14 ms)"
+      "Send the brief (14 ms)",
+      "Delivery log (17 ms)"
     ]
   },
   {
-    "execution_id": "179",
+    "execution_id": "215",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-16T07:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 7565,
+    "ms": 7496,
     "week_start": "2026-11-09",
     "recipients": [
       "Ines 2026-11-16 07:00 Europe/London"
@@ -1059,10 +1166,10 @@
       "status": "claude",
       "model": "claude-sonnet-5-5",
       "attempts": 1,
-      "input_tokens": 4693,
-      "output_tokens": 892,
-      "cost_usd": 0.018306,
-      "footnotes": 32
+      "input_tokens": 4714,
+      "output_tokens": 894,
+      "cost_usd": 0.018368,
+      "footnotes": 28
     },
     "checker": [
       {
@@ -1077,37 +1184,38 @@
     },
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (11 ms)",
-      "Who is due now? (24 ms)",
-      "Anyone due? (7 ms)",
-      "Already written? (42 ms)",
-      "Written already? (2 ms)",
-      "Shopify orders (104 ms)",
-      "Stripe subscriptions (120 ms)",
-      "HubSpot deals (11 ms)",
+      "Clock (8 ms)",
+      "Recipients (5 ms)",
+      "Delivered this week (11 ms)",
+      "Who is due now? (9 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (24 ms)",
+      "Written already? (1 ms)",
+      "Shopify orders (38 ms)",
+      "Stripe subscriptions (51 ms)",
+      "HubSpot deals (16 ms)",
       "GA4 sessions (10 ms)",
-      "Bank statement (12 ms)",
-      "Build facts (138 ms)",
-      "Prompt (26 ms)",
-      "Claude writes the brief (6178 ms)",
-      "Check numbers (32 ms)",
-      "Passed? (5 ms)",
-      "Render (19 ms)",
-      "Archive (26 ms)",
-      "Post to Slack (7 ms)",
-      "One email per recipient (14 ms)",
+      "Bank statement (10 ms)",
+      "Build facts (76 ms)",
+      "Prompt (24 ms)",
+      "Claude writes the brief (6392 ms)",
+      "Check numbers (34 ms)",
+      "Passed? (4 ms)",
+      "Render (26 ms)",
+      "Archive (30 ms)",
+      "Post to Slack (8 ms)",
+      "One email per recipient (9 ms)",
       "Send the brief (17 ms)",
-      "Delivery log (23 ms)"
+      "Delivery log (20 ms)"
     ]
   },
   {
-    "execution_id": "180",
+    "execution_id": "216",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-16T12:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 191,
+    "ms": 253,
     "week_start": "2026-11-09",
     "recipients": [
       "Maya 2026-11-16 07:00 America/New_York"
@@ -1115,25 +1223,26 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (1 ms)",
-      "Clock (8 ms)",
-      "Recipients (5 ms)",
-      "Who is due now? (11 ms)",
-      "Anyone due? (3 ms)",
-      "Already written? (11 ms)",
+      "Clock (14 ms)",
+      "Recipients (7 ms)",
+      "Delivered this week (17 ms)",
+      "Who is due now? (15 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (16 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (11 ms)",
-      "One email per recipient (10 ms)",
-      "Send the brief (16 ms)",
-      "Delivery log (15 ms)"
+      "Use the archived brief (14 ms)",
+      "One email per recipient (11 ms)",
+      "Send the brief (19 ms)",
+      "Delivery log (17 ms)"
     ]
   },
   {
-    "execution_id": "181",
+    "execution_id": "217",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-16T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 230,
+    "ms": 223,
     "week_start": "2026-11-09",
     "recipients": [
       "Theo 2026-11-16 07:00 America/Phoenix"
@@ -1141,25 +1250,26 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (7 ms)",
-      "Recipients (56 ms)",
-      "Who is due now? (14 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (11 ms)",
+      "Clock (17 ms)",
+      "Recipients (6 ms)",
+      "Delivered this week (14 ms)",
+      "Who is due now? (10 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (10 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (9 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (10 ms)",
-      "Delivery log (12 ms)"
+      "Use the archived brief (8 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (20 ms)",
+      "Delivery log (16 ms)"
     ]
   },
   {
-    "execution_id": "182",
+    "execution_id": "218",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-23T07:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 6697,
+    "ms": 7041,
     "week_start": "2026-11-16",
     "recipients": [
       "Ines 2026-11-23 07:00 Europe/London"
@@ -1170,10 +1280,10 @@
       "status": "claude",
       "model": "claude-sonnet-5-5",
       "attempts": 1,
-      "input_tokens": 4758,
-      "output_tokens": 867,
-      "cost_usd": 0.018186,
-      "footnotes": 30
+      "input_tokens": 4779,
+      "output_tokens": 899,
+      "cost_usd": 0.018548,
+      "footnotes": 31
     },
     "checker": [
       {
@@ -1188,63 +1298,65 @@
     },
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (8 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (8 ms)",
+      "Clock (23 ms)",
+      "Recipients (6 ms)",
+      "Delivered this week (10 ms)",
+      "Who is due now? (10 ms)",
       "Anyone due? (2 ms)",
-      "Already written? (8 ms)",
-      "Written already? (0 ms)",
-      "Shopify orders (32 ms)",
-      "Stripe subscriptions (13 ms)",
-      "HubSpot deals (6 ms)",
-      "GA4 sessions (6 ms)",
-      "Bank statement (5 ms)",
-      "Build facts (39 ms)",
-      "Prompt (11 ms)",
-      "Claude writes the brief (6045 ms)",
-      "Check numbers (17 ms)",
+      "Already written? (27 ms)",
+      "Written already? (2 ms)",
+      "Shopify orders (49 ms)",
+      "Stripe subscriptions (25 ms)",
+      "HubSpot deals (11 ms)",
+      "GA4 sessions (54 ms)",
+      "Bank statement (18 ms)",
+      "Build facts (113 ms)",
+      "Prompt (12 ms)",
+      "Claude writes the brief (5882 ms)",
+      "Check numbers (18 ms)",
       "Passed? (2 ms)",
-      "Render (21 ms)",
-      "Archive (18 ms)",
+      "Render (14 ms)",
+      "Archive (19 ms)",
       "Post to Slack (5 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (10 ms)",
-      "Delivery log (13 ms)"
+      "One email per recipient (11 ms)",
+      "Send the brief (15 ms)",
+      "Delivery log (15 ms)"
     ]
   },
   {
-    "execution_id": "183",
+    "execution_id": "219",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-23T12:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 193,
+    "ms": 235,
     "week_start": "2026-11-16",
     "recipients": [
       "Maya 2026-11-23 07:00 America/New_York"
     ],
     "outcome": "sent the archived brief",
     "path": [
-      "Run for a given time (1 ms)",
-      "Clock (7 ms)",
-      "Recipients (14 ms)",
-      "Who is due now? (10 ms)",
-      "Anyone due? (2 ms)",
+      "Run for a given time (0 ms)",
+      "Clock (17 ms)",
+      "Recipients (6 ms)",
+      "Delivered this week (16 ms)",
+      "Who is due now? (18 ms)",
+      "Anyone due? (1 ms)",
       "Already written? (10 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (9 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (13 ms)",
-      "Delivery log (13 ms)"
+      "Use the archived brief (10 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (22 ms)",
+      "Delivery log (16 ms)"
     ]
   },
   {
-    "execution_id": "184",
+    "execution_id": "220",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-23T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 142,
+    "ms": 196,
     "week_start": "2026-11-16",
     "recipients": [
       "Theo 2026-11-23 07:00 America/Phoenix"
@@ -1252,39 +1364,40 @@
     "outcome": "sent the archived brief",
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (6 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (12 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (8 ms)",
+      "Clock (9 ms)",
+      "Recipients (5 ms)",
+      "Delivered this week (13 ms)",
+      "Who is due now? (10 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (10 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (7 ms)",
-      "One email per recipient (6 ms)",
-      "Send the brief (9 ms)",
-      "Delivery log (11 ms)"
+      "Use the archived brief (9 ms)",
+      "One email per recipient (8 ms)",
+      "Send the brief (11 ms)",
+      "Delivery log (15 ms)"
     ]
   },
   {
-    "execution_id": "185",
+    "execution_id": "221",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-30T07:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 5885,
+    "ms": 6563,
     "week_start": "2026-11-23",
     "recipients": [
       "Ines 2026-11-30 07:00 Europe/London"
     ],
     "outcome": "wrote the brief",
     "brief": {
-      "subject": "Blue Ridge Co-op proposal has gone quiet; sales ran well ahead",
+      "subject": "Blue Ridge Co-op proposal has gone quiet; sales up on the week",
       "status": "claude",
       "model": "claude-sonnet-5-5",
       "attempts": 1,
-      "input_tokens": 4688,
-      "output_tokens": 774,
-      "cost_usd": 0.017116,
-      "footnotes": 24
+      "input_tokens": 4709,
+      "output_tokens": 834,
+      "cost_usd": 0.017758,
+      "footnotes": 27
     },
     "checker": [
       {
@@ -1299,80 +1412,83 @@
     },
     "path": [
       "Run for a given time (0 ms)",
-      "Clock (6 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (7 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (10 ms)",
-      "Written already? (1 ms)",
-      "Shopify orders (31 ms)",
-      "Stripe subscriptions (14 ms)",
-      "HubSpot deals (6 ms)",
-      "GA4 sessions (5 ms)",
-      "Bank statement (4 ms)",
-      "Build facts (42 ms)",
-      "Prompt (9 ms)",
-      "Claude writes the brief (5308 ms)",
-      "Check numbers (12 ms)",
-      "Passed? (1 ms)",
-      "Render (14 ms)",
+      "Clock (9 ms)",
+      "Recipients (11 ms)",
+      "Delivered this week (12 ms)",
+      "Who is due now? (12 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (13 ms)",
+      "Written already? (2 ms)",
+      "Shopify orders (50 ms)",
+      "Stripe subscriptions (19 ms)",
+      "HubSpot deals (8 ms)",
+      "GA4 sessions (7 ms)",
+      "Bank statement (5 ms)",
+      "Build facts (113 ms)",
+      "Prompt (13 ms)",
+      "Claude writes the brief (5721 ms)",
+      "Check numbers (23 ms)",
+      "Passed? (2 ms)",
+      "Render (11 ms)",
       "Archive (15 ms)",
       "Post to Slack (5 ms)",
       "One email per recipient (8 ms)",
-      "Send the brief (9 ms)",
-      "Delivery log (11 ms)"
+      "Send the brief (10 ms)",
+      "Delivery log (15 ms)"
     ]
   },
   {
-    "execution_id": "186",
+    "execution_id": "222",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-30T12:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 160,
+    "ms": 175,
     "week_start": "2026-11-23",
     "recipients": [
       "Maya 2026-11-30 07:00 America/New_York"
     ],
     "outcome": "sent the archived brief",
     "path": [
-      "Run for a given time (0 ms)",
-      "Clock (6 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (8 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (8 ms)",
+      "Run for a given time (1 ms)",
+      "Clock (9 ms)",
+      "Recipients (6 ms)",
+      "Delivered this week (10 ms)",
+      "Who is due now? (9 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (10 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (9 ms)",
-      "One email per recipient (10 ms)",
-      "Send the brief (13 ms)",
-      "Delivery log (15 ms)"
+      "Use the archived brief (10 ms)",
+      "One email per recipient (8 ms)",
+      "Send the brief (12 ms)",
+      "Delivery log (12 ms)"
     ]
   },
   {
-    "execution_id": "187",
+    "execution_id": "223",
     "status": "success",
     "mode": "webhook",
     "acting_for": "2026-11-30T14:00:00.000Z",
     "trigger": "run for a given time",
-    "ms": 140,
+    "ms": 184,
     "week_start": "2026-11-23",
     "recipients": [
       "Theo 2026-11-30 07:00 America/Phoenix"
     ],
     "outcome": "sent the archived brief",
     "path": [
-      "Run for a given time (1 ms)",
-      "Clock (7 ms)",
-      "Recipients (4 ms)",
-      "Who is due now? (14 ms)",
-      "Anyone due? (2 ms)",
-      "Already written? (8 ms)",
+      "Run for a given time (0 ms)",
+      "Clock (9 ms)",
+      "Recipients (5 ms)",
+      "Delivered this week (10 ms)",
+      "Who is due now? (10 ms)",
+      "Anyone due? (1 ms)",
+      "Already written? (10 ms)",
       "Written already? (1 ms)",
-      "Use the archived brief (6 ms)",
-      "One email per recipient (7 ms)",
-      "Send the brief (8 ms)",
-      "Delivery log (18 ms)"
+      "Use the archived brief (8 ms)",
+      "One email per recipient (9 ms)",
+      "Send the brief (11 ms)",
+      "Delivery log (14 ms)"
     ]
   }
 ]

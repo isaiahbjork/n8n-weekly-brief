@@ -2,6 +2,7 @@
 // written here, from the facts table, and links to a footnote that names its source and query.
 // Inlined into the "Render" Code node.
 import { formatValue, shortDate } from './format.js';
+import { BUSINESS } from './config.js';
 
 const REF = /\{([a-z0-9_]+(?:\.[a-z0-9_]+)+)\}/gi;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -55,7 +56,7 @@ export function renderBrief(draft, table, meta = {}) {
 <div style="font:12px ${SANS};color:${C.muted}">${sub ?? ''}</div></td>`);
   const mrrChange = byId.get('subs.mrr.change_4w');
   const tiles = [
-    [tile('Net sales', 'sales.net', () => arrow('sales.net.vs_base')), tile('Orders', 'sales.orders', () => arrow('sales.orders.vs_base')), tile('Subscription MRR', 'subs.mrr', () => mrrChange ? `<span style="color:${mrrChange.value >= 0 ? C.up : C.down}">${mrrChange.value >= 0 ? '+' : ''}${esc(val('subs.mrr.change_4w'))}</span><sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('subs.mrr.change_4w')}</sup> <span style="color:${C.muted}">in 4 weeks</span>` : '')],
+    [tile('Net sales', 'sales.net', () => arrow('sales.net.vs_base')), tile('Orders', 'sales.orders', () => arrow('sales.orders.vs_base')), tile('Subscription MRR', 'subs.mrr', () => mrrChange ? `<span style="color:${mrrChange.value >= 0 ? C.up : C.down}">${mrrChange.value >= 0 ? '+' : '−'}${esc(val('subs.mrr.change_4w'))}</span><sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('subs.mrr.change_4w')}</sup> <span style="color:${C.muted}">in 4 weeks</span>` : '')],
     [tile('Open pipeline', 'pipeline.open.value', () => `${esc(val('pipeline.open.count'))}<sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('pipeline.open.count')}</sup> open deals`), tile('Sessions', 'traffic.sessions', () => arrow('traffic.sessions.vs_base')), tile('Cash balance', 'cash.balance', () => `${esc(val('cash.in'))}<sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('cash.in')}</sup> in, ${esc(val('cash.out'))}<sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('cash.out')}</sup> out`)],
   ];
 
@@ -75,7 +76,7 @@ ${s.sentences.map(t => `<p style="margin:0 0 8px;font:15px/1.6 ${SANS};color:${C
 <div style="display:none;max-height:0;overflow:hidden">${esc(plain(draft.headline))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.paper}"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
-<tr><td style="font:600 11px ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.muted}">Hearthwood Coffee Roasters · Weekly brief</td></tr>
+<tr><td style="font:600 11px ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.muted}">${esc(BUSINESS.name)} · Weekly brief</td></tr>
 <tr><td style="font:13px ${SANS};color:${C.muted};padding-top:4px">Week of ${esc(weekLabel(table))}<!--RECIPIENT--></td></tr>
 <tr><td style="padding:18px 0 20px;font:600 24px/1.3 ${SERIF};color:${C.ink}">${headline}</td></tr>
 <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tiles.map(r => `<tr>${r.join('')}</tr>`).join('')}</table></td></tr>
@@ -87,7 +88,7 @@ ${sections}
 </table></td></tr></table></body></html>`;
 
   const text = [
-    `HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of ${weekLabel(table)}`,
+    `${BUSINESS.name.toUpperCase()} · WEEKLY BRIEF · Week of ${weekLabel(table)}`,
     '', plain(draft.headline), '',
     ...(draft.watch?.length ? ['NEEDS ATTENTION', ...draft.watch.map(w => `- ${plain(w.sentence)} Next: ${plain(w.action)}`), ''] : []),
     ...(draft.sections ?? []).flatMap(s => [s.heading.toUpperCase(), ...s.sentences.map(plain), '']),

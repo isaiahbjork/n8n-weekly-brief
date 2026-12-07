@@ -31,21 +31,34 @@ test('07:00 Monday local, in UTC, moves with each zone\'s own DST change', () =>
   assert.equal(iso(sendInstant('2026-10-26', r('America/New_York'))), '2026-11-02T12:00:00.000Z');
 });
 
-test('an hourly schedule matches each recipient exactly once a week, across DST changes', () => {
+test('with the delivery log, an hourly schedule sends each reader exactly once a week, at 07:00 local', () => {
   const people = [
-    { name: 'A', timezone: 'America/New_York' }, { name: 'B', timezone: 'America/Phoenix' },
-    { name: 'C', timezone: 'Europe/London' }, { name: 'D', timezone: 'Pacific/Auckland' }, { name: 'E', timezone: 'Asia/Kolkata' },
+    { name: 'A', email: 'a@x', timezone: 'America/New_York' }, { name: 'B', email: 'b@x', timezone: 'America/Phoenix' },
+    { name: 'C', email: 'c@x', timezone: 'Europe/London' }, { name: 'D', email: 'd@x', timezone: 'Pacific/Auckland' }, { name: 'E', email: 'e@x', timezone: 'Asia/Kolkata' },
   ];
-  const counts = new Map();
+  const log = []; // the delivery log: {week_start, email}
+  const sends = [];
   const start = Date.parse('2026-10-18T00:00:00Z');
   for (let t = start; t < start + 21 * 24 * HOUR; t += HOUR) {
-    for (const r of dueRecipients(t, people, { businessTz: 'America/New_York' })) {
-      const key = `${r.name} ${r.week_start}`;
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+    for (const r of dueRecipients(t, people, { businessTz: 'America/New_York', delivered: log })) {
+      sends.push({ ...r, t });
+      log.push({ week_start: r.week_start, email: r.email });
     }
   }
-  for (const n of counts.values()) assert.equal(n, 1);
-  assert.equal(new Set([...counts.keys()].map(k => k.split(' ')[0])).size, people.length);
+  const perWeek = new Map();
+  for (const s of sends) perWeek.set(`${s.name} ${s.week_start}`, (perWeek.get(`${s.name} ${s.week_start}`) ?? 0) + 1);
+  for (const n of perWeek.values()) assert.equal(n, 1);
+  for (const s of sends) assert.match(s.local_time, / 07:00$/);
+  assert.equal(new Set(sends.map(s => s.name)).size, people.length);
+});
+
+test('a missed 07:00 run is caught up at the next hour, and not repeated after that', () => {
+  const r = [{ name: 'Maya', email: 'maya@x', timezone: 'America/New_York' }];
+  const eight = Date.parse('2026-10-19T12:00:00Z'); // 08:00 EDT: the 07:00 run never happened
+  const [late] = dueRecipients(eight, r, { businessTz: 'America/New_York' });
+  assert.equal(late.local_time, '2026-10-19 08:00');
+  assert.deepEqual(dueRecipients(eight + HOUR, r, { businessTz: 'America/New_York', delivered: [{ week_start: late.week_start, email: 'MAYA@x' }] }), []);
+  assert.deepEqual(dueRecipients(Date.parse('2026-10-20T12:00:00Z'), r, { businessTz: 'America/New_York' }), []); // Tuesday
 });
 
 test('a reader far east of the business gets the business\'s last complete week', () => {

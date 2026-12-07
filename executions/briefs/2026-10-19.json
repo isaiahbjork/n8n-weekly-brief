@@ -3,49 +3,46 @@
   "status": "claude_after_retry",
   "model": "claude-sonnet-5-5",
   "attempts": 2,
-  "subject": "Net sales up 18% and the Riverside Hotel deal is won",
-  "input_tokens": 9043,
-  "output_tokens": 1302,
-  "cost_usd": 0.031106,
-  "generated_at": "2026-12-07T01:23:51.021Z",
+  "subject": "Net sales up 18% and Riverside Hotel signed",
+  "input_tokens": 9031,
+  "output_tokens": 1191,
+  "cost_usd": 0.029972,
+  "generated_at": "2026-12-07T01:49:13.341Z",
   "drafts": [
     {
       "attempt": 1,
       "ok": false,
       "draft": {
-        "subject": "Net sales up {sales.net.vs_base} and the Riverside Hotel deal is won",
-        "headline": "Close out the Riverside Hotel onboarding and push the two proposals, since sales and traffic are both running above the 4-week average.",
+        "subject": "Net sales up {sales.net.vs_base} and Riverside Hotel signed",
+        "headline": "Riverside Hotel is won at {deals.won.value} a year, so push the two proposals worth {pipeline.proposal.value} toward a decision this week.",
         "watch": [],
         "sections": [
           {
             "heading": "Sales",
             "sentences": [
               "Net sales rose {sales.net.vs_base} against the 4-week average to {sales.net}, on {sales.orders} orders.",
-              "Refunds were {refunds.amount} this week, so all product sales carried through to net.",
-              "Average order value edged up {sales.aov.vs_base} to {sales.aov}, so the gain came mostly from order volume."
+              "Average order value edged up {sales.aov.vs_base} to {sales.aov}, and refunds were {refunds.amount} this week."
             ]
           },
           {
             "heading": "Subscriptions",
             "sentences": [
-              "MRR ended the week at {subs.mrr}, up {subs.mrr.change_4w} over the last four weeks.",
-              "New subscriptions came in at {subs.new}, down {subs.new.vs_base} against the 4-week average.",
-              "Cancellations fell {subs.canceled.vs_base} against the average to {subs.canceled}, which kept weekly churn at {subs.churn_rate}."
+              "MRR closed the week at {subs.mrr}, up {subs.mrr.change_4w} over the last 4 weeks, across {subs.active} active subscriptions.",
+              "New sign-ups fell {subs.new.vs_base} against the 4-week average, but cancellations also fell {subs.canceled.vs_base}, which held weekly churn at {subs.churn_rate}."
             ]
           },
           {
             "heading": "Wholesale",
             "sentences": [
-              "{deals.won.1.name} was won this week, worth {deals.won.value} a year.",
-              "The open pipeline stands at {pipeline.open.value}, and {pipeline.proposal.value} of it sits at proposal stage.",
-              "No open deals are stalled, so the priority is getting proposals answered."
+              "{deals.won.1.name} was won, adding {deals.won.value} in annual value.",
+              "The open pipeline stands at {pipeline.open.value} and no open deals are stalled past the {deals.stall_threshold} limit."
             ]
           },
           {
             "heading": "Traffic",
             "sentences": [
               "Website sessions rose {traffic.sessions.vs_base} against the 4-week average to {traffic.sessions}.",
-              "Orders per session held at {traffic.conversion}, in line with the average, so the extra orders came from more visitors rather than better conversion."
+              "Orders per session held at {traffic.conversion}, so the extra sales came from more visitors rather than better conversion."
             ]
           },
           {
@@ -62,39 +59,36 @@
       "attempt": 2,
       "ok": true,
       "draft": {
-        "subject": "Net sales up {sales.net.vs_base} and the Riverside Hotel deal is won",
-        "headline": "Close out the Riverside Hotel onboarding and push the open proposals, since sales and traffic are both running above the 4-week average.",
+        "subject": "Net sales up {sales.net.vs_base} and Riverside Hotel signed",
+        "headline": "Riverside Hotel is won at {deals.won.value} a year, so push the proposals worth {pipeline.proposal.value} toward a decision this week.",
         "watch": [],
         "sections": [
           {
             "heading": "Sales",
             "sentences": [
               "Net sales rose {sales.net.vs_base} against the 4-week average to {sales.net}, on {sales.orders} orders.",
-              "Refunds were {refunds.amount} this week, so all product sales carried through to net.",
-              "Average order value edged up {sales.aov.vs_base} to {sales.aov}, so the gain came mostly from order volume."
+              "Average order value edged up {sales.aov.vs_base} to {sales.aov}, and refunds were {refunds.amount} this week."
             ]
           },
           {
             "heading": "Subscriptions",
             "sentences": [
-              "MRR ended the week at {subs.mrr}, up {subs.mrr.change_4w} over the last 4 weeks.",
-              "New subscriptions came in at {subs.new}, down {subs.new.vs_base} against the 4-week average.",
-              "Cancellations fell {subs.canceled.vs_base} against the average to {subs.canceled}, which kept weekly churn at {subs.churn_rate}."
+              "MRR closed the week at {subs.mrr}, up {subs.mrr.change_4w} over the last 4 weeks, across {subs.active} active subscriptions.",
+              "New sign-ups fell {subs.new.vs_base} against the 4-week average, but cancellations also fell {subs.canceled.vs_base}, which held weekly churn at {subs.churn_rate}."
             ]
           },
           {
             "heading": "Wholesale",
             "sentences": [
-              "{deals.won.1.name} was won this week, worth {deals.won.value} a year.",
-              "The open pipeline stands at {pipeline.open.value}, and {pipeline.proposal.value} of it sits at proposal stage.",
-              "No open deals are stalled, so the priority is getting proposals answered."
+              "{deals.won.1.name} was won, adding {deals.won.value} in annual value.",
+              "The open pipeline stands at {pipeline.open.value} and no open deals are stalled past the {deals.stall_threshold} limit."
             ]
           },
           {
             "heading": "Traffic",
             "sentences": [
               "Website sessions rose {traffic.sessions.vs_base} against the 4-week average to {traffic.sessions}.",
-              "Orders per session held at {traffic.conversion}, in line with the average, so the extra orders came from more visitors rather than better conversion."
+              "Orders per session held at {traffic.conversion}, so the extra sales came from more visitors rather than better conversion."
             ]
           },
           {
@@ -303,7 +297,7 @@
       "id": "subs.mrr.change_4w",
       "label": "MRR change over the last 4 weeks",
       "value": 578,
-      "unit": "usd",
+      "unit": "usd_change",
       "source": "Stripe subscriptions",
       "query": "subs.mrr minus MRR at the end of the week 4 weeks earlier"
     },
@@ -524,6 +518,6 @@
       "query": "Balance on the last line dated on or before the last day of the week"
     }
   ],
-  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 19–25\n\nClose out the Riverside Hotel onboarding and push the open proposals, since sales and traffic are both running above the 4-week average.\n\nSALES\nNet sales rose 18% against the 4-week average to $5,751, on 142 orders.\nRefunds were $0 this week, so all product sales carried through to net.\nAverage order value edged up 1.8% to $40.50, so the gain came mostly from order volume.\n\nSUBSCRIPTIONS\nMRR ended the week at $7,103, up $578 over the last 4 weeks.\nNew subscriptions came in at 5, down 17% against the 4-week average.\nCancellations fell 69% against the average to 1, which kept weekly churn at 0.4%.\n\nWHOLESALE\nRiverside Hotel: breakfast service was won this week, worth $16,800 a year.\nThe open pipeline stands at $37,200, and $20,400 of it sits at proposal stage.\nNo open deals are stalled, so the priority is getting proposals answered.\n\nTRAFFIC\nWebsite sessions rose 9.6% against the 4-week average to 5,507.\nOrders per session held at 2.6%, in line with the average, so the extra orders came from more visitors rather than better conversion.\n\nCASH\nMoney in was $6,989 against $6,546 going out.\nThe bank balance ended the week at $16,803.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $5,751 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 18% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 142 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-21T04:00:00.000Z&created_at_max=2026-10-26T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 8.6% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $7,103 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-10-26T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1792987199\n[6] MRR change over the last 4 weeks: $578 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $37,200 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 5,507 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-21..2026-10-25, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 9.6% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $16,803 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $6,989 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-07-27..2026-10-25\n[13] Money out: $6,546 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-07-27..2026-10-25\n[14] Refunds: $0 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-21T04:00:00.000Z&created_at_max=2026-10-26T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[15] Average order value, change against the 4-week average: 1.8% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[16] Average order value: $40.50 (Shopify orders) sales.gross / sales.orders\n[17] New subscriptions: 5 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1792987199\n[18] New subscriptions, change against the 4-week average: 17% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[19] Canceled subscriptions, change against the 4-week average: 69% (Stripe subscriptions) (subs.canceled - subs.canceled.base) / subs.canceled.base\n[20] Canceled subscriptions: 1 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1792987199\n[21] Weekly churn: 0.4% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[22] Annual value won this week: $16,800 (HubSpot deals) sum(amount) of deals won in the week\n[23] Annual value at proposal stage: $20,400 (HubSpot deals) sum(amount) of open deals at contractsent\n[24] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude. The first draft failed the number check; the second passed.",
-  "slack": "*Weekly brief · Oct 19–25*\nClose out the Riverside Hotel onboarding and push the open proposals, since sales and traffic are both running above the 4-week average.\n\nNet sales: $5,751 · Orders: 142 · Subscription MRR at the end of the week: $7,103 · Website sessions: 5,507 · Bank balance at the end of the week: $16,803"
+  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 19–25\n\nRiverside Hotel is won at $16,800 a year, so push the proposals worth $20,400 toward a decision this week.\n\nSALES\nNet sales rose 18% against the 4-week average to $5,751, on 142 orders.\nAverage order value edged up 1.8% to $40.50, and refunds were $0 this week.\n\nSUBSCRIPTIONS\nMRR closed the week at $7,103, up $578 over the last 4 weeks, across 233 active subscriptions.\nNew sign-ups fell 17% against the 4-week average, but cancellations also fell 69%, which held weekly churn at 0.4%.\n\nWHOLESALE\nRiverside Hotel: breakfast service was won, adding $16,800 in annual value.\nThe open pipeline stands at $37,200 and no open deals are stalled past the 21 days limit.\n\nTRAFFIC\nWebsite sessions rose 9.6% against the 4-week average to 5,507.\nOrders per session held at 2.6%, so the extra sales came from more visitors rather than better conversion.\n\nCASH\nMoney in was $6,989 against $6,546 going out.\nThe bank balance ended the week at $16,803.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Annual value won this week: $16,800 (HubSpot deals) sum(amount) of deals won in the week\n[2] Annual value at proposal stage: $20,400 (HubSpot deals) sum(amount) of open deals at contractsent\n[3] Net sales: $5,751 (Shopify orders) sales.gross - refunds.amount\n[4] Net sales, change against the 4-week average: 18% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[5] Orders: 142 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-21T04:00:00.000Z&created_at_max=2026-10-26T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[6] Orders, change against the 4-week average: 8.6% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[7] Subscription MRR at the end of the week: $7,103 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-10-26T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1792987199\n[8] MRR change over the last 4 weeks: $578 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[9] Open pipeline, annual value: $37,200 (HubSpot deals) sum(amount) of those deals\n[10] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[11] Website sessions: 5,507 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-21..2026-10-25, dimensions date + sessionDefaultChannelGroup, metric sessions\n[12] Website sessions, change against the 4-week average: 9.6% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[13] Bank balance at the end of the week: $16,803 (Bank statement) Balance on the last line dated on or before the last day of the week\n[14] Money in: $6,989 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-07-27..2026-10-25\n[15] Money out: $6,546 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-07-27..2026-10-25\n[16] Average order value, change against the 4-week average: 1.8% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[17] Average order value: $40.50 (Shopify orders) sales.gross / sales.orders\n[18] Refunds: $0 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-21T04:00:00.000Z&created_at_max=2026-10-26T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[19] Active subscriptions at the end of the week: 233 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1792987199\n[20] New subscriptions, change against the 4-week average: 17% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[21] Canceled subscriptions, change against the 4-week average: 69% (Stripe subscriptions) (subs.canceled - subs.canceled.base) / subs.canceled.base\n[22] Weekly churn: 0.4% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[23] Days without a stage change before a deal counts as stalled: 21 days (Report settings) STALL_DAYS in src/facts.js\n[24] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude. The first draft failed the number check; the second passed.",
+  "slack": "*Weekly brief · Oct 19–25*\nRiverside Hotel is won at $16,800 a year, so push the proposals worth $20,400 toward a decision this week.\n\nNet sales: $5,751 · Orders: 142 · Subscription MRR at the end of the week: $7,103 · Website sessions: 5,507 · Bank balance at the end of the week: $16,803"
 }

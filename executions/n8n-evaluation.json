@@ -1,0 +1,200 @@
+{
+  "workflow": "Hearthwood · Weekly brief evaluation",
+  "test_run": "Es1L6JsnDyPaIEzc",
+  "status": "completed",
+  "run_at": "2026-12-07T01:51:57.146Z",
+  "completed_at": "2026-12-07T01:51:57.908Z",
+  "metrics": {
+    "completionTokens": 0,
+    "promptTokens": 0,
+    "totalTokens": 0,
+    "executionTime": 39.916666666666664,
+    "planted_named": 1,
+    "anomalies_covered": 1,
+    "untraced_numbers": 0,
+    "first_draft_passed": 0.4166666666666667,
+    "cost_usd": 0.027361833333333332
+  },
+  "cases": [
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 1,
+        "cost_usd": 0.015168,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 73
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.036414,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 38
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.032588,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 44
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.030366,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 43
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.032098,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 31
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 1,
+        "cost_usd": 0.016478,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 38
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.029972,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 28
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.039464,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 31
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 0,
+        "cost_usd": 0.04112,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 42
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 1,
+        "cost_usd": 0.018368,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 42
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 1,
+        "cost_usd": 0.018548,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 31
+      }
+    },
+    {
+      "status": "success",
+      "inputs": {},
+      "metrics": {
+        "planted_named": 1,
+        "anomalies_covered": 1,
+        "untraced_numbers": 0,
+        "first_draft_passed": 1,
+        "cost_usd": 0.017758,
+        "completionTokens": 0,
+        "promptTokens": 0,
+        "totalTokens": 0,
+        "executionTime": 38
+      }
+    }
+  ]
+}

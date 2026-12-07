@@ -1,0 +1,78 @@
+{
+  "name": "Hearthwood · Weekly brief alerts",
+  "nodes": [
+    {
+      "id": "6eca3ff3-5f80-ea62-0ecf-56972538427b",
+      "name": "When the brief fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a4fc9277-63c2-fbaa-1f15-97a54c5dee46",
+      "name": "Describe the failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const e = $input.first().json;\nconst node = e.execution?.lastNodeExecuted ?? 'unknown node';\nconst message = e.execution?.error?.message ?? 'no message';\nreturn [{ json: { text: `*Weekly brief failed* at \"${node}\": ${message}\\nExecution ${e.execution?.id ?? '?'}: ${e.execution?.url ?? ''}\\nReaders not yet in the delivery log are retried at the next hourly run.` } }];"
+      }
+    },
+    {
+      "id": "a6899d18-7651-6b49-9fda-30d80c8ec132",
+      "name": "Alert in Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When the brief fails": {
+      "main": [
+        [
+          {
+            "node": "Describe the failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe the failure": {
+      "main": [
+        [
+          {
+            "node": "Alert in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

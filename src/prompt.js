@@ -1,7 +1,8 @@
 // The request the "Write the brief" step sends to Claude: a system prompt, the facts table as data, and a
 // JSON schema for the answer. Claude sees every value so it can judge what matters, but writes {fact.id}
 // wherever a number goes; the renderer fills the numbers in. Inlined into the "Prompt" Code node.
-import { formatValue } from './format.js';
+import { formatValue, CHANGE_UNITS } from './format.js';
+import { BUSINESS } from './config.js';
 
 export const MODEL = 'claude-sonnet-5-5';
 export const SECTIONS = ['Sales', 'Subscriptions', 'Wholesale', 'Traffic', 'Cash'];
@@ -15,15 +16,15 @@ export function costUsd(model, usage = {}) {
   return (input * inP + (usage.output_tokens ?? 0) * outP) / 1e6;
 }
 
-const SYSTEM = `You write the Monday brief for the owner of Hearthwood Coffee Roasters, a small-batch roaster in Asheville, NC that sells bags online, runs a coffee subscription and sells wholesale to cafes and shops.
+const SYSTEM = `You write the Monday brief for the owner of ${BUSINESS.name}, ${BUSINESS.about}.
 
 The facts table holds every number you may use. It was computed in code from Shopify, Stripe, HubSpot, GA4 and the bank statement.
 
 How numbers work in this brief:
 - Never type a number. Every amount, count, percentage, date or duration goes in as a citation: the fact id in braces, like {sales.net}. The citation is replaced by the value from the table, formatted.
-- Quantities in words are numbers too: "three weeks", "twice", "doubled", "a dozen". Cite the fact instead, or leave the number out.
+- Quantities in words are numbers too: "two deals", "one win", "both", "twice", "doubled", "half". Cite the fact instead, or leave the number out.
 - If a number you want is not in the table, do not compute it and do not estimate it. Say it without the number or leave it out.
-- A change fact (unit pct_change) shows its size only, like "17%". Say which way it went in words, matching its direction: "net sales fell {sales.net.vs_base} against the 4-week average".
+- A change fact (unit pct_change or usd_change) shows its size only, like "17%" or "$396". Say which way it went in words, matching its direction: "net sales fell {sales.net.vs_base} against the 4-week average".
 - Names in the table (products, deals, payees) may be written as they are.
 
 What to write:
@@ -62,7 +63,7 @@ export const OUTPUT_SCHEMA = {
 export function factsForPrompt(table) {
   return table.facts.map(f => {
     const row = { id: f.id, label: f.label, shows_as: formatValue(f.value, f.unit), unit: f.unit, source: f.source };
-    if (f.unit === 'pct_change') row.direction = f.value > 0 ? 'up' : f.value < 0 ? 'down' : 'flat';
+    if (CHANGE_UNITS.includes(f.unit)) row.direction = f.value > 0 ? 'up' : f.value < 0 ? 'down' : 'flat';
     return row;
   });
 }

@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { untracedNumbers } from '../src/audit.js';
+import { zonedParts } from '../src/time.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'executions');
@@ -21,6 +23,7 @@ const watchCites = (draft, anomaly) => {
 };
 
 let planted = 0, flagged = 0, flaggedCovered = 0, firstDraftCovered = 0, numbers = 0;
+const untraced = {};
 const rejectedKinds = {};
 for (const b of briefs) {
   const final = b.drafts.at(-1).draft;
@@ -34,10 +37,21 @@ for (const b of briefs) {
   const p = PLANTED[b.week_start];
   if (p && watchCites(final, b.anomalies.find(a => a.id === p) ?? { id: p, facts: [] })) planted++;
   for (const s of strings(final)) for (const m of s.matchAll(REF)) if (byId.get(m[1])?.unit !== 'text') numbers++;
+  const left = untracedNumbers(b.text, b.facts);
+  if (left.length) untraced[b.week_start] = left;
   for (const r of b.rejected) for (const v of r.violations) rejectedKinds[`${v.kind}: ${v.found.toLowerCase()}`] = (rejectedKinds[`${v.kind}: ${v.found.toLowerCase()}`] ?? 0) + 1;
 }
 
 const written = runs.filter(r => r.outcome === 'wrote the brief');
+// Each delivery happened in a run acting for that reader's Monday 07:00 (the 12 weeks were replayed with
+// "Run for a given time" set to those hours; the hourly schedule matches the same hours).
+let at0700 = 0, deliveredInRuns = 0;
+for (const r of runs) for (const line of r.recipients ?? []) {
+  deliveredInRuns++;
+  const tz = line.split(' ').at(-1);
+  const p = zonedParts(Date.parse(r.acting_for), tz);
+  if (p.weekday === 1 && p.hour === 7) at0700++;
+}
 const ms = written.map(r => r.ms).sort((a, b) => a - b);
 const cost = briefs.reduce((a, b) => a + b.cost_usd, 0);
 const calls = briefs.reduce((a, b) => a + b.attempts, 0);
@@ -47,8 +61,9 @@ const result = {
   planted_events_in_their_week: `${planted} of ${Object.keys(PLANTED).length}`,
   flagged_anomalies_covered: `${flaggedCovered} of ${flagged}`,
   flagged_anomalies_covered_by_first_drafts: `${firstDraftCovered} of ${flagged}`,
-  numbers_in_sent_briefs: numbers,
-  numbers_traced_to_the_facts_table: `${numbers} of ${numbers} (each is a {fact.id} citation rendered from the table)`,
+  numbers_cited_in_final_drafts: numbers,
+  sent_texts_with_an_untraced_number: `${Object.keys(untraced).length} of ${briefs.length}`,
+  untraced_numbers_in_sent_texts: untraced,
   first_drafts_rejected: `${briefs.filter(b => !b.drafts[0].ok).length} of ${briefs.length}`,
   sent_after_one_retry: briefs.filter(b => b.status === 'claude_after_retry').length,
   sent_as_plain_template: briefs.filter(b => b.status === 'plain_template').length,
@@ -62,7 +77,7 @@ const result = {
   generation_ms_max: ms.at(-1),
   executions: runs.length,
   emails_sent: deliveries.length,
-  emails_at_0700_local: deliveries.filter(d => / 07:00$/.test(d.local_time)).length,
+  deliveries_in_the_run_for_the_readers_0700: `${at0700} of ${deliveredInRuns}`,
 };
 fs.writeFileSync(path.join(dir, 'eval.json'), JSON.stringify(result, null, 2) + '\n');
 for (const [k, v] of Object.entries(result)) console.log(`${k.padEnd(44)} ${typeof v === 'object' ? JSON.stringify(v) : v}`);

@@ -8,20 +8,20 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: node --test test/*.test.js
-      - name: Score the recorded run
-        run: node scripts/eval.mjs
+      - name: Score the recorded run (fails if the scores no longer match the committed eval.json)
+        run: node scripts/eval.mjs && git diff --exit-code executions/eval.json
 
   n8n:
     name: n8n end to end
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: bash test/n8n.e2e.sh

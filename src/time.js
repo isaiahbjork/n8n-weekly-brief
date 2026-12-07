@@ -101,20 +101,25 @@ export function lastCompleteWeekStart(instant, tz) {
 }
 
 /**
- * Which recipients are due at `instant`: those for whom it is Monday and the local hour is the send hour.
- * The workflow's Schedule Trigger fires at minute 0 of every hour, so each recipient matches exactly one
- * firing per week, whatever their offset and whether or not DST changed that weekend.
+ * Which recipients are due at `instant`: those for whom it is Monday, at or after the send hour, local time, and
+ * who have not had their week's brief yet. The workflow's Schedule Trigger fires at minute 0 of every hour, so a
+ * reader is normally due once, at 07:00 their time, across DST changes; if that firing is missed (n8n was down)
+ * the next one catches up, and `delivered` ([{week_start, email}] from the delivery log) stops repeats.
+ *
+ * A reader's week is the business's last complete week as of their own Monday 07:00. A reader far east of the
+ * business (Auckland for a New York shop) reaches Monday while the business is still in Sunday, so they get the
+ * week before; fixing it at their 07:00 keeps a catch-up later that day on the same week.
  */
-export function dueRecipients(instant, recipients, { businessTz, weekday = 1, hour = 7 }) {
-  // The week is the business's last complete week. A recipient far east of the business (Auckland for a
-  // New York shop) reaches Monday 07:00 while the business is still in Sunday, so they get the week before.
-  const weekStart = lastCompleteWeekStart(instant, businessTz);
-  return recipients
-    .filter(r => {
-      const p = zonedParts(instant, r.timezone);
-      return p.weekday === weekday && p.hour === hour;
-    })
-    .map(r => ({ ...r, local_time: `${localDate(instant, r.timezone)} ${String(hour).padStart(2, '0')}:00`, week_start: weekStart }));
+export function dueRecipients(instant, recipients, { businessTz, weekday = 1, hour = 7, delivered = [] }) {
+  const done = new Set(delivered.map(d => `${d.week_start} ${String(d.email).toLowerCase()}`));
+  return recipients.flatMap(r => {
+    const p = zonedParts(instant, r.timezone);
+    if (p.weekday !== weekday || p.hour < hour) return [];
+    const today = localDate(instant, r.timezone);
+    const weekStart = lastCompleteWeekStart(zonedToUtc({ ...parseDate(today), hour }, r.timezone), businessTz);
+    if (done.has(`${weekStart} ${String(r.email).toLowerCase()}`)) return [];
+    return [{ ...r, local_time: `${today} ${String(p.hour).padStart(2, '0')}:00`, week_start: weekStart }];
+  });
 }
 
 /** The UTC instant a recipient's Monday send falls on, for the week starting `weekStart` (sent the Monday after). */

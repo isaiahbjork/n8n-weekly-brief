@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 const n8n = await n8nClient();
 const wf = (await n8n.api('GET', '/workflows')).find(w => w.name === 'Hearthwood · Weekly brief');
 const runs = JSON.parse(fs.readFileSync(path.join(root, 'executions', 'executions.json'), 'utf8'));
-const retried = runs.find(r => r.week_start === '2026-09-14' && r.brief); // the first draft typed "Two deals were lost"
+const retried = runs.find(r => r.week_start === '2026-10-26' && r.brief); // the first draft's subject said sessions "halved"
 const archive = await n8n.tableByName('weekly_briefs');
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -47,6 +47,25 @@ await page.goto(`${base}/workflow/${wf.id}/executions/${retried.execution_id}`);
 await tidy(); await hidePanels();
 await page.waitForTimeout(1500);
 await page.screenshot({ path: path.join(out, 'execution-retry.png') });
+
+// the n8n Evaluation over the 12 archived weeks
+const evalWf = (await n8n.api('GET', '/workflows')).find(w => w.name === 'Hearthwood · Weekly brief evaluation');
+await page.setViewportSize({ width: 1900, height: 1000 });
+await page.goto(`${base}/workflow/${evalWf.id}/evaluation`);
+await tidy(); await hidePanels();
+await page.waitForTimeout(1500);
+try { // chart the metric that matters: numbers in the sent text that the facts table can't account for
+  await page.locator('.el-select, [class*="select" i]').first().click();
+  await page.getByText('untraced_numbers', { exact: true }).last().click();
+  await page.waitForTimeout(800);
+} catch {}
+await page.screenshot({ path: path.join(out, 'evaluation.png') });
+try { // one run, week by week
+  await page.getByText('#2', { exact: true }).first().click();
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: path.join(out, 'evaluation-run.png') });
+} catch {}
+await page.setViewportSize({ width: 1600, height: 1000 });
 
 await page.goto(`${base}/projects/${n8n.project.id}/datatables/${archive.id}`);
 await tidy();

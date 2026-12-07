@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { formatValue } from '../src/format.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(root, 'site');
@@ -24,11 +25,11 @@ const weeks = fs.readdirSync(path.join(root, 'executions', 'briefs')).filter(f =
     tokens: [b.input_tokens, b.output_tokens],
     tags: b.anomalies.map(a => TAGS[a.id] ?? (a.id.startsWith('anomaly.stalled') ? 'stalled deal' : a.id.replace('anomaly.', ''))),
     drafts: b.drafts.map(d => ({ attempt: d.attempt, ok: d.ok, draft: d.draft, violations: (b.rejected.find(r => r.attempt === d.attempt)?.violations ?? []) })),
-    facts: b.facts.map(f => [f.id, f.label, f.value, f.unit, f.source, f.query]),
+    facts: b.facts.map(f => [f.id, f.label, formatValue(f.value, f.unit) + (['pct_change', 'usd_change'].includes(f.unit) && f.value ? (f.value > 0 ? ' up' : ' down') : ''), f.unit, f.source, f.query]),
     run: run ? { id: run.execution_id, ms: run.ms, acting_for: run.acting_for, path: run.path } : null,
   };
 });
-for (const f of ['canvas.png', 'execution-retry.png', 'mailpit.png', 'slack.png', 'archive-table.png']) {
+for (const f of ['canvas.png', 'execution-retry.png', 'evaluation-run.png', 'mailpit.png', 'slack.png', 'archive-table.png']) {
   const src = path.join(root, 'docs', 'screenshots', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(site, 'img', f));
 }
@@ -78,7 +79,7 @@ h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}.sub{colo
 .viewer{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-bottom:48px}
 .weeks{display:flex;flex-direction:column;gap:6px}
 .wk{all:unset;cursor:pointer;display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.wk:hover{border-color:#3a3a3a}.wk[aria-selected=true]{border-color:var(--accent);background:#1a1411}
+.wk:hover{border-color:#3a3a3a}.wk:focus-visible,.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.wk[aria-selected=true]{border-color:var(--accent);background:#1a1411}
 .wk .d{font-weight:600;font-size:14px}.wk .s{color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .chip{font:500 10.5px var(--mono);letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:#202020;color:var(--muted)}
@@ -117,16 +118,16 @@ footer .sig{width:150px}
 <header><div>
 <div class="brand">n8n-weekly-brief · open source · MIT</div>
 <h1>A Monday report where Claude <em>never types a number</em>.</h1>
-<p class="lede">An n8n workflow for a coffee roaster. Code builds a facts table from Shopify, Stripe, HubSpot, GA4 and the bank statement. Claude writes the brief by citing fact ids, and a checker rejects any draft with a number it can't trace, then sends one email per reader at 07:00 their time. Below are 12 Mondays recorded with <code>${esc(ev.model)}</code> through a real local n8n 3.4.4, on sample data.</p>
+<p class="lede">An n8n workflow for a coffee roaster. Code builds a facts table from Shopify, Stripe, HubSpot, GA4 and the bank statement. Claude writes the brief by citing fact ids, and a checker rejects any draft with a number it can't trace, then sends one email per reader at 07:00 their time. Below are 12 Mondays recorded with <code>${esc(ev.model)}</code> through a real local n8n 3.4.4, on sample data, replayed with the clock set to each reader&rsquo;s 07:00.</p>
 <div class="links"><a class="btn primary" href="${REPO}">View on GitHub</a><a class="btn" href="${REPO}/blob/main/workflows/weekly-brief.json">Workflow JSON</a><a class="btn" href="${REPO}/tree/main/executions">Recorded runs</a></div>
 </div><div class="sig" title="Isaiah Bjorklund">${signature}</div></header>
 
 <div class="stats">
-<div class="stat"><b>${ev.numbers_in_sent_briefs} / ${ev.numbers_in_sent_briefs}</b><span>numbers in the sent briefs cited from the facts table, none typed</span></div>
-<div class="stat"><b>${ev.first_drafts_rejected.replace(' of ', ' / ')}</b><span>first drafts rejected by the checker; each passed on one retry</span></div>
-<div class="stat"><b>${ev.planted_events_in_their_week.replace(' of ', ' / ')}</b><span>planted problems named in the week they started</span></div>
+<div class="stat"><b>${ev.numbers_cited_in_final_drafts} / ${ev.numbers_cited_in_final_drafts}</b><span>numbers in the sent briefs cited from the facts table; an audit of the sent text found no other</span></div>
+<div class="stat"><b>${ev.first_drafts_rejected.replace(' of ', ' / ')}</b><span>first drafts sent back for a quantity typed in words; each passed on one retry</span></div>
+<div class="stat"><b>${ev.planted_events_in_their_week.replace(' of ', ' / ')}</b><span>planted problems named in the week each crossed its threshold</span></div>
 <div class="stat"><b>${money(ev.cost_usd_per_week)}</b><span>Claude cost per weekly brief (${ev.claude_calls} calls, ${money(ev.cost_usd_total)} total)</span></div>
-<div class="stat"><b>${ev.emails_at_0700_local} / ${ev.emails_sent}</b><span>emails sent at 07:00 local, London, New York and Phoenix, across two DST changes</span></div>
+<div class="stat"><b>${ev.deliveries_in_the_run_for_the_readers_0700.replace(' of ', ' / ')}</b><span>readers sent their brief in the run for their own Monday 07:00, across two DST changes</span></div>
 </div>
 
 <p class="label">The 12 recorded weeks</p>
@@ -148,8 +149,10 @@ footer .sig{width:150px}
 </div>
 
 <p class="label">In n8n</p>
-<div class="shot"><img src="img/execution-retry.png" alt="The n8n execution for the week of Sep 14: the first draft fails the number check, the loop runs Prompt and Claude again, and the second draft passes" loading="lazy"></div>
-<p class="cap">The run for the week of Sep 14 in n8n 3.4.4: the first draft wrote "Two deals were lost", a count typed instead of cited, so the checker sent it back once; the second draft cites <code>{deals.lost.count}</code> and passed. 28 nodes; the logic in the Code nodes is <code>src/*.js</code>, inlined by the build script and unit-tested outside n8n.</p>
+<div class="shot"><img src="img/execution-retry.png" alt="The n8n execution for the week of Oct 26: the first draft fails the number check, the loop runs Prompt and Claude again, and the second draft passes" loading="lazy"></div>
+<p class="cap">The run for the week of Oct 26 in n8n 3.4.4, when a broken tag hid half the sessions. The first draft's subject said sessions "halved", a quantity no fact backs, so the checker sent it back once and the second draft passed. The logic in the Code nodes is <code>src/*.js</code>, inlined by the build script and unit-tested outside n8n.</p>
+<div class="shot"><img src="img/evaluation-run.png" alt="The n8n Evaluation run over the 12 archived weeks" loading="lazy"></div>
+<p class="cap">The 12 weeks as an n8n Evaluation: each archived brief scored for the planted problem, anomaly coverage, numbers the facts table can't account for, whether the first draft passed, and cost.</p>
 <div class="two">
 <div><div class="shot"><img src="img/mailpit.png" alt="The refund-spike brief in the Mailpit inbox" loading="lazy"></div><p class="cap">The refund-spike week as Maya received it (real SMTP to a local catcher).</p></div>
 <div><div class="shot"><img src="img/slack.png" alt="The Slack-shaped channel stand-in with the weekly posts" loading="lazy"></div><p class="cap">The same brief, short form, in a Slack-shaped stand-in channel.</p></div>
@@ -163,17 +166,7 @@ const W = JSON.parse(document.getElementById('data').textContent);
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const day = iso => { const [, m, d] = iso.split('-').map(Number); return MONTHS[m - 1] + ' ' + d; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmt = (v, u) => {
-  if (u === 'usd') return (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
-  if (u === 'usd_cents') return '$' + v.toFixed(2);
-  if (u === 'count') return v.toLocaleString('en-US');
-  if (u === 'pct') return (v * 100).toFixed(1) + '%';
-  if (u === 'pct_change') { const p = Math.abs(v * 100); return (v < 0 ? '▼ ' : v > 0 ? '▲ ' : '') + (p >= 10 ? Math.round(p) : p.toFixed(1)) + '%'; }
-  if (u === 'days') return v + ' days';
-  if (u === 'date') return day(v);
-  return String(v);
-};
-let cur = Math.max(0, W.findIndex(w => w.week === (location.hash.slice(1) || '2026-10-12'))), tab = 'email';
+let cur = Math.max(0, W.findIndex(w => w.week === (location.hash.slice(1) || '2026-10-26'))), tab = 'email';
 const weeksEl = document.getElementById('weeks');
 W.forEach((w, i) => {
   const b = document.createElement('button');
@@ -207,7 +200,7 @@ function render() {
     (d.violations.length ? '<ul class="viol">' + d.violations.map(v => '<li><b>' + esc(v.found) + '</b> in ' + esc(v.where) + ': ' + esc(v.detail) + '</li>').join('') + '</ul>' : '') +
     '<div class="sent">' + draftHtml(d.draft, d.violations) + '</div></div>').join('');
   if (tab === 'facts') body.innerHTML = '<table><thead><tr><th>Fact</th><th>Value</th><th>Source and query</th></tr></thead><tbody>' +
-    w.facts.map(f => '<tr><td class="id">' + esc(f[0]) + '</td><td class="v">' + esc(fmt(f[2], f[3])) + '</td><td><div>' + esc(f[1]) + ' · ' + esc(f[4]) + '</div><div class="q">' + esc(f[5]) + '</div></td></tr>').join('') + '</tbody></table>';
+    w.facts.map(f => '<tr><td class="id">' + esc(f[0]) + '</td><td class="v">' + esc(f[2]) + '</td><td><div>' + esc(f[1]) + ' · ' + esc(f[4]) + '</div><div class="q">' + esc(f[5]) + '</div></td></tr>').join('') + '</tbody></table>';
   if (tab === 'run') {
     const steps = (w.run?.path ?? []).map(s => { const m = /^(.*) \\((\\d+) ms\\)$/.exec(s); return { n: m[1], ms: +m[2] }; });
     const max = Math.max(...steps.map(s => s.ms), 1);

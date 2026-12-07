@@ -3,20 +3,20 @@
 // that does not exist, if a sentence says "rose" next to a change that fell (or the reverse), or if a flagged
 // anomaly is missing or uncited. Inlined into the "Check numbers" Code node.
 
-import { formatValue } from './format.js';
+import { formatValue, CHANGE_UNITS } from './format.js';
 
 const REF = /\{([a-z0-9_]+(?:\.[a-z0-9_]+)+)\}/gi;
 
-// Spelled-out quantities count as numbers. Ordinal words (first, second, third) do not, and "one" is left out
-// because it is mostly a pronoun ("no one", "one of").
+// Spelled-out quantities count as numbers, including "both", "a couple", "half". Ordinal words (first, second,
+// third) do not. "One" counts when it is a quantity ("one wholesale win"), not in "one of", "no one" or "one-off".
 const NUMBER_WORDS = [
   'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'thirty', 'forty', 'fifty',
   'sixty', 'seventy', 'eighty', 'ninety', 'hundred', 'hundreds', 'thousand', 'thousands', 'million', 'millions',
   'billion', 'dozen', 'dozens', 'twice', 'double', 'doubled', 'doubling', 'triple', 'tripled', 'tripling',
-  'quadrupled', 'halved', 'percent', 'percentage',
+  'quadrupled', 'halved', 'half', 'both', 'pair', 'couple', 'zero', 'single', 'percent', 'percentage',
 ];
-const NUMBER_WORD_RE = new RegExp(`\\b(${NUMBER_WORDS.join('|')})\\b`, 'gi');
+const NUMBER_WORD_RE = new RegExp(`\\b(${NUMBER_WORDS.join('|')})\\b|(?<!\\b(?:no|any|every|some|each|this|that|which)\\s)\\bone\\b(?!\\s+of\\b|-|\\s+another\\b)`, 'gi');
 const DIGIT_RE = /[$€£]?\d[\d,.:/%]*(?:[-–](?:\d[\d,.]*|[a-z]+))?/gi;
 
 // The report's comparison window is part of its method (named in the email's footer), not a fact about the
@@ -25,6 +25,14 @@ export const METHOD_PHRASES = ['4-week', 'four-week', '4 weeks', 'four weeks'];
 
 const UP = new Set(['rose', 'rise', 'rises', 'rising', 'up', 'increase', 'increased', 'increasing', 'grew', 'grow', 'growing', 'higher', 'above', 'jumped', 'jump', 'climbed', 'gained', 'gain', 'ahead', 'more', 'better']);
 const DOWN = new Set(['fell', 'fall', 'falls', 'falling', 'down', 'decrease', 'decreased', 'decreasing', 'dropped', 'drop', 'declined', 'decline', 'lower', 'below', 'slipped', 'slid', 'less', 'fewer', 'shrank', 'behind', 'lost', 'worse', 'off']);
+
+/** Numbers written in plain text, in digits or words: [{found, kind: 'digits' | 'words'}]. */
+export function findNumbers(text) {
+  return [
+    ...[...text.matchAll(DIGIT_RE)].map(m => ({ found: m[0].trim().replace(/[.,]$/, ''), kind: 'digits', index: m.index })),
+    ...[...text.matchAll(NUMBER_WORD_RE)].map(m => ({ found: m[0], kind: 'words', index: m.index })),
+  ].sort((a, b) => a.index - b.index);
+}
 
 /** Every string in a draft, with where it sits (for error messages). */
 export function draftStrings(draft) {
@@ -38,7 +46,7 @@ export function draftStrings(draft) {
 }
 
 /** The literal text of a sentence with citations and allowed names blanked out (same length, so offsets hold). */
-function literalText(text, allowed) {
+export function literalText(text, allowed) {
   let t = text.replace(REF, m => ' '.repeat(m.length));
   for (const phrase of allowed) {
     if (!phrase) continue;
@@ -57,13 +65,11 @@ const words = s => s.toLowerCase().match(/[a-z]+/g) ?? [];
 export function claimedDirection(text, refIndex, refLength) {
   const masked = text.replace(REF, m => ' '.repeat(m.length)); // fact ids contain dots; keep them out of clause breaks
   const clauseStart = Math.max(masked.lastIndexOf('.', refIndex), masked.lastIndexOf(';', refIndex), masked.lastIndexOf(',', refIndex), -1) + 1;
-  const after = words(masked.slice(refIndex + refLength).split(/[.;,]/)[0]).slice(0, 3);
-  for (const w of after) {
-    if (UP.has(w)) return 'up';
-    if (DOWN.has(w)) return 'down';
-  }
+  // The verb before the citation decides ("fell {x} more than expected"); words after it only when there is none
+  // ("{x} lower than the average").
   const before = words(masked.slice(clauseStart, refIndex)).slice(-6).reverse();
-  for (const w of before) {
+  const after = words(masked.slice(refIndex + refLength).split(/[.;,]/)[0]).slice(0, 3);
+  for (const w of [...before, ...after]) {
     if (UP.has(w)) return 'up';
     if (DOWN.has(w)) return 'down';
   }
@@ -88,19 +94,18 @@ export function checkDraft(draft, table) {
       const fact = byId.get(m[1]);
       if (!fact) { violations.push({ kind: 'unknown_fact', where, found: m[0], detail: `there is no fact with id ${m[1]}` }); continue; }
       cited.add(fact.id);
-      if (fact.unit === 'pct_change' && fact.value !== 0) {
+      if (CHANGE_UNITS.includes(fact.unit) && fact.value !== 0) {
         const said = claimedDirection(text, m.index, m[0].length);
         const is = fact.value > 0 ? 'up' : 'down';
         if (said && said !== is) violations.push({ kind: 'wrong_direction', where, found: m[0], detail: `the sentence says ${said}, but ${fact.id} went ${is}` });
       }
     }
-    const lit = literalText(text, allowed);
-    for (const m of lit.matchAll(DIGIT_RE)) {
-      const found = m[0].trim().replace(/[.,]$/, '');
-      const same = table.facts.filter(f => f.unit !== 'text' && formatValue(f.value, f.unit) === found).map(f => `{${f.id}}`);
-      violations.push({ kind: 'typed_number', where, found, detail: same.length ? `typed instead of cited; cite ${same.slice(0, 3).join(' or ')}` : 'a number that is not in the facts table; cite a fact or reword without it' });
+    for (const n of findNumbers(literalText(text, allowed))) {
+      const same = n.kind === 'digits' ? table.facts.filter(f => f.unit !== 'text' && formatValue(f.value, f.unit) === n.found).map(f => `{${f.id}}`) : [];
+      const detail = n.kind === 'words' ? 'a quantity in words; cite a fact or reword without it'
+        : same.length ? `typed instead of cited; cite ${same.slice(0, 3).join(' or ')}` : 'a number that is not in the facts table; cite a fact or reword without it';
+      violations.push({ kind: 'typed_number', where, found: n.found, detail });
     }
-    for (const m of lit.matchAll(NUMBER_WORD_RE)) violations.push({ kind: 'typed_number', where, found: m[0], detail: 'a quantity in words; cite a fact or reword without it' });
   }
 
   const anomalyIds = new Set(table.anomalies.map(a => a.id));

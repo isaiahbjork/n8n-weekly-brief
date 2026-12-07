@@ -6,6 +6,7 @@ import { weekWindow, addDays, localDate } from './time.js';
 const DAY = 86_400_000;
 const BASELINE_WEEKS = 4;
 export const STALL_DAYS = 21;
+export const NEW_PAYEE_REVIEW_USD = 1000;
 
 export const STAGE_LABELS = {
   appointmentscheduled: 'First call',
@@ -145,7 +146,7 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
   });
   const mrrAt = t => sum(activeAt(t), monthly);
   add('subs.mrr', 'Subscription MRR at the end of the week', mrrAt(week.end), 'usd', 'Stripe subscriptions', `sum(unit_amount x quantity, per month) of subscriptions active at ${new Date(week.end).toISOString()} from ${subQ}`);
-  add('subs.mrr.change_4w', 'MRR change over the last 4 weeks', mrrAt(week.end) - mrrAt(weeks[BASELINE_WEEKS].end), 'usd', 'Stripe subscriptions', 'subs.mrr minus MRR at the end of the week 4 weeks earlier');
+  add('subs.mrr.change_4w', 'MRR change over the last 4 weeks', mrrAt(week.end) - mrrAt(weeks[BASELINE_WEEKS].end), 'usd_change', 'Stripe subscriptions', 'subs.mrr minus MRR at the end of the week 4 weeks earlier');
   add('subs.active', 'Active subscriptions at the end of the week', activeAt(week.end).length, 'count', 'Stripe subscriptions', `count of subscriptions active at the end of the week from ${subQ}`);
   withBase('subs.new', 'New subscriptions', w => subscriptions.filter(s => inWindow(s.created * 1000, w)).length, 'count', 'Stripe subscriptions', `count of subscriptions with created in the week from ${subQ}`);
   const canceled = withBase('subs.canceled', 'Canceled subscriptions', w => subscriptions.filter(s => s.canceled_at && inWindow(s.canceled_at * 1000, w)).length, 'count', 'Stripe subscriptions', `count of subscriptions with canceled_at in the week from ${subQ}`);
@@ -221,7 +222,7 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
   if (sess.change <= -0.35 && ord.change > -0.15) {
     anomalies.push({ id: 'anomaly.tracking', title: 'Sessions fell but orders held: likely a tracking problem, not demand', facts: ['traffic.sessions', 'traffic.sessions.vs_base', 'sales.orders', 'sales.orders.vs_base', 'traffic.conversion', 'traffic.conversion.base'] });
   } else if (sess.change <= -0.35) {
-    anomalies.push({ id: 'anomaly.traffic', title: 'Sessions and orders both fell', facts: ['traffic.sessions', 'traffic.sessions.vs_base', 'sales.orders', 'sales.orders.vs_base'] });
+    anomalies.push({ id: 'anomaly.traffic', title: 'Sessions and orders fell together', facts: ['traffic.sessions', 'traffic.sessions.vs_base', 'sales.orders', 'sales.orders.vs_base'] });
   }
   if (gross.change <= -0.25) {
     anomalies.push({ id: 'anomaly.sales', title: 'Product sales well below the 4-week average', facts: ['sales.gross', 'sales.gross.base', 'sales.gross.vs_base'] });
@@ -237,16 +238,21 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
   const before = bank.filter(t => t.date <= week.week_end);
   add('cash.balance', 'Bank balance at the end of the week', before.length ? before.at(-1).balance : 0, 'usd', 'Bank statement', 'Balance on the last line dated on or before the last day of the week');
   const lookback = bank.filter(t => t.date >= addDays(week.week_start, -56) && t.date < week.week_start && t.amount < 0);
+  let thresholdAdded = false;
   thisWeek.filter(t => t.amount < 0).forEach((t, i) => {
     const prior = lookback.filter(p => p.description === t.description).map(p => -p.amount);
-    const unusual = prior.length ? -t.amount > 2 * Math.max(...prior) : -t.amount >= 1000;
+    const unusual = prior.length ? -t.amount > 2 * Math.max(...prior) : -t.amount >= NEW_PAYEE_REVIEW_USD;
+    if (unusual && !prior.length && !thresholdAdded) {
+      add('cash.new_payee_threshold', 'Payments to a new payee above this are flagged', NEW_PAYEE_REVIEW_USD, 'usd', 'Report settings', 'NEW_PAYEE_REVIEW_USD in src/facts.js');
+      thresholdAdded = true;
+    }
     if (!unusual) return;
     const p = `cash.unusual.${i + 1}`;
     add(`${p}.payee`, 'Payee', t.description, 'text', 'Bank statement', `Description of the line dated ${t.date}`);
     add(`${p}.amount`, 'Amount paid', -t.amount, 'usd', 'Bank statement', `Amount of the line dated ${t.date}`);
     add(`${p}.date`, 'Paid on', t.date, 'date', 'Bank statement', `Date of that line`);
     if (prior.length) add(`${p}.prior_max`, 'Largest earlier payment to that payee (8 weeks)', Math.max(...prior), 'usd', 'Bank statement', 'max(-Amount) to the same payee in the 8 weeks before');
-    anomalies.push({ id: `anomaly.${p}`, title: prior.length ? `Unusually large payment to ${t.description}` : `New payee over $1,000: ${t.description}`, facts: facts.filter(f => f.id.startsWith(p + '.')).map(f => f.id) });
+    anomalies.push({ id: `anomaly.${p}`, title: prior.length ? `Unusually large payment to ${t.description}` : `Large payment to a new payee: ${t.description}`, facts: [...facts.filter(f => f.id.startsWith(p + '.')).map(f => f.id), ...(prior.length ? [] : ['cash.new_payee_threshold'])] });
   });
 
   return {

@@ -68,3 +68,24 @@ test('the bank CSV parser handles quoted fields and says which column is missing
   assert.deepEqual(rows, [{ date: '2026-10-01', description: 'ACME, INC', amount: -12.5, balance: 100 }]);
   assert.throws(() => parseBankCsv('Date,Memo,Amount,Balance\n'), /no "description" column/);
 });
+
+test('every anomaly kind fires on data made to trip it, and the plain template still passes the checker', async () => {
+  const { checkDraft } = await import('../src/checker.js');
+  const { plainDraft } = await import('../src/template.js');
+  const all = structuredClone(sources());
+  const W = '2026-11-16';
+  const inWeek = iso => iso >= '2026-11-16' && iso < '2026-11-23';
+  // demand falls: most of the week's orders and sessions go away
+  all.orders = all.orders.filter((o, i) => !inWeek(o.created_at.slice(0, 10)) || i % 3 === 0);
+  for (const r of all.ga4.rows) if (inWeek(`${r.dimensionValues[0].value.slice(0, 4)}-${r.dimensionValues[0].value.slice(4, 6)}-${r.dimensionValues[0].value.slice(6, 8)}`)) r.metricValues[0].value = String(Math.round(r.metricValues[0].value * 0.4));
+  // a wave of cancellations
+  const t = Date.parse('2026-11-18T15:00:00Z') / 1000;
+  all.subscriptions.filter(s => !s.canceled_at && s.created < t).slice(0, 14).forEach(s => { s.canceled_at = t; s.status = 'canceled'; });
+  // a payment far above the usual for a payee, and a first payment to a new one
+  all.bankCsv = all.bankCsv.trimEnd() + '\n2026-11-17,DUKE ENERGY,-1900.00,20000.00\n2026-11-18,BLUE FLAME ROASTER SERVICE,-2400.00,17600.00\n';
+  const table = factsFor(W, all);
+  const kinds = table.anomalies.map(a => a.id.replace(/\.\d+$/, '').replace(/\.(cash\.unusual)\.\d+$/, '.$1'));
+  for (const k of ['anomaly.sales', 'anomaly.traffic', 'anomaly.churn', 'anomaly.stalled']) assert.ok(kinds.some(x => x.startsWith(k)), `${k} in ${kinds}`);
+  assert.equal(table.anomalies.filter(a => a.id.startsWith('anomaly.cash.unusual')).length, 2);
+  assert.deepEqual(checkDraft(plainDraft(table), table).violations, []);
+});
