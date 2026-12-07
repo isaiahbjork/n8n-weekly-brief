@@ -13,7 +13,7 @@ export function readEnv() {
 
 export async function n8nClient({ setupOwner = false } = {}) {
   const env = readEnv();
-  const base = process.env.N8N_URL || `http://localhost:${env.N8N_PORT}`;
+  const base = process.env.N8N_URL || `http://localhost:${process.env.N8N_PORT_OVERRIDE || env.N8N_PORT}`;
   let cookie = '';
   async function api(method, p, body) {
     const r = await fetch(base + '/rest' + p, {

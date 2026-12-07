@@ -29,7 +29,7 @@ await n8n.insertRows(ids.brief_recipients, recipients);
 
 const creds = await n8n.api('GET', '/credentials');
 const smtp = creds.find(c => c.name === 'Mailpit SMTP (local)')
-  ?? await n8n.api('POST', '/credentials', { name: 'Mailpit SMTP (local)', type: 'smtp', data: { user: '', password: '', host: 'weekly-brief-mailpit', port: 1025, secure: false, disableStartTls: true } });
+  ?? await n8n.api('POST', '/credentials', { name: 'Mailpit SMTP (local)', type: 'smtp', data: { user: '', password: '', host: process.env.SMTP_HOST || `${process.env.STACK || 'weekly-brief'}-mailpit`, port: 1025, secure: false, disableStartTls: true } });
 
 const wf = JSON.parse(fs.readFileSync(path.join(root, 'workflows', 'weekly-brief.json'), 'utf8'));
 for (const node of wf.nodes) if (node.type === 'n8n-nodes-base.emailSend') node.credentials = { smtp: { id: smtp.id, name: smtp.name } };

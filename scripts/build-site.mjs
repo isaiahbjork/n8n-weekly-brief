@@ -148,8 +148,8 @@ footer .sig{width:150px}
 </div>
 
 <p class="label">In n8n</p>
-<div class="shot"><img src="img/execution-retry.png" alt="The n8n execution for the week of Oct 19: the first draft fails the number check, the loop runs Prompt and Claude again, and the second draft passes" loading="lazy"></div>
-<p class="cap">The run for the week of Oct 19 in n8n 3.4.4: the first draft typed "$16,800" and "two", the checker sent it back once, and the second draft passed. 28 nodes; the logic in the Code nodes is <code>src/*.js</code>, inlined by the build script and unit-tested outside n8n.</p>
+<div class="shot"><img src="img/execution-retry.png" alt="The n8n execution for the week of Oct 5: the first draft fails the number check, the loop runs Prompt and Claude again, and the second draft passes" loading="lazy"></div>
+<p class="cap">The run for the week of Oct 5 in n8n 3.4.4: the first draft's subject said new subscriptions "more than doubled", a quantity no fact backs, so the checker sent it back once and the second draft passed. 28 nodes; the logic in the Code nodes is <code>src/*.js</code>, inlined by the build script and unit-tested outside n8n.</p>
 <div class="two">
 <div><div class="shot"><img src="img/mailpit.png" alt="The refund-spike brief in the Mailpit inbox" loading="lazy"></div><p class="cap">The refund-spike week as Maya received it (real SMTP to a local catcher).</p></div>
 <div><div class="shot"><img src="img/slack.png" alt="The Slack-shaped channel stand-in with the weekly posts" loading="lazy"></div><p class="cap">The same brief, short form, in a Slack-shaped stand-in channel.</p></div>
@@ -173,7 +173,7 @@ const fmt = (v, u) => {
   if (u === 'date') return day(v);
   return String(v);
 };
-let cur = Math.max(0, W.findIndex(w => w.week === (location.hash.slice(1) || '2026-10-19'))), tab = 'email';
+let cur = Math.max(0, W.findIndex(w => w.week === (location.hash.slice(1) || '2026-10-12'))), tab = 'email';
 const weeksEl = document.getElementById('weeks');
 W.forEach((w, i) => {
   const b = document.createElement('button');

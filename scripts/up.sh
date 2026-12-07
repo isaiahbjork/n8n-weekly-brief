@@ -5,6 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; source .env.example; set +a
+# Environment overrides for a second copy of the stack (CI uses STACK=brief-ci and other ports).
+STACK="${STACK:-weekly-brief}"; N8N_PORT="${N8N_PORT_OVERRIDE:-$N8N_PORT}"; MAILPIT_PORT="${MAILPIT_PORT_OVERRIDE:-$MAILPIT_PORT}"; STANDINS_PORT="${STANDINS_PORT_OVERRIDE:-$STANDINS_PORT}"
 S="http://host.docker.internal:${STANDINS_PORT}"
 KEY_ARGS=()
 if [ -n "${ANTHROPIC_ENV_FILE:-}" ]; then
@@ -12,18 +14,18 @@ if [ -n "${ANTHROPIC_ENV_FILE:-}" ]; then
 else
   AI_BASE="$S"
 fi
-docker network create weekly-brief >/dev/null 2>&1 || true
-docker rm -f weekly-brief-n8n weekly-brief-mailpit >/dev/null 2>&1 || true
-docker run -d --name weekly-brief-mailpit --network weekly-brief -p "${MAILPIT_PORT}:8025" axllent/mailpit:latest >/dev/null
-docker run -d --name weekly-brief-n8n --network weekly-brief -p "${N8N_PORT}:5678" \
+docker network create "$STACK" >/dev/null 2>&1 || true
+docker rm -f "$STACK-n8n" "$STACK-mailpit" >/dev/null 2>&1 || true
+docker run -d --name "$STACK-mailpit" --network "$STACK" -p "${MAILPIT_PORT}:8025" axllent/mailpit:v1.27 >/dev/null
+docker run -d --name "$STACK-n8n" --network "$STACK" -p "${N8N_PORT}:5678" \
   --add-host host.docker.internal:host-gateway \
-  -v weekly-brief-n8n-data:/home/node/.n8n \
+  -v "$STACK-n8n-data:/home/node/.n8n" \
   ${KEY_ARGS[@]+"${KEY_ARGS[@]}"} \
   -e GENERIC_TIMEZONE=UTC -e TZ=UTC \
   -e N8N_BLOCK_ENV_ACCESS_IN_NODE=false -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false \
   -e N8N_SECURE_COOKIE=false -e N8N_RUNNERS_TASK_TIMEOUT=120 \
   -e WEBHOOK_URL="http://localhost:${N8N_PORT}/" \
-  -e BUSINESS_TZ=America/New_York -e BRIEF_RUN_TOKEN="$BRIEF_RUN_TOKEN" \
+  -e BUSINESS_TZ=America/New_York -e SMTP_HOST="$STACK-mailpit" -e BRIEF_RUN_TOKEN="$BRIEF_RUN_TOKEN" \
   -e ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-$AI_BASE}" -e ANTHROPIC_MODEL="${ANTHROPIC_MODEL}" \
   -e SHOPIFY_API_BASE="${SHOPIFY_API_BASE:-$S/shopify}" -e SHOPIFY_ADMIN_TOKEN="${SHOPIFY_ADMIN_TOKEN:-standin}" \
   -e STRIPE_API_BASE="${STRIPE_API_BASE:-$S/stripe}" -e STRIPE_SECRET_KEY="${STRIPE_SECRET_KEY:-standin}" \

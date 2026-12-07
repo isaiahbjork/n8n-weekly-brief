@@ -9,7 +9,7 @@ import { readEnv, root } from './n8n-api.mjs';
 import { addDays, sendInstant } from '../src/time.js';
 
 const env = readEnv();
-const base = process.env.N8N_URL || `http://localhost:${env.N8N_PORT}`;
+const base = process.env.N8N_URL || `http://localhost:${process.env.N8N_PORT_OVERRIDE || env.N8N_PORT}`;
 const recipients = JSON.parse(fs.readFileSync(path.join(root, 'data', 'recipients.json'), 'utf8'));
 const FIRST = '2026-09-07';
 const weeks = process.argv.slice(2).length ? process.argv.slice(2) : Array.from({ length: 12 }, (_, i) => addDays(FIRST, 7 * i));
@@ -33,5 +33,7 @@ for (const week of weeks) {
     if (!r.ok) console.log('   ', text.slice(0, 500));
   }
 }
-fs.mkdirSync(path.join(root, 'executions'), { recursive: true });
-fs.writeFileSync(path.join(root, 'executions', 'run-weeks.log.json'), JSON.stringify(log, null, 2) + '\n');
+const logFile = process.env.RUN_LOG ?? path.join(root, 'executions', 'run-weeks.log.json');
+fs.mkdirSync(path.dirname(logFile), { recursive: true });
+fs.writeFileSync(logFile, JSON.stringify(log, null, 2) + '\n');
+if (log.some(l => l.status !== 200)) process.exit(1);
