@@ -29,7 +29,7 @@ test('every Code node compiles and every connection points at a real node', () =
 
 test('the export carries no credentials and no secrets', () => {
   const text = fs.readFileSync(file, 'utf8');
-  assert.ok(!/sk-ant-/.test(text));
+  assert.ok(!text.includes('sk' + '-ant-'));
   assert.ok(wf().nodes.every(n => !n.credentials), 'credentials are attached by scripts/provision.mjs, not committed');
   assert.match(text, /\$env\.ANTHROPIC_API_KEY/);
 });

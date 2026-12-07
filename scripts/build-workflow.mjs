@@ -221,10 +221,12 @@ http('Post to Slack', [4420, 40], {
 }, { executeOnce: false });
 add('One email per recipient', 'n8n-nodes-base.code', 2, [4420, 260], { jsCode: codeNode([], '// One item per recipient due this hour, with their name and local send time under the date line.', `
 const b = $input.first().json;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = local => { const [, m, d] = local.slice(0, 10).split('-').map(Number); return \`\${MONTHS[m - 1]} \${d}\`; };
 return b.recipients.map(r => ({ json: {
   week_start: b.week_start, to: \`\${r.name} <\${r.email}>\`, email: r.email, name: r.name, timezone: r.timezone, local_time: r.local_time,
   subject: b.subject, text: b.text, from_archive: !!b.from_archive,
-  html: b.html.replace('<!--RECIPIENT-->', \` · for \${r.name}, \${r.local_time} \${r.timezone}\`),
+  html: b.html.replace('<!--RECIPIENT-->', \` · for \${r.name}, Monday \${when(r.local_time)}, 07:00 \${r.timezone.split('/').pop().replace(/_/g, ' ')} time\`),
 } }));`) });
 add('Send the brief', 'n8n-nodes-base.emailSend', 2.1, [4640, 260], {
   fromEmail: '={{ $env.BRIEF_FROM || "Hearthwood Weekly Brief <brief@hearthwood.example>" }}', toEmail: '={{ $json.to }}', subject: '={{ $json.subject }}',

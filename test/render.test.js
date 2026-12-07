@@ -23,7 +23,9 @@ test('every number in a recorded brief\'s sentences is a footnoted fact value', 
 test('footnotes are numbered in reading order and each names its source and query', () => {
   const t = factsFor('2026-11-02');
   const out = renderBrief(recorded('2026-11-02').drafts.at(-1).draft, t, { status: 'claude', model: 'claude-sonnet-5-5' });
-  assert.equal(out.footnotes[0].id, 'sales.net');
+  const draft = recorded('2026-11-02').drafts.at(-1).draft;
+  const firstInHeadline = [...draft.headline.matchAll(/\{([a-z0-9_.]+)\}/g)].map(m => m[1]).find(id => t.facts.find(f => f.id === id).unit !== 'text');
+  assert.equal(out.footnotes[0].id, firstInHeadline ?? 'sales.net');
   out.footnotes.forEach((n, i) => {
     assert.ok(out.html.includes(`id="f${i + 1}"`));
     assert.ok(n.source && n.query);

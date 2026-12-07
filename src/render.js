@@ -40,6 +40,8 @@ export function renderBrief(draft, table, meta = {}) {
   });
   const plain = text => text.replace(REF, (_, id) => val(id));
 
+  const headline = html(draft.headline); // first, so footnotes are numbered in reading order
+
   // ---- key numbers: written by code, never by the model
   const arrow = id => {
     const f = byId.get(id);
@@ -57,7 +59,6 @@ export function renderBrief(draft, table, meta = {}) {
     [tile('Open pipeline', 'pipeline.open.value', () => `${esc(val('pipeline.open.count'))}<sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('pipeline.open.count')}</sup> open deals`), tile('Sessions', 'traffic.sessions', () => arrow('traffic.sessions.vs_base')), tile('Cash balance', 'cash.balance', () => `${esc(val('cash.in'))}<sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('cash.in')}</sup> in, ${esc(val('cash.out'))}<sup style="font:600 9px ${SANS};color:${C.ember}">${noteFor('cash.out')}</sup> out`)],
   ];
 
-  const headline = html(draft.headline);
   const watch = (draft.watch ?? []).map(w => `<tr><td style="padding:12px 16px;border-left:3px solid ${C.ember};background:${C.card}">
 <div style="font:15px/1.5 ${SANS};color:${C.ink}">${html(w.sentence)}</div>
 <div style="font:13px/1.5 ${SANS};color:${C.muted};margin-top:4px"><b style="color:${C.ember}">Next:</b> ${html(w.action)}</div></td></tr><tr><td style="height:10px"></td></tr>`).join('');
