@@ -3,288 +3,288 @@
     "week": "2026-09-07",
     "now": "2026-09-14T06:00:00.000Z",
     "status": 200,
-    "ms": 6234,
+    "ms": 6316,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-09-07\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-09-14 07:00\",\"sent_at\":\"2026-12-07T01:16:57.782Z\",\"from_archive\":false,\"id\":1,\"createdAt\":\"2026-12-07T01:16:57.786Z\",\"updatedAt\":\"2026-12-07T01:16:57.786Z\"}"
+    "response": "{\"week_start\":\"2026-09-07\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-09-14 07:00\",\"sent_at\":\"2026-12-07T01:23:01.463Z\",\"from_archive\":false,\"id\":1,\"createdAt\":\"2026-12-07T01:23:01.467Z\",\"updatedAt\":\"2026-12-07T01:23:01.467Z\"}"
   },
   {
     "week": "2026-09-07",
     "now": "2026-09-14T11:00:00.000Z",
     "status": 200,
-    "ms": 191,
+    "ms": 158,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-09-07\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-09-14 07:00\",\"sent_at\":\"2026-12-07T01:16:58.006Z\",\"from_archive\":true,\"id\":2,\"createdAt\":\"2026-12-07T01:16:58.010Z\",\"updatedAt\":\"2026-12-07T01:16:58.010Z\"}"
+    "response": "{\"week_start\":\"2026-09-07\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-09-14 07:00\",\"sent_at\":\"2026-12-07T01:23:01.646Z\",\"from_archive\":true,\"id\":2,\"createdAt\":\"2026-12-07T01:23:01.649Z\",\"updatedAt\":\"2026-12-07T01:23:01.649Z\"}"
   },
   {
     "week": "2026-09-07",
     "now": "2026-09-14T14:00:00.000Z",
     "status": 200,
-    "ms": 164,
+    "ms": 202,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-09-07\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-09-14 07:00\",\"sent_at\":\"2026-12-07T01:16:58.163Z\",\"from_archive\":true,\"id\":3,\"createdAt\":\"2026-12-07T01:16:58.168Z\",\"updatedAt\":\"2026-12-07T01:16:58.168Z\"}"
+    "response": "{\"week_start\":\"2026-09-07\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-09-14 07:00\",\"sent_at\":\"2026-12-07T01:23:01.845Z\",\"from_archive\":true,\"id\":3,\"createdAt\":\"2026-12-07T01:23:01.849Z\",\"updatedAt\":\"2026-12-07T01:23:01.849Z\"}"
   },
   {
     "week": "2026-09-14",
     "now": "2026-09-21T06:00:00.000Z",
     "status": 200,
-    "ms": 11445,
+    "ms": 11345,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-09-14\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-09-21 07:00\",\"sent_at\":\"2026-12-07T01:17:09.587Z\",\"from_archive\":false,\"id\":4,\"createdAt\":\"2026-12-07T01:17:09.594Z\",\"updatedAt\":\"2026-12-07T01:17:09.594Z\"}"
+    "response": "{\"week_start\":\"2026-09-14\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-09-21 07:00\",\"sent_at\":\"2026-12-07T01:23:12.542Z\",\"from_archive\":false,\"id\":4,\"createdAt\":\"2026-12-07T01:23:12.777Z\",\"updatedAt\":\"2026-12-07T01:23:12.777Z\"}"
   },
   {
     "week": "2026-09-14",
     "now": "2026-09-21T11:00:00.000Z",
     "status": 200,
-    "ms": 184,
+    "ms": 213,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-09-14\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-09-21 07:00\",\"sent_at\":\"2026-12-07T01:17:09.796Z\",\"from_archive\":true,\"id\":5,\"createdAt\":\"2026-12-07T01:17:09.800Z\",\"updatedAt\":\"2026-12-07T01:17:09.800Z\"}"
+    "response": "{\"week_start\":\"2026-09-14\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-09-21 07:00\",\"sent_at\":\"2026-12-07T01:23:13.394Z\",\"from_archive\":true,\"id\":5,\"createdAt\":\"2026-12-07T01:23:13.404Z\",\"updatedAt\":\"2026-12-07T01:23:13.404Z\"}"
   },
   {
     "week": "2026-09-14",
     "now": "2026-09-21T14:00:00.000Z",
     "status": 200,
-    "ms": 248,
+    "ms": 238,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-09-14\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-09-21 07:00\",\"sent_at\":\"2026-12-07T01:17:10.030Z\",\"from_archive\":true,\"id\":6,\"createdAt\":\"2026-12-07T01:17:10.038Z\",\"updatedAt\":\"2026-12-07T01:17:10.038Z\"}"
+    "response": "{\"week_start\":\"2026-09-14\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-09-21 07:00\",\"sent_at\":\"2026-12-07T01:23:13.644Z\",\"from_archive\":true,\"id\":6,\"createdAt\":\"2026-12-07T01:23:13.648Z\",\"updatedAt\":\"2026-12-07T01:23:13.648Z\"}"
   },
   {
     "week": "2026-09-21",
     "now": "2026-09-28T06:00:00.000Z",
     "status": 200,
-    "ms": 9901,
+    "ms": 6066,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-09-21\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-09-28 07:00\",\"sent_at\":\"2026-12-07T01:17:19.918Z\",\"from_archive\":false,\"id\":7,\"createdAt\":\"2026-12-07T01:17:19.925Z\",\"updatedAt\":\"2026-12-07T01:17:19.925Z\"}"
+    "response": "{\"week_start\":\"2026-09-21\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-09-28 07:00\",\"sent_at\":\"2026-12-07T01:23:19.674Z\",\"from_archive\":false,\"id\":7,\"createdAt\":\"2026-12-07T01:23:19.679Z\",\"updatedAt\":\"2026-12-07T01:23:19.679Z\"}"
   },
   {
     "week": "2026-09-21",
     "now": "2026-09-28T11:00:00.000Z",
     "status": 200,
-    "ms": 388,
+    "ms": 234,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-09-21\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-09-28 07:00\",\"sent_at\":\"2026-12-07T01:17:20.292Z\",\"from_archive\":true,\"id\":8,\"createdAt\":\"2026-12-07T01:17:20.299Z\",\"updatedAt\":\"2026-12-07T01:17:20.299Z\"}"
+    "response": "{\"week_start\":\"2026-09-21\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-09-28 07:00\",\"sent_at\":\"2026-12-07T01:23:19.943Z\",\"from_archive\":true,\"id\":8,\"createdAt\":\"2026-12-07T01:23:19.947Z\",\"updatedAt\":\"2026-12-07T01:23:19.947Z\"}"
   },
   {
     "week": "2026-09-21",
     "now": "2026-09-28T14:00:00.000Z",
     "status": 200,
-    "ms": 416,
+    "ms": 239,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-09-21\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-09-28 07:00\",\"sent_at\":\"2026-12-07T01:17:20.741Z\",\"from_archive\":true,\"id\":9,\"createdAt\":\"2026-12-07T01:17:20.751Z\",\"updatedAt\":\"2026-12-07T01:17:20.751Z\"}"
+    "response": "{\"week_start\":\"2026-09-21\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-09-28 07:00\",\"sent_at\":\"2026-12-07T01:23:20.168Z\",\"from_archive\":true,\"id\":9,\"createdAt\":\"2026-12-07T01:23:20.174Z\",\"updatedAt\":\"2026-12-07T01:23:20.174Z\"}"
   },
   {
     "week": "2026-09-28",
     "now": "2026-10-05T06:00:00.000Z",
     "status": 200,
-    "ms": 6753,
+    "ms": 5850,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-09-28\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-05 07:00\",\"sent_at\":\"2026-12-07T01:17:27.488Z\",\"from_archive\":false,\"id\":10,\"createdAt\":\"2026-12-07T01:17:27.493Z\",\"updatedAt\":\"2026-12-07T01:17:27.493Z\"}"
+    "response": "{\"week_start\":\"2026-09-28\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-05 07:00\",\"sent_at\":\"2026-12-07T01:23:25.992Z\",\"from_archive\":false,\"id\":10,\"createdAt\":\"2026-12-07T01:23:26.000Z\",\"updatedAt\":\"2026-12-07T01:23:26.000Z\"}"
   },
   {
     "week": "2026-09-28",
     "now": "2026-10-05T11:00:00.000Z",
     "status": 200,
-    "ms": 151,
+    "ms": 255,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-09-28\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-05 07:00\",\"sent_at\":\"2026-12-07T01:17:27.661Z\",\"from_archive\":true,\"id\":11,\"createdAt\":\"2026-12-07T01:17:27.664Z\",\"updatedAt\":\"2026-12-07T01:17:27.664Z\"}"
+    "response": "{\"week_start\":\"2026-09-28\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-05 07:00\",\"sent_at\":\"2026-12-07T01:23:26.287Z\",\"from_archive\":true,\"id\":11,\"createdAt\":\"2026-12-07T01:23:26.295Z\",\"updatedAt\":\"2026-12-07T01:23:26.295Z\"}"
   },
   {
     "week": "2026-09-28",
     "now": "2026-10-05T14:00:00.000Z",
     "status": 200,
-    "ms": 148,
+    "ms": 692,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-09-28\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-05 07:00\",\"sent_at\":\"2026-12-07T01:17:27.810Z\",\"from_archive\":true,\"id\":12,\"createdAt\":\"2026-12-07T01:17:27.814Z\",\"updatedAt\":\"2026-12-07T01:17:27.814Z\"}"
+    "response": "{\"week_start\":\"2026-09-28\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-05 07:00\",\"sent_at\":\"2026-12-07T01:23:26.759Z\",\"from_archive\":true,\"id\":12,\"createdAt\":\"2026-12-07T01:23:26.825Z\",\"updatedAt\":\"2026-12-07T01:23:26.825Z\"}"
   },
   {
     "week": "2026-10-05",
     "now": "2026-10-12T06:00:00.000Z",
     "status": 200,
-    "ms": 10179,
+    "ms": 6642,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-10-05\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-12 07:00\",\"sent_at\":\"2026-12-07T01:17:37.922Z\",\"from_archive\":false,\"id\":13,\"createdAt\":\"2026-12-07T01:17:37.931Z\",\"updatedAt\":\"2026-12-07T01:17:37.931Z\"}"
+    "response": "{\"week_start\":\"2026-10-05\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-12 07:00\",\"sent_at\":\"2026-12-07T01:23:33.585Z\",\"from_archive\":false,\"id\":13,\"createdAt\":\"2026-12-07T01:23:33.590Z\",\"updatedAt\":\"2026-12-07T01:23:33.590Z\"}"
   },
   {
     "week": "2026-10-05",
     "now": "2026-10-12T11:00:00.000Z",
     "status": 200,
-    "ms": 240,
+    "ms": 273,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-10-05\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-12 07:00\",\"sent_at\":\"2026-12-07T01:17:38.214Z\",\"from_archive\":true,\"id\":14,\"createdAt\":\"2026-12-07T01:17:38.221Z\",\"updatedAt\":\"2026-12-07T01:17:38.221Z\"}"
+    "response": "{\"week_start\":\"2026-10-05\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-12 07:00\",\"sent_at\":\"2026-12-07T01:23:33.885Z\",\"from_archive\":true,\"id\":14,\"createdAt\":\"2026-12-07T01:23:33.892Z\",\"updatedAt\":\"2026-12-07T01:23:33.892Z\"}"
   },
   {
     "week": "2026-10-05",
     "now": "2026-10-12T14:00:00.000Z",
     "status": 200,
-    "ms": 241,
+    "ms": 196,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-10-05\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-12 07:00\",\"sent_at\":\"2026-12-07T01:17:38.465Z\",\"from_archive\":true,\"id\":15,\"createdAt\":\"2026-12-07T01:17:38.471Z\",\"updatedAt\":\"2026-12-07T01:17:38.471Z\"}"
+    "response": "{\"week_start\":\"2026-10-05\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-12 07:00\",\"sent_at\":\"2026-12-07T01:23:34.096Z\",\"from_archive\":true,\"id\":15,\"createdAt\":\"2026-12-07T01:23:34.100Z\",\"updatedAt\":\"2026-12-07T01:23:34.100Z\"}"
   },
   {
     "week": "2026-10-12",
     "now": "2026-10-19T06:00:00.000Z",
     "status": 200,
-    "ms": 6529,
+    "ms": 6595,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-10-12\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-19 07:00\",\"sent_at\":\"2026-12-07T01:17:44.958Z\",\"from_archive\":false,\"id\":16,\"createdAt\":\"2026-12-07T01:17:44.966Z\",\"updatedAt\":\"2026-12-07T01:17:44.966Z\"}"
+    "response": "{\"week_start\":\"2026-10-12\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-19 07:00\",\"sent_at\":\"2026-12-07T01:23:40.569Z\",\"from_archive\":false,\"id\":16,\"createdAt\":\"2026-12-07T01:23:40.582Z\",\"updatedAt\":\"2026-12-07T01:23:40.582Z\"}"
   },
   {
     "week": "2026-10-12",
     "now": "2026-10-19T11:00:00.000Z",
     "status": 200,
-    "ms": 211,
+    "ms": 577,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-10-12\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-19 07:00\",\"sent_at\":\"2026-12-07T01:17:45.204Z\",\"from_archive\":true,\"id\":17,\"createdAt\":\"2026-12-07T01:17:45.209Z\",\"updatedAt\":\"2026-12-07T01:17:45.209Z\"}"
+    "response": "{\"week_start\":\"2026-10-12\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-19 07:00\",\"sent_at\":\"2026-12-07T01:23:41.232Z\",\"from_archive\":true,\"id\":17,\"createdAt\":\"2026-12-07T01:23:41.245Z\",\"updatedAt\":\"2026-12-07T01:23:41.245Z\"}"
   },
   {
     "week": "2026-10-12",
     "now": "2026-10-19T14:00:00.000Z",
     "status": 200,
-    "ms": 170,
+    "ms": 223,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-10-12\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-19 07:00\",\"sent_at\":\"2026-12-07T01:17:45.381Z\",\"from_archive\":true,\"id\":18,\"createdAt\":\"2026-12-07T01:17:45.384Z\",\"updatedAt\":\"2026-12-07T01:17:45.384Z\"}"
+    "response": "{\"week_start\":\"2026-10-12\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-19 07:00\",\"sent_at\":\"2026-12-07T01:23:41.492Z\",\"from_archive\":true,\"id\":18,\"createdAt\":\"2026-12-07T01:23:41.496Z\",\"updatedAt\":\"2026-12-07T01:23:41.496Z\"}"
   },
   {
     "week": "2026-10-19",
     "now": "2026-10-26T07:00:00.000Z",
     "status": 200,
-    "ms": 5637,
+    "ms": 9759,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-10-19\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-26 07:00\",\"sent_at\":\"2026-12-07T01:17:50.986Z\",\"from_archive\":false,\"id\":19,\"createdAt\":\"2026-12-07T01:17:50.990Z\",\"updatedAt\":\"2026-12-07T01:17:50.990Z\"}"
+    "response": "{\"week_start\":\"2026-10-19\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-10-26 07:00\",\"sent_at\":\"2026-12-07T01:23:51.216Z\",\"from_archive\":false,\"id\":19,\"createdAt\":\"2026-12-07T01:23:51.221Z\",\"updatedAt\":\"2026-12-07T01:23:51.221Z\"}"
   },
   {
     "week": "2026-10-19",
     "now": "2026-10-26T11:00:00.000Z",
     "status": 200,
-    "ms": 234,
+    "ms": 193,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-10-19\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-26 07:00\",\"sent_at\":\"2026-12-07T01:17:51.236Z\",\"from_archive\":true,\"id\":20,\"createdAt\":\"2026-12-07T01:17:51.245Z\",\"updatedAt\":\"2026-12-07T01:17:51.245Z\"}"
+    "response": "{\"week_start\":\"2026-10-19\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-10-26 07:00\",\"sent_at\":\"2026-12-07T01:23:51.445Z\",\"from_archive\":true,\"id\":20,\"createdAt\":\"2026-12-07T01:23:51.453Z\",\"updatedAt\":\"2026-12-07T01:23:51.453Z\"}"
   },
   {
     "week": "2026-10-19",
     "now": "2026-10-26T14:00:00.000Z",
     "status": 200,
-    "ms": 285,
+    "ms": 161,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-10-19\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-26 07:00\",\"sent_at\":\"2026-12-07T01:17:51.533Z\",\"from_archive\":true,\"id\":21,\"createdAt\":\"2026-12-07T01:17:51.538Z\",\"updatedAt\":\"2026-12-07T01:17:51.538Z\"}"
+    "response": "{\"week_start\":\"2026-10-19\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-10-26 07:00\",\"sent_at\":\"2026-12-07T01:23:51.611Z\",\"from_archive\":true,\"id\":21,\"createdAt\":\"2026-12-07T01:23:51.615Z\",\"updatedAt\":\"2026-12-07T01:23:51.615Z\"}"
   },
   {
     "week": "2026-10-26",
     "now": "2026-11-02T07:00:00.000Z",
     "status": 200,
-    "ms": 7449,
+    "ms": 7017,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-10-26\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-02 07:00\",\"sent_at\":\"2026-12-07T01:17:58.946Z\",\"from_archive\":false,\"id\":22,\"createdAt\":\"2026-12-07T01:17:58.952Z\",\"updatedAt\":\"2026-12-07T01:17:58.952Z\"}"
+    "response": "{\"week_start\":\"2026-10-26\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-02 07:00\",\"sent_at\":\"2026-12-07T01:23:58.578Z\",\"from_archive\":false,\"id\":22,\"createdAt\":\"2026-12-07T01:23:58.584Z\",\"updatedAt\":\"2026-12-07T01:23:58.584Z\"}"
   },
   {
     "week": "2026-10-26",
     "now": "2026-11-02T12:00:00.000Z",
     "status": 200,
-    "ms": 236,
+    "ms": 192,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-10-26\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-02 07:00\",\"sent_at\":\"2026-12-07T01:17:59.220Z\",\"from_archive\":true,\"id\":23,\"createdAt\":\"2026-12-07T01:17:59.226Z\",\"updatedAt\":\"2026-12-07T01:17:59.226Z\"}"
+    "response": "{\"week_start\":\"2026-10-26\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-02 07:00\",\"sent_at\":\"2026-12-07T01:23:58.813Z\",\"from_archive\":true,\"id\":23,\"createdAt\":\"2026-12-07T01:23:58.818Z\",\"updatedAt\":\"2026-12-07T01:23:58.818Z\"}"
   },
   {
     "week": "2026-10-26",
     "now": "2026-11-02T14:00:00.000Z",
     "status": 200,
-    "ms": 188,
+    "ms": 227,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-10-26\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-02 07:00\",\"sent_at\":\"2026-12-07T01:17:59.397Z\",\"from_archive\":true,\"id\":24,\"createdAt\":\"2026-12-07T01:17:59.405Z\",\"updatedAt\":\"2026-12-07T01:17:59.405Z\"}"
+    "response": "{\"week_start\":\"2026-10-26\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-02 07:00\",\"sent_at\":\"2026-12-07T01:23:59.038Z\",\"from_archive\":true,\"id\":24,\"createdAt\":\"2026-12-07T01:23:59.042Z\",\"updatedAt\":\"2026-12-07T01:23:59.042Z\"}"
   },
   {
     "week": "2026-11-02",
     "now": "2026-11-09T07:00:00.000Z",
     "status": 200,
-    "ms": 7373,
+    "ms": 8082,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T01:18:06.743Z\",\"from_archive\":false,\"id\":25,\"createdAt\":\"2026-12-07T01:18:06.749Z\",\"updatedAt\":\"2026-12-07T01:18:06.749Z\"}"
+    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T01:24:07.063Z\",\"from_archive\":false,\"id\":25,\"createdAt\":\"2026-12-07T01:24:07.071Z\",\"updatedAt\":\"2026-12-07T01:24:07.071Z\"}"
   },
   {
     "week": "2026-11-02",
     "now": "2026-11-09T12:00:00.000Z",
     "status": 200,
-    "ms": 500,
+    "ms": 661,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T01:18:07.272Z\",\"from_archive\":true,\"id\":26,\"createdAt\":\"2026-12-07T01:18:07.282Z\",\"updatedAt\":\"2026-12-07T01:18:07.282Z\"}"
+    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T01:24:07.741Z\",\"from_archive\":true,\"id\":26,\"createdAt\":\"2026-12-07T01:24:07.760Z\",\"updatedAt\":\"2026-12-07T01:24:07.760Z\"}"
   },
   {
     "week": "2026-11-02",
     "now": "2026-11-09T14:00:00.000Z",
     "status": 200,
-    "ms": 206,
+    "ms": 1354,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T01:18:07.490Z\",\"from_archive\":true,\"id\":27,\"createdAt\":\"2026-12-07T01:18:07.494Z\",\"updatedAt\":\"2026-12-07T01:18:07.494Z\"}"
+    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T01:24:09.139Z\",\"from_archive\":true,\"id\":27,\"createdAt\":\"2026-12-07T01:24:09.144Z\",\"updatedAt\":\"2026-12-07T01:24:09.144Z\"}"
   },
   {
     "week": "2026-11-09",
     "now": "2026-11-16T07:00:00.000Z",
     "status": 200,
-    "ms": 7520,
+    "ms": 7621,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-11-09\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-16 07:00\",\"sent_at\":\"2026-12-07T01:18:14.971Z\",\"from_archive\":false,\"id\":28,\"createdAt\":\"2026-12-07T01:18:14.976Z\",\"updatedAt\":\"2026-12-07T01:18:14.976Z\"}"
+    "response": "{\"week_start\":\"2026-11-09\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-16 07:00\",\"sent_at\":\"2026-12-07T01:24:16.709Z\",\"from_archive\":false,\"id\":28,\"createdAt\":\"2026-12-07T01:24:16.715Z\",\"updatedAt\":\"2026-12-07T01:24:16.715Z\"}"
   },
   {
     "week": "2026-11-09",
     "now": "2026-11-16T12:00:00.000Z",
     "status": 200,
-    "ms": 211,
+    "ms": 222,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-11-09\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-16 07:00\",\"sent_at\":\"2026-12-07T01:18:15.220Z\",\"from_archive\":true,\"id\":29,\"createdAt\":\"2026-12-07T01:18:15.225Z\",\"updatedAt\":\"2026-12-07T01:18:15.225Z\"}"
+    "response": "{\"week_start\":\"2026-11-09\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-16 07:00\",\"sent_at\":\"2026-12-07T01:24:16.982Z\",\"from_archive\":true,\"id\":29,\"createdAt\":\"2026-12-07T01:24:16.987Z\",\"updatedAt\":\"2026-12-07T01:24:16.987Z\"}"
   },
   {
     "week": "2026-11-09",
     "now": "2026-11-16T14:00:00.000Z",
     "status": 200,
-    "ms": 191,
+    "ms": 256,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-11-09\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-16 07:00\",\"sent_at\":\"2026-12-07T01:18:15.409Z\",\"from_archive\":true,\"id\":30,\"createdAt\":\"2026-12-07T01:18:15.415Z\",\"updatedAt\":\"2026-12-07T01:18:15.415Z\"}"
+    "response": "{\"week_start\":\"2026-11-09\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-16 07:00\",\"sent_at\":\"2026-12-07T01:24:17.240Z\",\"from_archive\":true,\"id\":30,\"createdAt\":\"2026-12-07T01:24:17.243Z\",\"updatedAt\":\"2026-12-07T01:24:17.243Z\"}"
   },
   {
     "week": "2026-11-16",
     "now": "2026-11-23T07:00:00.000Z",
     "status": 200,
-    "ms": 7076,
+    "ms": 6731,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-11-16\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-23 07:00\",\"sent_at\":\"2026-12-07T01:18:22.431Z\",\"from_archive\":false,\"id\":31,\"createdAt\":\"2026-12-07T01:18:22.440Z\",\"updatedAt\":\"2026-12-07T01:18:22.440Z\"}"
+    "response": "{\"week_start\":\"2026-11-16\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-23 07:00\",\"sent_at\":\"2026-12-07T01:24:23.946Z\",\"from_archive\":false,\"id\":31,\"createdAt\":\"2026-12-07T01:24:23.950Z\",\"updatedAt\":\"2026-12-07T01:24:23.950Z\"}"
   },
   {
     "week": "2026-11-16",
     "now": "2026-11-23T12:00:00.000Z",
     "status": 200,
-    "ms": 285,
+    "ms": 215,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-11-16\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-23 07:00\",\"sent_at\":\"2026-12-07T01:18:22.757Z\",\"from_archive\":true,\"id\":32,\"createdAt\":\"2026-12-07T01:18:22.765Z\",\"updatedAt\":\"2026-12-07T01:18:22.765Z\"}"
+    "response": "{\"week_start\":\"2026-11-16\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-23 07:00\",\"sent_at\":\"2026-12-07T01:24:24.188Z\",\"from_archive\":true,\"id\":32,\"createdAt\":\"2026-12-07T01:24:24.192Z\",\"updatedAt\":\"2026-12-07T01:24:24.192Z\"}"
   },
   {
     "week": "2026-11-16",
     "now": "2026-11-23T14:00:00.000Z",
     "status": 200,
-    "ms": 395,
+    "ms": 161,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-11-16\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-23 07:00\",\"sent_at\":\"2026-12-07T01:18:23.154Z\",\"from_archive\":true,\"id\":33,\"createdAt\":\"2026-12-07T01:18:23.161Z\",\"updatedAt\":\"2026-12-07T01:18:23.161Z\"}"
+    "response": "{\"week_start\":\"2026-11-16\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-23 07:00\",\"sent_at\":\"2026-12-07T01:24:24.349Z\",\"from_archive\":true,\"id\":33,\"createdAt\":\"2026-12-07T01:24:24.352Z\",\"updatedAt\":\"2026-12-07T01:24:24.352Z\"}"
   },
   {
     "week": "2026-11-23",
     "now": "2026-11-30T07:00:00.000Z",
     "status": 200,
-    "ms": 9564,
+    "ms": 5921,
     "due": "Ines (Europe/London)",
-    "response": "{\"week_start\":\"2026-11-23\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-30 07:00\",\"sent_at\":\"2026-12-07T01:18:32.580Z\",\"from_archive\":false,\"id\":34,\"createdAt\":\"2026-12-07T01:18:32.598Z\",\"updatedAt\":\"2026-12-07T01:18:32.598Z\"}"
+    "response": "{\"week_start\":\"2026-11-23\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-30 07:00\",\"sent_at\":\"2026-12-07T01:24:30.245Z\",\"from_archive\":false,\"id\":34,\"createdAt\":\"2026-12-07T01:24:30.249Z\",\"updatedAt\":\"2026-12-07T01:24:30.249Z\"}"
   },
   {
     "week": "2026-11-23",
     "now": "2026-11-30T12:00:00.000Z",
     "status": 200,
-    "ms": 458,
+    "ms": 181,
     "due": "Maya (America/New_York)",
-    "response": "{\"week_start\":\"2026-11-23\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-30 07:00\",\"sent_at\":\"2026-12-07T01:18:33.176Z\",\"from_archive\":true,\"id\":35,\"createdAt\":\"2026-12-07T01:18:33.183Z\",\"updatedAt\":\"2026-12-07T01:18:33.183Z\"}"
+    "response": "{\"week_start\":\"2026-11-23\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-30 07:00\",\"sent_at\":\"2026-12-07T01:24:30.453Z\",\"from_archive\":true,\"id\":35,\"createdAt\":\"2026-12-07T01:24:30.458Z\",\"updatedAt\":\"2026-12-07T01:24:30.458Z\"}"
   },
   {
     "week": "2026-11-23",
     "now": "2026-11-30T14:00:00.000Z",
     "status": 200,
-    "ms": 376,
+    "ms": 159,
     "due": "Theo (America/Phoenix)",
-    "response": "{\"week_start\":\"2026-11-23\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-30 07:00\",\"sent_at\":\"2026-12-07T01:18:33.534Z\",\"from_archive\":true,\"id\":36,\"createdAt\":\"2026-12-07T01:18:33.543Z\",\"updatedAt\":\"2026-12-07T01:18:33.543Z\"}"
+    "response": "{\"week_start\":\"2026-11-23\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-30 07:00\",\"sent_at\":\"2026-12-07T01:24:30.606Z\",\"from_archive\":true,\"id\":36,\"createdAt\":\"2026-12-07T01:24:30.617Z\",\"updatedAt\":\"2026-12-07T01:24:30.617Z\"}"
   }
 ]

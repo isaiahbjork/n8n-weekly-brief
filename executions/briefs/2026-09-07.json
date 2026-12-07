@@ -3,56 +3,56 @@
   "status": "claude",
   "model": "claude-sonnet-5-5",
   "attempts": 1,
-  "subject": "Quiet week: sales up, Laurel Park Cafe won, cash slightly down",
+  "subject": "Quiet week: sales up, Laurel Park Cafe signed",
   "input_tokens": 4278,
-  "output_tokens": 715,
-  "cost_usd": 0.015706,
-  "generated_at": "2026-12-07T01:16:57.635Z",
+  "output_tokens": 671,
+  "cost_usd": 0.015266,
+  "generated_at": "2026-12-07T01:23:01.277Z",
   "drafts": [
     {
       "attempt": 1,
       "ok": true,
       "draft": {
-        "subject": "Quiet week: sales up, Laurel Park Cafe won, cash slightly down",
-        "headline": "Close out the week by confirming first delivery terms with Laurel Park Cafe and refilling the pipeline, since nothing is at the proposal stage.",
+        "subject": "Quiet week: sales up, Laurel Park Cafe signed",
+        "headline": "Sign-ups slowed slightly while Laurel Park Cafe closed, so use the week to line up the next wholesale proposal because none are at proposal stage.",
         "watch": [],
         "sections": [
           {
             "heading": "Sales",
             "sentences": [
-              "Net sales rose {sales.net.vs_base} against the 4-week average to {sales.net}, on {sales.orders} orders.",
-              "Order count fell {sales.orders.vs_base}, but average order value rose {sales.aov.vs_base} to {sales.aov}, which carried the week.",
-              "Refunds were {refunds.amount} across {refunds.count} orders, both on {refunds.top_product.name}, so check that lot for a quality issue."
+              "Net sales rose {sales.net.vs_base} against the 4-week average to {sales.net} on {sales.orders} orders.",
+              "Orders fell {sales.orders.vs_base}, but average order value rose {sales.aov.vs_base} to {sales.aov}, which carried the week.",
+              "Refunds were {refunds.amount} across {refunds.count} orders, and both included {refunds.top_product.name}, so check that lot."
             ]
           },
           {
             "heading": "Subscriptions",
             "sentences": [
-              "Active subscriptions ended at {subs.active} and MRR at {subs.mrr}, up {subs.mrr.change_4w} over four weeks.",
-              "Cancellations fell {subs.canceled.vs_base} against the 4-week average to {subs.canceled}, which held weekly churn to {subs.churn_rate}.",
-              "New signups slipped {subs.new.vs_base} to {subs.new}, so growth is coming from retention more than acquisition."
+              "MRR ended the week at {subs.mrr}, with {subs.active} active subscriptions.",
+              "New sign-ups were {subs.new}, down {subs.new.vs_base} against the average, while cancellations were {subs.canceled}, down {subs.canceled.vs_base}.",
+              "Weekly churn of {subs.churn_rate} is low, so the slower acquisition is the thing to watch."
             ]
           },
           {
             "heading": "Wholesale",
             "sentences": [
-              "{deals.won.1.name} was won this week at {deals.won.value} in annual value.",
-              "Open pipeline is {pipeline.open.value} across {pipeline.open.count} deals, and none are stalled.",
-              "With {pipeline.proposal.count} deals at proposal stage, the next wins depend on getting new proposals out."
+              "{deals.won.1.name} was won this week, worth {deals.won.value} a year.",
+              "Open pipeline stands at {pipeline.open.value} across {pipeline.open.count} deals, and none are stalled.",
+              "With nothing at proposal stage, the next deal needs a push."
             ]
           },
           {
             "heading": "Traffic",
             "sentences": [
               "Sessions fell {traffic.sessions.vs_base} against the 4-week average to {traffic.sessions}.",
-              "Conversion held at {traffic.conversion}, so the drop is a visitor problem, not a checkout problem."
+              "Orders per session held at {traffic.conversion}, so the shortfall is visitors, not the site converting worse."
             ]
           },
           {
             "heading": "Cash",
             "sentences": [
               "Money in was {cash.in} against {cash.out} out, a small net outflow for the week.",
-              "The bank balance closed at {cash.balance}."
+              "The bank balance ended at {cash.balance}."
             ]
           }
         ]
@@ -479,6 +479,6 @@
       "query": "Balance on the last line dated on or before the last day of the week"
     }
   ],
-  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Sep 7–13\n\nClose out the week by confirming first delivery terms with Laurel Park Cafe and refilling the pipeline, since nothing is at the proposal stage.\n\nSALES\nNet sales rose 4.6% against the 4-week average to $4,834, on 116 orders.\nOrder count fell 5.7%, but average order value rose 11% to $42.32, which carried the week.\nRefunds were $75 across 2 orders, both on Ethiopia Guji Hambela, so check that lot for a quality issue.\n\nSUBSCRIPTIONS\nActive subscriptions ended at 216 and MRR at $6,429, up $230 over four weeks.\nCancellations fell 64% against the 4-week average to 1, which held weekly churn to 0.5%.\nNew signups slipped 7.7% to 6, so growth is coming from retention more than acquisition.\n\nWHOLESALE\nLaurel Park Cafe: house espresso was won this week at $7,800 in annual value.\nOpen pipeline is $27,900 across 4 deals, and none are stalled.\nWith 0 deals at proposal stage, the next wins depend on getting new proposals out.\n\nTRAFFIC\nSessions fell 8.2% against the 4-week average to 4,434.\nConversion held at 2.6%, so the drop is a visitor problem, not a checkout problem.\n\nCASH\nMoney in was $6,768 against $6,905 out, a small net outflow for the week.\nThe bank balance closed at $12,078.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $4,834 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 4.6% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 116 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-08-10T04:00:00.000Z&created_at_max=2026-09-14T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 5.7% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $6,429 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-09-14T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[6] MRR change over the last 4 weeks: $230 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $27,900 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 4 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 4,434 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-08-10..2026-09-13, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 8.2% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $12,078 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $6,768 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-06-15..2026-09-13\n[13] Money out: $6,905 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-06-15..2026-09-13\n[14] Average order value, change against the 4-week average: 11% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[15] Average order value: $42.32 (Shopify orders) sales.gross / sales.orders\n[16] Refunds: $75 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-08-10T04:00:00.000Z&created_at_max=2026-09-14T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[17] Refunded orders: 2 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-08-10T04:00:00.000Z&created_at_max=2026-09-14T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[18] Active subscriptions at the end of the week: 216 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[19] Canceled subscriptions, change against the 4-week average: 64% (Stripe subscriptions) (subs.canceled - subs.canceled.base) / subs.canceled.base\n[20] Canceled subscriptions: 1 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[21] Weekly churn: 0.5% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[22] New subscriptions, change against the 4-week average: 7.7% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[23] New subscriptions: 6 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[24] Annual value won this week: $7,800 (HubSpot deals) sum(amount) of deals won in the week\n[25] Deals at proposal stage: 0 (HubSpot deals) open deals whose stage is contractsent\n[26] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude and passed the number check on the first draft.",
-  "slack": "*Weekly brief · Sep 7–13*\nClose out the week by confirming first delivery terms with Laurel Park Cafe and refilling the pipeline, since nothing is at the proposal stage.\n\nNet sales: $4,834 · Orders: 116 · Subscription MRR at the end of the week: $6,429 · Website sessions: 4,434 · Bank balance at the end of the week: $12,078"
+  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Sep 7–13\n\nSign-ups slowed slightly while Laurel Park Cafe closed, so use the week to line up the next wholesale proposal because none are at proposal stage.\n\nSALES\nNet sales rose 4.6% against the 4-week average to $4,834 on 116 orders.\nOrders fell 5.7%, but average order value rose 11% to $42.32, which carried the week.\nRefunds were $75 across 2 orders, and both included Ethiopia Guji Hambela, so check that lot.\n\nSUBSCRIPTIONS\nMRR ended the week at $6,429, with 216 active subscriptions.\nNew sign-ups were 6, down 7.7% against the average, while cancellations were 1, down 64%.\nWeekly churn of 0.5% is low, so the slower acquisition is the thing to watch.\n\nWHOLESALE\nLaurel Park Cafe: house espresso was won this week, worth $7,800 a year.\nOpen pipeline stands at $27,900 across 4 deals, and none are stalled.\nWith nothing at proposal stage, the next deal needs a push.\n\nTRAFFIC\nSessions fell 8.2% against the 4-week average to 4,434.\nOrders per session held at 2.6%, so the shortfall is visitors, not the site converting worse.\n\nCASH\nMoney in was $6,768 against $6,905 out, a small net outflow for the week.\nThe bank balance ended at $12,078.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $4,834 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 4.6% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 116 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-08-10T04:00:00.000Z&created_at_max=2026-09-14T03:59:59.000Z&since_id=… -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 5.7% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $6,429 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-09-14T04:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[6] MRR change over the last 4 weeks: $230 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $27,900 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 4 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 4,434 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-08-10..2026-09-13, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 8.2% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $12,078 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $6,768 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-06-15..2026-09-13\n[13] Money out: $6,905 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-06-15..2026-09-13\n[14] Average order value, change against the 4-week average: 11% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[15] Average order value: $42.32 (Shopify orders) sales.gross / sales.orders\n[16] Refunds: $75 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-08-10T04:00:00.000Z&created_at_max=2026-09-14T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[17] Refunded orders: 2 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-08-10T04:00:00.000Z&created_at_max=2026-09-14T03:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[18] Active subscriptions at the end of the week: 216 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[19] New subscriptions: 6 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[20] New subscriptions, change against the 4-week average: 7.7% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[21] Canceled subscriptions: 1 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1789358399\n[22] Canceled subscriptions, change against the 4-week average: 64% (Stripe subscriptions) (subs.canceled - subs.canceled.base) / subs.canceled.base\n[23] Weekly churn: 0.5% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[24] Annual value won this week: $7,800 (HubSpot deals) sum(amount) of deals won in the week\n[25] Orders per session: 2.6% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n\nWritten by Claude and passed the number check on the first draft.",
+  "slack": "*Weekly brief · Sep 7–13*\nSign-ups slowed slightly while Laurel Park Cafe closed, so use the week to line up the next wholesale proposal because none are at proposal stage.\n\nNet sales: $4,834 · Orders: 116 · Subscription MRR at the end of the week: $6,429 · Website sessions: 4,434 · Bank balance at the end of the week: $12,078"
 }

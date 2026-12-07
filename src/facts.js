@@ -89,11 +89,14 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
     facts.push({ id, label, value: typeof value === 'number' ? roundFor(value, unit) : value, unit, source, query });
   };
   const baseNote = `mean of the ${BASELINE_WEEKS} weeks ${baseWeeks.at(-1).week_start} to ${baseWeeks[0].week_end}`;
-  const withBase = (id, label, perWeek, unit, source, query) => {
-    const [value, ...prior] = weeks.map(perWeek);
-    const base = mean(prior);
+  // skip: which baseline weeks to leave out of the average (a spike that was already flagged), by value
+  const withBase = (id, label, perWeek, unit, source, query, skip = null) => {
+    const [value, ...all] = weeks.map(perWeek);
+    const keep = skip ? all.filter(v => !skip(v, all)) : all;
+    const base = mean(keep);
+    const note = keep.length < all.length ? `, leaving out ${all.length - keep.length} spike week(s)` : '';
     add(id, label, value, unit, source, query);
-    add(`${id}.base`, `${label}, ${BASELINE_WEEKS}-week average`, base, unit, source, `${baseNote} of: ${query}`);
+    add(`${id}.base`, `${label}, ${BASELINE_WEEKS}-week average`, base, unit, source, `${baseNote}${note} of: ${query}`);
     add(`${id}.vs_base`, `${label}, change against the ${BASELINE_WEEKS}-week average`, change(value, base), 'pct_change', source, `(${id} - ${id}.base) / ${id}.base`);
     return { value, base, change: change(value, base) };
   };
@@ -112,8 +115,11 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
 
   const ord = withBase('sales.orders', 'Orders', w => ordersIn(w).length, 'count', 'Shopify orders', `count of ${ordersQ}`);
   const gross = withBase('sales.gross', 'Product sales', w => sum(ordersIn(w), x => productSales(x.o)), 'usd', 'Shopify orders', `sum(total_price - shipping) of ${ordersQ}`);
-  const refAmt = withBase('refunds.amount', 'Refunds', w => sum(refundsIn(w), x => x.amount), 'usd', 'Shopify orders', `sum(transactions.amount where kind = refund) of ${refundsQ}`);
-  const refCount = withBase('refunds.count', 'Refunded orders', w => refundsIn(w).length, 'count', 'Shopify orders', `count of ${refundsQ}`);
+  // A refund spike already reported shouldn't make the next four weeks look unusually good.
+  const median = xs => { const v = [...xs].sort((a, b) => a - b); return v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2; };
+  const spike = (v, all) => v > 3 * median(all) && v >= 5 * Math.max(1, median(all));
+  const refAmt = withBase('refunds.amount', 'Refunds', w => sum(refundsIn(w), x => x.amount), 'usd', 'Shopify orders', `sum(transactions.amount where kind = refund) of ${refundsQ}`, (v, all) => spike(v, all) && v >= 250);
+  const refCount = withBase('refunds.count', 'Refunded orders', w => refundsIn(w).length, 'count', 'Shopify orders', `count of ${refundsQ}`, spike);
   withBase('sales.net', 'Net sales', w => sum(ordersIn(w), x => productSales(x.o)) - sum(refundsIn(w), x => x.amount), 'usd', 'Shopify orders', 'sales.gross - refunds.amount');
   withBase('sales.aov', 'Average order value', w => { const os = ordersIn(w); return os.length ? sum(os, x => productSales(x.o)) / os.length : 0; }, 'usd_cents', 'Shopify orders', 'sales.gross / sales.orders');
   add('refunds.rate', 'Refunds as a share of product sales', gross.value ? refAmt.value / gross.value : 0, 'pct', 'Shopify orders', 'refunds.amount / sales.gross');
@@ -194,11 +200,24 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
     return sum(ga.filter(r => r.date >= first && r.date <= last), r => r.sessions);
   };
   const gaQ = req('ga4');
-  const sess = withBase('traffic.sessions', 'Website sessions', sessionsIn, 'count', 'GA4 sessions', `sum(sessions) for dates in the week from ${gaQ}`);
-  const conv = sess.value ? ord.value / sess.value : 0;
-  const convBase = mean(baseWeeks.map(w => { const s = sessionsIn(w); return s ? ordersIn(w).length / s : 0; }));
-  add('traffic.conversion', 'Orders per session', conv, 'pct', 'GA4 sessions + Shopify orders', 'sales.orders / traffic.sessions');
-  add('traffic.conversion.base', 'Orders per session, 4-week average', convBase, 'pct', 'GA4 sessions + Shopify orders', `${baseNote} of sales.orders / traffic.sessions`);
+  // A broken tag undercounts sessions, which shows up as conversion far above normal. Baseline weeks whose
+  // orders per session are over 1.5x the lowest of the four are left out of the traffic baseline, so the week a
+  // tag is fixed doesn't look like a traffic spike.
+  const conv = w => { const s = sessionsIn(w); return s ? ordersIn(w).length / s : null; };
+  const lowest = Math.min(...baseWeeks.map(conv).filter(c => c !== null));
+  const trafficBase = baseWeeks.filter(w => conv(w) !== null && conv(w) <= lowest * 1.5);
+  const skipped = baseWeeks.length - trafficBase.length;
+  const sessQ = `sum(sessions) for dates in the week from ${gaQ}`;
+  const sessValue = sessionsIn(week);
+  const sessBase = mean(trafficBase.map(sessionsIn));
+  const skipNote = skipped ? `, leaving out ${skipped} week(s) whose orders per session were over 1.5x the lowest (a tracking gap)` : '';
+  add('traffic.sessions', 'Website sessions', sessValue, 'count', 'GA4 sessions', sessQ);
+  add('traffic.sessions.base', `Website sessions, ${BASELINE_WEEKS}-week average`, sessBase, 'count', 'GA4 sessions', `${baseNote}${skipNote} of: ${sessQ}`);
+  add('traffic.sessions.vs_base', `Website sessions, change against the ${BASELINE_WEEKS}-week average`, change(sessValue, sessBase), 'pct_change', 'GA4 sessions', '(traffic.sessions - traffic.sessions.base) / traffic.sessions.base');
+  if (skipped) add('traffic.base_weeks_skipped', 'Baseline weeks left out of the traffic average (tracking gap)', skipped, 'count', 'GA4 sessions', 'baseline weeks with orders per session over 1.5x the lowest of the four');
+  const sess = { value: sessValue, base: sessBase, change: change(sessValue, sessBase) };
+  add('traffic.conversion', 'Orders per session', conv(week) ?? 0, 'pct', 'GA4 sessions + Shopify orders', 'sales.orders / traffic.sessions');
+  add('traffic.conversion.base', 'Orders per session, 4-week average', mean(trafficBase.map(conv)), 'pct', 'GA4 sessions + Shopify orders', `${baseNote}${skipNote} of sales.orders / traffic.sessions`);
   if (sess.change <= -0.35 && ord.change > -0.15) {
     anomalies.push({ id: 'anomaly.tracking', title: 'Sessions fell but orders held: likely a tracking problem, not demand', facts: ['traffic.sessions', 'traffic.sessions.vs_base', 'sales.orders', 'sales.orders.vs_base', 'traffic.conversion', 'traffic.conversion.base'] });
   } else if (sess.change <= -0.35) {

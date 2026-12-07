@@ -3,65 +3,65 @@
   "status": "claude",
   "model": "claude-sonnet-5-5",
   "attempts": 1,
-  "subject": "Co-op deal stalled; session drop looks like a tracking fault",
-  "input_tokens": 4795,
-  "output_tokens": 901,
-  "cost_usd": 0.0186,
-  "generated_at": "2026-12-07T01:18:06.535Z",
+  "subject": "Co-op deal stalled; traffic data looks broken, not demand",
+  "input_tokens": 4867,
+  "output_tokens": 980,
+  "cost_usd": 0.019534,
+  "generated_at": "2026-12-07T01:24:06.822Z",
   "drafts": [
     {
       "attempt": 1,
       "ok": true,
       "draft": {
-        "subject": "Co-op deal stalled; session drop looks like a tracking fault",
-        "headline": "Chase the stalled Blue Ridge Food Co-op proposal this week and check GA4 tracking before trusting the traffic drop.",
+        "subject": "Co-op deal stalled; traffic data looks broken, not demand",
+        "headline": "Chase the stalled Blue Ridge Food Co-op proposal worth {deal.18273641007.amount} a year, and check GA4 tracking before you trust this week's traffic numbers.",
         "watch": [
           {
             "anomaly_id": "anomaly.stalled.18273641007",
-            "sentence": "{deal.18273641007.name} worth {deal.18273641007.amount} a year has sat at {deal.18273641007.stage} since {deal.18273641007.stage_since}, which is {deal.18273641007.days_in_stage} without a stage change.",
-            "action": "Call your contact at the co-op, ask what is blocking a decision, and offer a sample order or a revised proposal."
+            "sentence": "{deal.18273641007.name} has sat at {deal.18273641007.stage} since {deal.18273641007.stage_since}, which is {deal.18273641007.days_in_stage} without a stage change and worth {deal.18273641007.amount} a year.",
+            "action": "Call your contact at the co-op today, ask what is blocking a decision, and offer a sample batch or a short pilot in a few stores to get it moving."
           },
           {
             "anomaly_id": "anomaly.tracking",
-            "sentence": "Sessions fell {traffic.sessions.vs_base} to {traffic.sessions}, yet orders rose {sales.orders.vs_base} to {sales.orders}, so orders per session jumped to {traffic.conversion} from {traffic.conversion.base}.",
-            "action": "Check that the GA4 tag is still firing on every page and checkout step, and look for any site or theme change made last week."
+            "sentence": "Sessions came in at {traffic.sessions}, down {traffic.sessions.vs_base} against the 4-week average, yet orders rose {sales.orders.vs_base} to {sales.orders}, which pushed orders per session to {traffic.conversion} from {traffic.conversion.base}.",
+            "action": "Check that the GA4 tag is firing on every page and the checkout, and compare against Shopify's own sessions report before reading anything into traffic."
           }
         ],
         "sections": [
           {
             "heading": "Sales",
             "sentences": [
-              "Net sales came in at {sales.net}, slightly down against the 4-week average of {sales.net.base}.",
-              "Product sales fell {sales.gross.vs_base} because average order value dropped to {sales.aov} from {sales.aov.base}, even though order count rose.",
-              "Refunds were unusually light at {refunds.amount}, which helped net sales hold up."
+              "Net sales were {sales.net}, down {sales.net.vs_base} against the 4-week average, as orders edged up while product sales fell {sales.gross.vs_base}.",
+              "Average order value dropped {sales.aov.vs_base} to {sales.aov}, so customers are buying smaller baskets.",
+              "Refunds were {refunds.amount} on {refunds.count} order that included {refunds.top_product.name}, which is small and not a pattern yet."
             ]
           },
           {
             "heading": "Subscriptions",
             "sentences": [
               "MRR ended the week at {subs.mrr} across {subs.active} active subscriptions, up {subs.mrr.change_4w} over four weeks.",
-              "There were {subs.new} new subscriptions against {subs.canceled} cancellations, and weekly churn was {subs.churn_rate}."
+              "New signups were {subs.new} against {subs.canceled} cancellations, and weekly churn was {subs.churn_rate}."
             ]
           },
           {
             "heading": "Wholesale",
             "sentences": [
-              "{deals.won.1.name} was won this week, adding {deals.won.value} in annual value.",
-              "Open pipeline stands at {pipeline.open.value}, and {pipeline.proposal.value} of that is waiting at proposal stage, including the stalled co-op deal."
+              "You won {deals.won.1.name}, worth {deals.won.value} a year.",
+              "Open pipeline is {pipeline.open.value} across {pipeline.open.count} deals, and {pipeline.proposal.value} of it sits at proposal stage, so the stalled co-op deal matters."
             ]
           },
           {
             "heading": "Traffic",
             "sentences": [
-              "Sessions look sharply lower, but orders did not follow, so treat this as a measurement problem until GA4 is checked.",
-              "Do not read the conversion rate as a real improvement for now."
+              "The session drop is most likely a tracking gap rather than lost demand, since orders held up.",
+              "One baseline week was already left out of the average because of an earlier tracking gap, so treat the comparison with caution."
             ]
           },
           {
             "heading": "Cash",
             "sentences": [
-              "Money in was {cash.in} against {cash.out} going out, leaving a small surplus.",
-              "The bank balance ended the week at {cash.balance}."
+              "Money in was {cash.in} against {cash.out} going out.",
+              "The bank balance closed the week at {cash.balance}."
             ]
           }
         ]
@@ -170,15 +170,15 @@
     {
       "id": "refunds.amount.base",
       "label": "Refunds, 4-week average",
-      "value": 334.48,
+      "value": 7.83,
       "unit": "usd",
       "source": "Shopify orders",
-      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01 of: sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
+      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01, leaving out 1 spike week(s) of: sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.amount.vs_base",
       "label": "Refunds, change against the 4-week average",
-      "value": -0.9148,
+      "value": 2.6383,
       "unit": "pct_change",
       "source": "Shopify orders",
       "query": "(refunds.amount - refunds.amount.base) / refunds.amount.base"
@@ -194,15 +194,15 @@
     {
       "id": "refunds.count.base",
       "label": "Refunded orders, 4-week average",
-      "value": 7.5,
+      "value": 0.33,
       "unit": "count",
       "source": "Shopify orders",
-      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
+      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01, leaving out 1 spike week(s) of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week"
     },
     {
       "id": "refunds.count.vs_base",
       "label": "Refunded orders, change against the 4-week average",
-      "value": -0.8667,
+      "value": 2,
       "unit": "pct_change",
       "source": "Shopify orders",
       "query": "(refunds.count - refunds.count.base) / refunds.count.base"
@@ -498,18 +498,26 @@
     {
       "id": "traffic.sessions.base",
       "label": "Website sessions, 4-week average",
-      "value": 4687.5,
+      "value": 5320,
       "unit": "count",
       "source": "GA4 sessions",
-      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01 of: sum(sessions) for dates in the week from POST runReport dateRanges 2026-10-05..2026-11-08, dimensions date + sessionDefaultChannelGroup, metric sessions"
+      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01, leaving out 1 week(s) whose orders per session were over 1.5x the lowest (a tracking gap) of: sum(sessions) for dates in the week from POST runReport dateRanges 2026-10-05..2026-11-08, dimensions date + sessionDefaultChannelGroup, metric sessions"
     },
     {
       "id": "traffic.sessions.vs_base",
       "label": "Website sessions, change against the 4-week average",
-      "value": -0.4321,
+      "value": -0.4996,
       "unit": "pct_change",
       "source": "GA4 sessions",
       "query": "(traffic.sessions - traffic.sessions.base) / traffic.sessions.base"
+    },
+    {
+      "id": "traffic.base_weeks_skipped",
+      "label": "Baseline weeks left out of the traffic average (tracking gap)",
+      "value": 1,
+      "unit": "count",
+      "source": "GA4 sessions",
+      "query": "baseline weeks with orders per session over 1.5x the lowest of the four"
     },
     {
       "id": "traffic.conversion",
@@ -522,10 +530,10 @@
     {
       "id": "traffic.conversion.base",
       "label": "Orders per session, 4-week average",
-      "value": 0.0338,
+      "value": 0.0259,
       "unit": "pct",
       "source": "GA4 sessions + Shopify orders",
-      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01 of sales.orders / traffic.sessions"
+      "query": "mean of the 4 weeks 2026-10-05 to 2026-11-01, leaving out 1 week(s) whose orders per session were over 1.5x the lowest (a tracking gap) of sales.orders / traffic.sessions"
     },
     {
       "id": "cash.in",
@@ -552,6 +560,6 @@
       "query": "Balance on the last line dated on or before the last day of the week"
     }
   ],
-  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Nov 2–8\n\nChase the stalled Blue Ridge Food Co-op proposal this week and check GA4 tracking before trusting the traffic drop.\n\nNEEDS ATTENTION\n- Blue Ridge Food Co-op: house blend in every store worth $14,400 a year has sat at Proposal sent since Oct 13, which is 26 days without a stage change. Next: Call your contact at the co-op, ask what is blocking a decision, and offer a sample order or a revised proposal.\n- Sessions fell 43% to 2,662, yet orders rose 1.9% to 146, so orders per session jumped to 5.5% from 3.4%. Next: Check that the GA4 tag is still firing on every page and checkout step, and look for any site or theme change made last week.\n\nSALES\nNet sales came in at $5,264, slightly down against the 4-week average of $5,304.\nProduct sales fell 6.1% because average order value dropped to $36.25 from $39.31, even though order count rose.\nRefunds were unusually light at $29, which helped net sales hold up.\n\nSUBSCRIPTIONS\nMRR ended the week at $7,262 across 237 active subscriptions, up $343 over four weeks.\nThere were 6 new subscriptions against 2 cancellations, and weekly churn was 0.9%.\n\nWHOLESALE\nBlack Mountain Books: cafe counter was won this week, adding $4,200 in annual value.\nOpen pipeline stands at $34,200, and $17,400 of that is waiting at proposal stage, including the stalled co-op deal.\n\nTRAFFIC\nSessions look sharply lower, but orders did not follow, so treat this as a measurement problem until GA4 is checked.\nDo not read the conversion rate as a real improvement for now.\n\nCASH\nMoney in was $7,832 against $7,493 going out, leaving a small surplus.\nThe bank balance ended the week at $17,911.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $5,264 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 0.8% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 146 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 1.9% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $7,262 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-11-09T05:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[6] MRR change over the last 4 weeks: $343 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $34,200 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 4 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 2,662 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-10-05..2026-11-08, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 43% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $17,911 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $7,832 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-08-10..2026-11-08\n[13] Money out: $7,493 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-08-10..2026-11-08\n[14] Its annual value: $14,400 (HubSpot deals) amount of deal 18273641007\n[15] In that stage since: Oct 13 (HubSpot deals) timestamp of the latest dealstage entry of deal 18273641007\n[16] Days without a stage change: 26 days (HubSpot deals) whole days from deal.18273641007.stage_since to the end of the week\n[17] Orders per session: 5.5% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n[18] Orders per session, 4-week average: 3.4% (GA4 sessions + Shopify orders) mean of the 4 weeks 2026-10-05 to 2026-11-01 of sales.orders / traffic.sessions\n[19] Net sales, 4-week average: $5,304 (Shopify orders) mean of the 4 weeks 2026-10-05 to 2026-11-01 of: sales.gross - refunds.amount\n[20] Product sales, change against the 4-week average: 6.1% (Shopify orders) (sales.gross - sales.gross.base) / sales.gross.base\n[21] Average order value: $36.25 (Shopify orders) sales.gross / sales.orders\n[22] Average order value, 4-week average: $39.31 (Shopify orders) mean of the 4 weeks 2026-10-05 to 2026-11-01 of: sales.gross / sales.orders\n[23] Refunds: $29 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[24] Active subscriptions at the end of the week: 237 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[25] New subscriptions: 6 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[26] Canceled subscriptions: 2 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[27] Weekly churn: 0.9% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[28] Annual value won this week: $4,200 (HubSpot deals) sum(amount) of deals won in the week\n[29] Annual value at proposal stage: $17,400 (HubSpot deals) sum(amount) of open deals at contractsent\n\nWritten by Claude and passed the number check on the first draft.",
-  "slack": "*Weekly brief · Nov 2–8*\nChase the stalled Blue Ridge Food Co-op proposal this week and check GA4 tracking before trusting the traffic drop.\n\n*Needs attention*\n• Blue Ridge Food Co-op: house blend in every store worth $14,400 a year has sat at Proposal sent since Oct 13, which is 26 days without a stage change. _Next: Call your contact at the co-op, ask what is blocking a decision, and offer a sample order or a revised proposal._\n• Sessions fell 43% to 2,662, yet orders rose 1.9% to 146, so orders per session jumped to 5.5% from 3.4%. _Next: Check that the GA4 tag is still firing on every page and checkout step, and look for any site or theme change made last week._\n\nNet sales: $5,264 · Orders: 146 · Subscription MRR at the end of the week: $7,262 · Website sessions: 2,662 · Bank balance at the end of the week: $17,911"
+  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Nov 2–8\n\nChase the stalled Blue Ridge Food Co-op proposal worth $14,400 a year, and check GA4 tracking before you trust this week's traffic numbers.\n\nNEEDS ATTENTION\n- Blue Ridge Food Co-op: house blend in every store has sat at Proposal sent since Oct 13, which is 26 days without a stage change and worth $14,400 a year. Next: Call your contact at the co-op today, ask what is blocking a decision, and offer a sample batch or a short pilot in a few stores to get it moving.\n- Sessions came in at 2,662, down 50% against the 4-week average, yet orders rose 1.9% to 146, which pushed orders per session to 5.5% from 2.6%. Next: Check that the GA4 tag is firing on every page and the checkout, and compare against Shopify's own sessions report before reading anything into traffic.\n\nSALES\nNet sales were $5,264, down 0.8% against the 4-week average, as orders edged up while product sales fell 6.1%.\nAverage order value dropped 7.8% to $36.25, so customers are buying smaller baskets.\nRefunds were $29 on 1 order that included Ethiopia Guji Hambela, which is small and not a pattern yet.\n\nSUBSCRIPTIONS\nMRR ended the week at $7,262 across 237 active subscriptions, up $343 over four weeks.\nNew signups were 6 against 2 cancellations, and weekly churn was 0.9%.\n\nWHOLESALE\nYou won Black Mountain Books: cafe counter, worth $4,200 a year.\nOpen pipeline is $34,200 across 4 deals, and $17,400 of it sits at proposal stage, so the stalled co-op deal matters.\n\nTRAFFIC\nThe session drop is most likely a tracking gap rather than lost demand, since orders held up.\nOne baseline week was already left out of the average because of an earlier tracking gap, so treat the comparison with caution.\n\nCASH\nMoney in was $7,832 against $7,493 going out.\nThe bank balance closed the week at $17,911.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Its annual value: $14,400 (HubSpot deals) amount of deal 18273641007\n[2] Net sales: $5,264 (Shopify orders) sales.gross - refunds.amount\n[3] Net sales, change against the 4-week average: 0.8% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[4] Orders: 146 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> orders with created_at in the week\n[5] Orders, change against the 4-week average: 1.9% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[6] Subscription MRR at the end of the week: $7,262 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-11-09T05:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[7] MRR change over the last 4 weeks: $343 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[8] Open pipeline, annual value: $34,200 (HubSpot deals) sum(amount) of those deals\n[9] Open wholesale deals: 4 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[10] Website sessions: 2,662 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-10-05..2026-11-08, dimensions date + sessionDefaultChannelGroup, metric sessions\n[11] Website sessions, change against the 4-week average: 50% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[12] Bank balance at the end of the week: $17,911 (Bank statement) Balance on the last line dated on or before the last day of the week\n[13] Money in: $7,832 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-08-10..2026-11-08\n[14] Money out: $7,493 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-08-10..2026-11-08\n[15] In that stage since: Oct 13 (HubSpot deals) timestamp of the latest dealstage entry of deal 18273641007\n[16] Days without a stage change: 26 days (HubSpot deals) whole days from deal.18273641007.stage_since to the end of the week\n[17] Orders per session: 5.5% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n[18] Orders per session, 4-week average: 2.6% (GA4 sessions + Shopify orders) mean of the 4 weeks 2026-10-05 to 2026-11-01, leaving out 1 week(s) whose orders per session were over 1.5x the lowest (a tracking gap) of sales.orders / traffic.sessions\n[19] Product sales, change against the 4-week average: 6.1% (Shopify orders) (sales.gross - sales.gross.base) / sales.gross.base\n[20] Average order value, change against the 4-week average: 7.8% (Shopify orders) (sales.aov - sales.aov.base) / sales.aov.base\n[21] Average order value: $36.25 (Shopify orders) sales.gross / sales.orders\n[22] Refunds: $29 (Shopify orders) sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[23] Refunded orders: 1 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-10-05T04:00:00.000Z&created_at_max=2026-11-09T04:59:59.000Z&since_id=… -> refunds[] with created_at in the week\n[24] Active subscriptions at the end of the week: 237 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[25] New subscriptions: 6 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[26] Canceled subscriptions: 2 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1794200399\n[27] Weekly churn: 0.9% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[28] Annual value won this week: $4,200 (HubSpot deals) sum(amount) of deals won in the week\n[29] Annual value at proposal stage: $17,400 (HubSpot deals) sum(amount) of open deals at contractsent\n\nWritten by Claude and passed the number check on the first draft.",
+  "slack": "*Weekly brief · Nov 2–8*\nChase the stalled Blue Ridge Food Co-op proposal worth $14,400 a year, and check GA4 tracking before you trust this week's traffic numbers.\n\n*Needs attention*\n• Blue Ridge Food Co-op: house blend in every store has sat at Proposal sent since Oct 13, which is 26 days without a stage change and worth $14,400 a year. _Next: Call your contact at the co-op today, ask what is blocking a decision, and offer a sample batch or a short pilot in a few stores to get it moving._\n• Sessions came in at 2,662, down 50% against the 4-week average, yet orders rose 1.9% to 146, which pushed orders per session to 5.5% from 2.6%. _Next: Check that the GA4 tag is firing on every page and the checkout, and compare against Shopify's own sessions report before reading anything into traffic._\n\nNet sales: $5,264 · Orders: 146 · Subscription MRR at the end of the week: $7,262 · Website sessions: 2,662 · Bank balance at the end of the week: $17,911"
 }
