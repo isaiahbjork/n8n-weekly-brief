@@ -1,0 +1,479 @@
+{
+  "week_start": "2026-10-26",
+  "status": "claude",
+  "model": "claude-sonnet-5-5",
+  "attempts": 1,
+  "subject": "Sessions fell sharply but orders rose: check GA4 tracking",
+  "input_tokens": 4177,
+  "output_tokens": 836,
+  "cost_usd": 0.016714,
+  "generated_at": "2026-12-07T01:04:29.858Z",
+  "drafts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "draft": {
+        "subject": "Sessions fell sharply but orders rose: check GA4 tracking",
+        "headline": "Check your GA4 tag today, because sessions dropped while orders climbed and the traffic numbers are probably wrong, not demand.",
+        "watch": [
+          {
+            "anomaly_id": "anomaly.tracking",
+            "sentence": "Website sessions came in at {traffic.sessions}, down {traffic.sessions.vs_base} against the 4-week average, yet orders reached {sales.orders}, up {sales.orders.vs_base}, which pushed orders per session to {traffic.conversion} from {traffic.conversion.base}.",
+            "action": "Open GA4 Realtime and confirm the tag fires on the storefront and checkout, then check whether a theme or app change or a consent banner update went live this week."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Sales",
+            "sentences": [
+              "Net sales were {sales.net}, up {sales.net.vs_base} against the 4-week average of {sales.net.base}.",
+              "Part of the lift is that no orders were refunded, while a typical week sees {refunds.count.base} refunded orders.",
+              "Average order value was {sales.aov}, so the gain came mostly from order volume."
+            ]
+          },
+          {
+            "heading": "Subscriptions",
+            "sentences": [
+              "New subscriptions were {subs.new}, down {subs.new.vs_base} against the 4-week average, while cancellations were {subs.canceled}, up {subs.canceled.vs_base}.",
+              "Active subscriptions ended the week at {subs.active} and MRR stands at {subs.mrr}, with weekly churn at {subs.churn_rate}.",
+              "Sign-ups are slowing, so it is worth checking whether the sign-up flow is affected by the same issue as tracking."
+            ]
+          },
+          {
+            "heading": "Wholesale",
+            "sentences": [
+              "No deals were won this week and {deals.lost.count} was lost, leaving {pipeline.open.count} open deals worth {pipeline.open.value} a year.",
+              "The {pipeline.proposal.count} deals at proposal stage account for {pipeline.proposal.value} of that, so they are the ones to follow up on.",
+              "No open deals are stalled."
+            ]
+          },
+          {
+            "heading": "Traffic",
+            "sentences": [
+              "Sessions are the figure to distrust until the tag is checked, since sales and cash both point to a normal or better week.",
+              "Treat the conversion rate as unreliable for now."
+            ]
+          },
+          {
+            "heading": "Cash",
+            "sentences": [
+              "Money in was {cash.in} against {cash.out} out, a positive week.",
+              "The bank balance closed at {cash.balance}."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rejected": [],
+  "anomalies": [
+    {
+      "id": "anomaly.tracking",
+      "title": "Sessions fell but orders held: likely a tracking problem, not demand",
+      "facts": [
+        "traffic.sessions",
+        "traffic.sessions.vs_base",
+        "sales.orders",
+        "sales.orders.vs_base",
+        "traffic.conversion",
+        "traffic.conversion.base"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "week.start",
+      "label": "First day of the week",
+      "value": "2026-10-26",
+      "unit": "date",
+      "source": "Calendar",
+      "query": "Monday 00:00 America/New_York"
+    },
+    {
+      "id": "week.end",
+      "label": "Last day of the week",
+      "value": "2026-11-01",
+      "unit": "date",
+      "source": "Calendar",
+      "query": "Sunday, the week ends Monday 00:00 America/New_York"
+    },
+    {
+      "id": "sales.orders",
+      "label": "Orders",
+      "value": 160,
+      "unit": "count",
+      "source": "Shopify orders",
+      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> orders with created_at in the week"
+    },
+    {
+      "id": "sales.orders.base",
+      "label": "Orders, 4-week average",
+      "value": 134.25,
+      "unit": "count",
+      "source": "Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> orders with created_at in the week"
+    },
+    {
+      "id": "sales.orders.vs_base",
+      "label": "Orders, change against the 4-week average",
+      "value": 0.1918,
+      "unit": "pct_change",
+      "source": "Shopify orders",
+      "query": "(sales.orders - sales.orders.base) / sales.orders.base"
+    },
+    {
+      "id": "sales.gross",
+      "label": "Product sales",
+      "value": 6414.6,
+      "unit": "usd",
+      "source": "Shopify orders",
+      "query": "sum(total_price - shipping) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> orders with created_at in the week"
+    },
+    {
+      "id": "sales.gross.base",
+      "label": "Product sales, 4-week average",
+      "value": 5248.9,
+      "unit": "usd",
+      "source": "Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: sum(total_price - shipping) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> orders with created_at in the week"
+    },
+    {
+      "id": "sales.gross.vs_base",
+      "label": "Product sales, change against the 4-week average",
+      "value": 0.2221,
+      "unit": "pct_change",
+      "source": "Shopify orders",
+      "query": "(sales.gross - sales.gross.base) / sales.gross.base"
+    },
+    {
+      "id": "refunds.amount",
+      "label": "Refunds",
+      "value": 0,
+      "unit": "usd",
+      "source": "Shopify orders",
+      "query": "sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> refunds[] with created_at in the week"
+    },
+    {
+      "id": "refunds.amount.base",
+      "label": "Refunds, 4-week average",
+      "value": 334.48,
+      "unit": "usd",
+      "source": "Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: sum(transactions.amount where kind = refund) of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> refunds[] with created_at in the week"
+    },
+    {
+      "id": "refunds.amount.vs_base",
+      "label": "Refunds, change against the 4-week average",
+      "value": -1,
+      "unit": "pct_change",
+      "source": "Shopify orders",
+      "query": "(refunds.amount - refunds.amount.base) / refunds.amount.base"
+    },
+    {
+      "id": "refunds.count",
+      "label": "Refunded orders",
+      "value": 0,
+      "unit": "count",
+      "source": "Shopify orders",
+      "query": "count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> refunds[] with created_at in the week"
+    },
+    {
+      "id": "refunds.count.base",
+      "label": "Refunded orders, 4-week average",
+      "value": 7.5,
+      "unit": "count",
+      "source": "Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> refunds[] with created_at in the week"
+    },
+    {
+      "id": "refunds.count.vs_base",
+      "label": "Refunded orders, change against the 4-week average",
+      "value": -1,
+      "unit": "pct_change",
+      "source": "Shopify orders",
+      "query": "(refunds.count - refunds.count.base) / refunds.count.base"
+    },
+    {
+      "id": "sales.net",
+      "label": "Net sales",
+      "value": 6414.6,
+      "unit": "usd",
+      "source": "Shopify orders",
+      "query": "sales.gross - refunds.amount"
+    },
+    {
+      "id": "sales.net.base",
+      "label": "Net sales, 4-week average",
+      "value": 4914.43,
+      "unit": "usd",
+      "source": "Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: sales.gross - refunds.amount"
+    },
+    {
+      "id": "sales.net.vs_base",
+      "label": "Net sales, change against the 4-week average",
+      "value": 0.3053,
+      "unit": "pct_change",
+      "source": "Shopify orders",
+      "query": "(sales.net - sales.net.base) / sales.net.base"
+    },
+    {
+      "id": "sales.aov",
+      "label": "Average order value",
+      "value": 40.09,
+      "unit": "usd_cents",
+      "source": "Shopify orders",
+      "query": "sales.gross / sales.orders"
+    },
+    {
+      "id": "sales.aov.base",
+      "label": "Average order value, 4-week average",
+      "value": 39.08,
+      "unit": "usd_cents",
+      "source": "Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: sales.gross / sales.orders"
+    },
+    {
+      "id": "sales.aov.vs_base",
+      "label": "Average order value, change against the 4-week average",
+      "value": 0.0259,
+      "unit": "pct_change",
+      "source": "Shopify orders",
+      "query": "(sales.aov - sales.aov.base) / sales.aov.base"
+    },
+    {
+      "id": "refunds.rate",
+      "label": "Refunds as a share of product sales",
+      "value": 0,
+      "unit": "pct",
+      "source": "Shopify orders",
+      "query": "refunds.amount / sales.gross"
+    },
+    {
+      "id": "subs.mrr",
+      "label": "Subscription MRR at the end of the week",
+      "value": 7152,
+      "unit": "usd",
+      "source": "Stripe subscriptions",
+      "query": "sum(unit_amount x quantity, per month) of subscriptions active at 2026-11-02T05:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1793595599"
+    },
+    {
+      "id": "subs.mrr.change_4w",
+      "label": "MRR change over the last 4 weeks",
+      "value": 591,
+      "unit": "usd",
+      "source": "Stripe subscriptions",
+      "query": "subs.mrr minus MRR at the end of the week 4 weeks earlier"
+    },
+    {
+      "id": "subs.active",
+      "label": "Active subscriptions at the end of the week",
+      "value": 233,
+      "unit": "count",
+      "source": "Stripe subscriptions",
+      "query": "count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1793595599"
+    },
+    {
+      "id": "subs.new",
+      "label": "New subscriptions",
+      "value": 3,
+      "unit": "count",
+      "source": "Stripe subscriptions",
+      "query": "count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1793595599"
+    },
+    {
+      "id": "subs.new.base",
+      "label": "New subscriptions, 4-week average",
+      "value": 6.5,
+      "unit": "count",
+      "source": "Stripe subscriptions",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1793595599"
+    },
+    {
+      "id": "subs.new.vs_base",
+      "label": "New subscriptions, change against the 4-week average",
+      "value": -0.5385,
+      "unit": "pct_change",
+      "source": "Stripe subscriptions",
+      "query": "(subs.new - subs.new.base) / subs.new.base"
+    },
+    {
+      "id": "subs.canceled",
+      "label": "Canceled subscriptions",
+      "value": 3,
+      "unit": "count",
+      "source": "Stripe subscriptions",
+      "query": "count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1793595599"
+    },
+    {
+      "id": "subs.canceled.base",
+      "label": "Canceled subscriptions, 4-week average",
+      "value": 2,
+      "unit": "count",
+      "source": "Stripe subscriptions",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1793595599"
+    },
+    {
+      "id": "subs.canceled.vs_base",
+      "label": "Canceled subscriptions, change against the 4-week average",
+      "value": 0.5,
+      "unit": "pct_change",
+      "source": "Stripe subscriptions",
+      "query": "(subs.canceled - subs.canceled.base) / subs.canceled.base"
+    },
+    {
+      "id": "subs.churn_rate",
+      "label": "Weekly churn",
+      "value": 0.0129,
+      "unit": "pct",
+      "source": "Stripe subscriptions",
+      "query": "subs.canceled / subscriptions active at the start of the week"
+    },
+    {
+      "id": "pipeline.open.count",
+      "label": "Open wholesale deals",
+      "value": 5,
+      "unit": "count",
+      "source": "HubSpot deals",
+      "query": "count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage"
+    },
+    {
+      "id": "pipeline.open.value",
+      "label": "Open pipeline, annual value",
+      "value": 38400,
+      "unit": "usd",
+      "source": "HubSpot deals",
+      "query": "sum(amount) of those deals"
+    },
+    {
+      "id": "pipeline.proposal.count",
+      "label": "Deals at proposal stage",
+      "value": 2,
+      "unit": "count",
+      "source": "HubSpot deals",
+      "query": "open deals whose stage is contractsent"
+    },
+    {
+      "id": "pipeline.proposal.value",
+      "label": "Annual value at proposal stage",
+      "value": 18600,
+      "unit": "usd",
+      "source": "HubSpot deals",
+      "query": "sum(amount) of open deals at contractsent"
+    },
+    {
+      "id": "deals.moved.count",
+      "label": "Deals that changed stage this week",
+      "value": 4,
+      "unit": "count",
+      "source": "HubSpot deals",
+      "query": "count of dealstage history entries dated in the week (after the first), GET /crm/v3/objects/deals?propertiesWithHistory=dealstage"
+    },
+    {
+      "id": "deals.won.count",
+      "label": "Deals won this week",
+      "value": 0,
+      "unit": "count",
+      "source": "HubSpot deals",
+      "query": "history entries moving to closedwon in the week"
+    },
+    {
+      "id": "deals.won.value",
+      "label": "Annual value won this week",
+      "value": 0,
+      "unit": "usd",
+      "source": "HubSpot deals",
+      "query": "sum(amount) of deals won in the week"
+    },
+    {
+      "id": "deals.lost.count",
+      "label": "Deals lost this week",
+      "value": 1,
+      "unit": "count",
+      "source": "HubSpot deals",
+      "query": "history entries moving to closedlost in the week"
+    },
+    {
+      "id": "deals.stall_threshold",
+      "label": "Days without a stage change before a deal counts as stalled",
+      "value": 21,
+      "unit": "days",
+      "source": "Report settings",
+      "query": "STALL_DAYS in src/facts.js"
+    },
+    {
+      "id": "deals.stalled.count",
+      "label": "Stalled open deals",
+      "value": 0,
+      "unit": "count",
+      "source": "HubSpot deals",
+      "query": "open deals whose latest dealstage entry is at least deals.stall_threshold days before the end of the week"
+    },
+    {
+      "id": "traffic.sessions",
+      "label": "Website sessions",
+      "value": 2790,
+      "unit": "count",
+      "source": "GA4 sessions",
+      "query": "sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-28..2026-11-01, dimensions date + sessionDefaultChannelGroup, metric sessions"
+    },
+    {
+      "id": "traffic.sessions.base",
+      "label": "Website sessions, 4-week average",
+      "value": 5172.75,
+      "unit": "count",
+      "source": "GA4 sessions",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of: sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-28..2026-11-01, dimensions date + sessionDefaultChannelGroup, metric sessions"
+    },
+    {
+      "id": "traffic.sessions.vs_base",
+      "label": "Website sessions, change against the 4-week average",
+      "value": -0.4606,
+      "unit": "pct_change",
+      "source": "GA4 sessions",
+      "query": "(traffic.sessions - traffic.sessions.base) / traffic.sessions.base"
+    },
+    {
+      "id": "traffic.conversion",
+      "label": "Orders per session",
+      "value": 0.0573,
+      "unit": "pct",
+      "source": "GA4 sessions + Shopify orders",
+      "query": "sales.orders / traffic.sessions"
+    },
+    {
+      "id": "traffic.conversion.base",
+      "label": "Orders per session, 4-week average",
+      "value": 0.026,
+      "unit": "pct",
+      "source": "GA4 sessions + Shopify orders",
+      "query": "mean of the 4 weeks 2026-09-28 to 2026-10-25 of sales.orders / traffic.sessions"
+    },
+    {
+      "id": "cash.in",
+      "label": "Money in",
+      "value": 7748.03,
+      "unit": "usd",
+      "source": "Bank statement",
+      "query": "sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-08-03..2026-11-01"
+    },
+    {
+      "id": "cash.out",
+      "label": "Money out",
+      "value": 6979.14,
+      "unit": "usd",
+      "source": "Bank statement",
+      "query": "-sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-08-03..2026-11-01"
+    },
+    {
+      "id": "cash.balance",
+      "label": "Bank balance at the end of the week",
+      "value": 17571.88,
+      "unit": "usd",
+      "source": "Bank statement",
+      "query": "Balance on the last line dated on or before the last day of the week"
+    }
+  ],
+  "text": "HEARTHWOOD COFFEE ROASTERS · WEEKLY BRIEF · Week of Oct 26 – Nov 1\n\nCheck your GA4 tag today, because sessions dropped while orders climbed and the traffic numbers are probably wrong, not demand.\n\nNEEDS ATTENTION\n- Website sessions came in at 2,790, down 46% against the 4-week average, yet orders reached 160, up 19%, which pushed orders per session to 5.7% from 2.6%. Next: Open GA4 Realtime and confirm the tag fires on the storefront and checkout, then check whether a theme or app change or a consent banner update went live this week.\n\nSALES\nNet sales were $6,415, up 31% against the 4-week average of $4,914.\nPart of the lift is that no orders were refunded, while a typical week sees 8 refunded orders.\nAverage order value was $40.09, so the gain came mostly from order volume.\n\nSUBSCRIPTIONS\nNew subscriptions were 3, down 54% against the 4-week average, while cancellations were 3, up 50%.\nActive subscriptions ended the week at 233 and MRR stands at $7,152, with weekly churn at 1.3%.\nSign-ups are slowing, so it is worth checking whether the sign-up flow is affected by the same issue as tracking.\n\nWHOLESALE\nNo deals were won this week and 1 was lost, leaving 5 open deals worth $38,400 a year.\nThe 2 deals at proposal stage account for $18,600 of that, so they are the ones to follow up on.\nNo open deals are stalled.\n\nTRAFFIC\nSessions are the figure to distrust until the tag is checked, since sales and cash both point to a normal or better week.\nTreat the conversion rate as unreliable for now.\n\nCASH\nMoney in was $7,748 against $6,979 out, a positive week.\nThe bank balance closed at $17,572.\n\nWHERE EVERY NUMBER COMES FROM\n[1] Net sales: $6,415 (Shopify orders) sales.gross - refunds.amount\n[2] Net sales, change against the 4-week average: 31% (Shopify orders) (sales.net - sales.net.base) / sales.net.base\n[3] Orders: 160 (Shopify orders) count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> orders with created_at in the week\n[4] Orders, change against the 4-week average: 19% (Shopify orders) (sales.orders - sales.orders.base) / sales.orders.base\n[5] Subscription MRR at the end of the week: $7,152 (Stripe subscriptions) sum(unit_amount x quantity, per month) of subscriptions active at 2026-11-02T05:00:00.000Z from GET /v1/subscriptions?status=all&created[lte]=1793595599\n[6] MRR change over the last 4 weeks: $591 (Stripe subscriptions) subs.mrr minus MRR at the end of the week 4 weeks earlier\n[7] Open pipeline, annual value: $38,400 (HubSpot deals) sum(amount) of those deals\n[8] Open wholesale deals: 5 (HubSpot deals) count of deals whose dealstage at the end of the week (from history) is not closed, GET /crm/v3/objects/deals?propertiesWithHistory=dealstage\n[9] Website sessions: 2,790 (GA4 sessions) sum(sessions) for dates in the week from POST runReport dateRanges 2026-09-28..2026-11-01, dimensions date + sessionDefaultChannelGroup, metric sessions\n[10] Website sessions, change against the 4-week average: 46% (GA4 sessions) (traffic.sessions - traffic.sessions.base) / traffic.sessions.base\n[11] Bank balance at the end of the week: $17,572 (Bank statement) Balance on the last line dated on or before the last day of the week\n[12] Money in: $7,748 (Bank statement) sum(Amount > 0) for dates in the week from GET bank statement CSV 2026-08-03..2026-11-01\n[13] Money out: $6,979 (Bank statement) -sum(Amount < 0) for dates in the week from GET bank statement CSV 2026-08-03..2026-11-01\n[14] Orders per session: 5.7% (GA4 sessions + Shopify orders) sales.orders / traffic.sessions\n[15] Orders per session, 4-week average: 2.6% (GA4 sessions + Shopify orders) mean of the 4 weeks 2026-09-28 to 2026-10-25 of sales.orders / traffic.sessions\n[16] Net sales, 4-week average: $4,914 (Shopify orders) mean of the 4 weeks 2026-09-28 to 2026-10-25 of: sales.gross - refunds.amount\n[17] Refunded orders, 4-week average: 8 (Shopify orders) mean of the 4 weeks 2026-09-28 to 2026-10-25 of: count of GET /admin/api/2025-10/orders.json?status=any&updated_at_min=2026-09-28T04:00:00.000Z&created_at_max=2026-11-02T04:59:59.000Z -> refunds[] with created_at in the week\n[18] Average order value: $40.09 (Shopify orders) sales.gross / sales.orders\n[19] New subscriptions: 3 (Stripe subscriptions) count of subscriptions with created in the week from GET /v1/subscriptions?status=all&created[lte]=1793595599\n[20] New subscriptions, change against the 4-week average: 54% (Stripe subscriptions) (subs.new - subs.new.base) / subs.new.base\n[21] Canceled subscriptions: 3 (Stripe subscriptions) count of subscriptions with canceled_at in the week from GET /v1/subscriptions?status=all&created[lte]=1793595599\n[22] Canceled subscriptions, change against the 4-week average: 50% (Stripe subscriptions) (subs.canceled - subs.canceled.base) / subs.canceled.base\n[23] Active subscriptions at the end of the week: 233 (Stripe subscriptions) count of subscriptions active at the end of the week from GET /v1/subscriptions?status=all&created[lte]=1793595599\n[24] Weekly churn: 1.3% (Stripe subscriptions) subs.canceled / subscriptions active at the start of the week\n[25] Deals lost this week: 1 (HubSpot deals) history entries moving to closedlost in the week\n[26] Deals at proposal stage: 2 (HubSpot deals) open deals whose stage is contractsent\n[27] Annual value at proposal stage: $18,600 (HubSpot deals) sum(amount) of open deals at contractsent\n\nWritten by Claude and passed the number check on the first draft.",
+  "slack": "*Weekly brief · Oct 26 – Nov 1*\nCheck your GA4 tag today, because sessions dropped while orders climbed and the traffic numbers are probably wrong, not demand.\n\n*Needs attention*\n• Website sessions came in at 2,790, down 46% against the 4-week average, yet orders reached 160, up 19%, which pushed orders per session to 5.7% from 2.6%. _Next: Open GA4 Realtime and confirm the tag fires on the storefront and checkout, then check whether a theme or app change or a consent banner update went live this week._\n\nNet sales: $6,415 · Orders: 160 · Subscription MRR at the end of the week: $7,152 · Website sessions: 2,790 · Bank balance at the end of the week: $17,572"
+}

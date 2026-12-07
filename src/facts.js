@@ -175,7 +175,8 @@ export function buildFacts({ weekStart, tz, orders, subscriptions, deals, ga4, b
     .map(x => ({ ...x, days: Math.floor((week.end - x.s.at) / DAY) }))
     .filter(x => x.days >= STALL_DAYS)
     .sort((a, b) => b.days - a.days);
-  add('deals.stalled.count', `Open deals with no stage change in ${STALL_DAYS} days or more`, stalled.length, 'count', 'HubSpot deals', `open deals whose latest dealstage entry is ${STALL_DAYS}+ days before the end of the week`);
+  add('deals.stall_threshold', 'Days without a stage change before a deal counts as stalled', STALL_DAYS, 'days', 'Report settings', 'STALL_DAYS in src/facts.js');
+  add('deals.stalled.count', 'Stalled open deals', stalled.length, 'count', 'HubSpot deals', 'open deals whose latest dealstage entry is at least deals.stall_threshold days before the end of the week');
   for (const x of stalled) {
     const p = `deal.${x.d.id}`;
     add(`${p}.name`, 'Stalled deal', x.d.properties.dealname, 'text', 'HubSpot deals', `dealname of deal ${x.d.id}`);

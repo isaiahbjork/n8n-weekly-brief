@@ -1,10 +1,202 @@
 [
   {
+    "week_start": "2026-09-07",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-09-14 07:00",
+    "sent_at": "2026-12-07T01:03:08.097Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-09-07",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-09-14 07:00",
+    "sent_at": "2026-12-07T01:03:09.281Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-07",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-09-14 07:00",
+    "sent_at": "2026-12-07T01:03:09.667Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-14",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-09-21 07:00",
+    "sent_at": "2026-12-07T01:03:21.333Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-09-14",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-09-21 07:00",
+    "sent_at": "2026-12-07T01:03:21.794Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-14",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-09-21 07:00",
+    "sent_at": "2026-12-07T01:03:22.340Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-21",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-09-28 07:00",
+    "sent_at": "2026-12-07T01:03:33.481Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-09-21",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-09-28 07:00",
+    "sent_at": "2026-12-07T01:03:33.898Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-21",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-09-28 07:00",
+    "sent_at": "2026-12-07T01:03:34.343Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-28",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-10-05 07:00",
+    "sent_at": "2026-12-07T01:03:40.328Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-09-28",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-10-05 07:00",
+    "sent_at": "2026-12-07T01:03:40.532Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-09-28",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-10-05 07:00",
+    "sent_at": "2026-12-07T01:03:40.677Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-05",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-10-12 07:00",
+    "sent_at": "2026-12-07T01:03:46.601Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-10-05",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-10-12 07:00",
+    "sent_at": "2026-12-07T01:03:46.924Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-05",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-10-12 07:00",
+    "sent_at": "2026-12-07T01:03:47.179Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-12",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-10-19 07:00",
+    "sent_at": "2026-12-07T01:03:53.643Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-10-12",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-10-19 07:00",
+    "sent_at": "2026-12-07T01:03:53.855Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-12",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-10-19 07:00",
+    "sent_at": "2026-12-07T01:03:54.101Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-19",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-10-26 07:00",
+    "sent_at": "2026-12-07T01:04:22.693Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-10-19",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-10-26 07:00",
+    "sent_at": "2026-12-07T01:04:22.916Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-19",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-10-26 07:00",
+    "sent_at": "2026-12-07T01:04:23.162Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-26",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-11-02 07:00",
+    "sent_at": "2026-12-07T01:04:30.151Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-10-26",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-11-02 07:00",
+    "sent_at": "2026-12-07T01:04:30.428Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-10-26",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-11-02 07:00",
+    "sent_at": "2026-12-07T01:04:30.686Z",
+    "from_archive": true
+  },
+  {
     "week_start": "2026-11-02",
     "email": "ines@hearthwood.example",
     "timezone": "Europe/London",
     "local_time": "2026-11-09 07:00",
-    "sent_at": "2026-12-07T00:57:43.619Z",
+    "sent_at": "2026-12-07T01:04:58.602Z",
     "from_archive": false
   },
   {
@@ -12,7 +204,7 @@
     "email": "maya@hearthwood.example",
     "timezone": "America/New_York",
     "local_time": "2026-11-09 07:00",
-    "sent_at": "2026-12-07T00:57:43.826Z",
+    "sent_at": "2026-12-07T01:04:58.864Z",
     "from_archive": true
   },
   {
@@ -20,7 +212,79 @@
     "email": "theo@hearthwood.example",
     "timezone": "America/Phoenix",
     "local_time": "2026-11-09 07:00",
-    "sent_at": "2026-12-07T00:57:44.018Z",
+    "sent_at": "2026-12-07T01:04:59.140Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-11-09",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-11-16 07:00",
+    "sent_at": "2026-12-07T01:05:06.728Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-11-09",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-11-16 07:00",
+    "sent_at": "2026-12-07T01:05:06.993Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-11-09",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-11-16 07:00",
+    "sent_at": "2026-12-07T01:05:07.400Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-11-16",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-11-23 07:00",
+    "sent_at": "2026-12-07T01:05:14.119Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-11-16",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-11-23 07:00",
+    "sent_at": "2026-12-07T01:05:14.339Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-11-16",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-11-23 07:00",
+    "sent_at": "2026-12-07T01:05:14.516Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-11-23",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London",
+    "local_time": "2026-11-30 07:00",
+    "sent_at": "2026-12-07T01:05:21.289Z",
+    "from_archive": false
+  },
+  {
+    "week_start": "2026-11-23",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York",
+    "local_time": "2026-11-30 07:00",
+    "sent_at": "2026-12-07T01:05:21.484Z",
+    "from_archive": true
+  },
+  {
+    "week_start": "2026-11-23",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix",
+    "local_time": "2026-11-30 07:00",
+    "sent_at": "2026-12-07T01:05:21.649Z",
     "from_archive": true
   }
 ]

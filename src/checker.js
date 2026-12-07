@@ -3,6 +3,8 @@
 // that does not exist, if a sentence says "rose" next to a change that fell (or the reverse), or if a flagged
 // anomaly is missing or uncited. Inlined into the "Check numbers" Code node.
 
+import { formatValue } from './format.js';
+
 const REF = /\{([a-z0-9_]+(?:\.[a-z0-9_]+)+)\}/gi;
 
 // Spelled-out quantities count as numbers. Ordinal words (first, second, third) do not, and "one" is left out
@@ -17,8 +19,9 @@ const NUMBER_WORDS = [
 const NUMBER_WORD_RE = new RegExp(`\\b(${NUMBER_WORDS.join('|')})\\b`, 'gi');
 const DIGIT_RE = /[$€£]?\d[\d,.:/%]*(?:[-–](?:\d[\d,.]*|[a-z]+))?/gi;
 
-// The report's own method, named in its footer, may be referred to: "the 4-week average".
-export const METHOD_PHRASES = ['4-week', 'four-week'];
+// The report's comparison window is part of its method (named in the email's footer), not a fact about the
+// business, so it may be written out: "the 4-week average", "over the last four weeks".
+export const METHOD_PHRASES = ['4-week', 'four-week', '4 weeks', 'four weeks'];
 
 const UP = new Set(['rose', 'rise', 'rises', 'rising', 'up', 'increase', 'increased', 'increasing', 'grew', 'grow', 'growing', 'higher', 'above', 'jumped', 'jump', 'climbed', 'gained', 'gain', 'ahead', 'more', 'better']);
 const DOWN = new Set(['fell', 'fall', 'falls', 'falling', 'down', 'decrease', 'decreased', 'decreasing', 'dropped', 'drop', 'declined', 'decline', 'lower', 'below', 'slipped', 'slid', 'less', 'fewer', 'shrank', 'behind', 'lost', 'worse', 'off']);
@@ -74,8 +77,9 @@ export function claimedDirection(text, refIndex, refLength) {
  */
 export function checkDraft(draft, table) {
   const byId = new Map(table.facts.map(f => [f.id, f]));
-  const names = table.facts.filter(f => f.unit === 'text').map(f => String(f.value)).sort((a, b) => b.length - a.length);
-  const allowed = [...names, ...METHOD_PHRASES];
+  // Names may contain digits ("GA4", a deal called "Q4 order"): text facts and the source systems' names.
+  const names = [...table.facts.filter(f => f.unit === 'text').map(f => String(f.value)), ...table.facts.map(f => f.source.split(' ')[0])];
+  const allowed = [...new Set([...names, ...METHOD_PHRASES])].sort((a, b) => b.length - a.length);
   const violations = [];
   const cited = new Set();
 
@@ -91,8 +95,12 @@ export function checkDraft(draft, table) {
       }
     }
     const lit = literalText(text, allowed);
-    for (const m of lit.matchAll(DIGIT_RE)) violations.push({ kind: 'typed_number', where, found: m[0].trim(), detail: 'a number written in the text instead of cited from the facts table' });
-    for (const m of lit.matchAll(NUMBER_WORD_RE)) violations.push({ kind: 'typed_number', where, found: m[0], detail: 'a quantity written in words instead of cited from the facts table' });
+    for (const m of lit.matchAll(DIGIT_RE)) {
+      const found = m[0].trim().replace(/[.,]$/, '');
+      const same = table.facts.filter(f => f.unit !== 'text' && formatValue(f.value, f.unit) === found).map(f => `{${f.id}}`);
+      violations.push({ kind: 'typed_number', where, found, detail: same.length ? `typed instead of cited; cite ${same.slice(0, 3).join(' or ')}` : 'a number that is not in the facts table; cite a fact or reword without it' });
+    }
+    for (const m of lit.matchAll(NUMBER_WORD_RE)) violations.push({ kind: 'typed_number', where, found: m[0], detail: 'a quantity in words; cite a fact or reword without it' });
   }
 
   const anomalyIds = new Set(table.anomalies.map(a => a.id));
