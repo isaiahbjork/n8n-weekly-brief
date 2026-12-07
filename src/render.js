@@ -16,6 +16,7 @@ export const STATUS_TEXT = {
   claude: 'Written by Claude and passed the number check on the first draft.',
   claude_after_retry: 'Written by Claude. The first draft failed the number check; the second passed.',
   plain_template: 'Claude\'s drafts failed the number check twice, so this is the plain template.',
+  api_down: 'The Claude API could not be reached, so this is the plain template.',
 };
 
 export function weekLabel(table) {

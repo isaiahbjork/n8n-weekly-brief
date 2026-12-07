@@ -219,7 +219,7 @@ if (!check.ok) draft = { subject: 'Weekly brief: week of {week.start}', headline
 return [{ json: { ...base, attempts, api_error: apiError, last_draft: draft, template: true, template_check: check.violations } }];`) });
 add('Render', 'n8n-nodes-base.code', 2, [4200, 40], { jsCode: codeNode(['render'], `// Every number in the email is written here from the facts table and links to a footnote with its query.`, `
 const s = $input.first().json;
-const status = s.template ? 'plain_template' : s.attempts.length > 1 ? 'claude_after_retry' : 'claude';
+const status = s.template ? (s.api_error ? 'api_down' : 'plain_template') : s.attempts.length > 1 ? 'claude_after_retry' : 'claude';
 const model = s.attempts.at(-1)?.model ?? null;
 const out = __render.renderBrief(s.last_draft, s, { status, model: s.template ? null : model });
 const sum = k => s.attempts.reduce((a, x) => a + (x[k] ?? 0), 0);
@@ -234,7 +234,7 @@ return [{ json: {
 } }];`) });
 
 // 4 · deliver and keep a record
-const ARCHIVE_COLS = [['week_start'], ['status'], ['model'], ['attempts', 'number'], ['rejected'], ['drafts'], ['subject'], ['html'], ['text'], ['slack'], ['facts'], ['anomalies'], ['input_tokens', 'number'], ['output_tokens', 'number'], ['cost_usd', 'number'], ['generated_at']];
+const ARCHIVE_COLS = [['week_start'], ['status'], ['model'], ['attempts', 'number'], ['rejected'], ['drafts'], ['subject'], ['html'], ['text'], ['slack'], ['facts'], ['anomalies'], ['input_tokens', 'number'], ['output_tokens', 'number'], ['cost_usd', 'number'], ['generated_at'], ['api_error']];
 add('Archive', 'n8n-nodes-base.dataTable', 1.1, [4420, -140], {
   resource: 'row', operation: 'insert', dataTableId: dt('weekly_briefs'),
   columns: { mappingMode: 'defineBelow', value: Object.fromEntries(ARCHIVE_COLS.map(([c]) => [c, `={{ $json.${c} }}`])), matchingColumns: [], schema: ARCHIVE_COLS.map(([c, t]) => column(c, t)), attemptToConvertTypes: false, convertFieldsToString: false },
@@ -254,10 +254,24 @@ return b.recipients.map(r => ({ json: {
   subject: b.subject, text: b.text, from_archive: !!b.from_archive,
   html: b.html.replace('<!--RECIPIENT-->', \` · for \${r.name}, Monday \${when(r.local_time)}, \${r.local_time.slice(11)} \${r.timezone.split('/').pop().replace(/_/g, ' ')} time\`),
 } }));`) });
+ifNode('Sent as the template?', [1440, 1000], "={{ $json.status === 'plain_template' || $json.status === 'api_down' }}");
+http('Alert: template sent', [1440, 1160], {
+  method: 'POST', url: `={{ ${env('SLACK_WEBHOOK_URL')} }}`,
+  sendBody: true, specifyBody: 'json',
+  jsonBody: "={{ JSON.stringify({ text: `*Weekly brief for the week of ${$json.week_start} went out as the plain template*: ${$json.status === 'api_down' ? 'the Claude API could not be reached (' + $json.api_error + ')' : 'both drafts failed the number check'}.` }) }}",
+  options: {},
+}, { executeOnce: false });
+add('Report failed sends', 'n8n-nodes-base.code', 2, [1960, 1160], { jsCode: codeNode([], '// Readers whose email failed are not in the delivery log, so the next hourly run retries them. Say so in Slack.', `
+const failed = $input.all().map(i => \`\${i.json.email ?? '?'}: \${i.json.error?.message ?? i.json.error ?? 'send failed'}\`);
+return [{ json: { text: \`*Weekly brief: \${failed.length} email(s) failed* and will be retried next hour.\\n\${failed.join('\\n')}\` } }];`) });
+http('Alert: failed sends', [2160, 1160], {
+  method: 'POST', url: `={{ ${env('SLACK_WEBHOOK_URL')} }}`,
+  sendBody: true, specifyBody: 'json', jsonBody: '={{ JSON.stringify({ text: $json.text }) }}', options: {},
+}, { executeOnce: false });
 add('Send the brief', 'n8n-nodes-base.emailSend', 2.1, [4640, 260], {
   fromEmail: `={{ $env.BRIEF_FROM || ${JSON.stringify(BUSINESS.sender)} }}`, toEmail: '={{ $json.to }}', subject: '={{ $json.subject }}',
   emailFormat: 'both', text: '={{ $json.text }}', html: '={{ $json.html }}', options: { appendAttribution: false },
-}, { retryOnFail: true, maxTries: 3, waitBetweenTries: 3000 });
+}, { retryOnFail: true, maxTries: 3, waitBetweenTries: 3000, onError: 'continueErrorOutput' });
 const LOG_COLS = [['week_start'], ['email'], ['timezone'], ['local_time'], ['sent_at'], ['from_archive', 'boolean']];
 add('Delivery log', 'n8n-nodes-base.dataTable', 1.1, [4860, 260], {
   resource: 'row', operation: 'insert', dataTableId: dt('brief_deliveries'),
@@ -280,8 +294,9 @@ link('Check numbers', 'Passed?');
 link('Passed?', 'Render', 0); link('Passed?', 'Try again?', 1);
 link('Try again?', 'Prompt', 0); link('Try again?', 'Plain template', 1);
 link('Plain template', 'Render');
-link('Render', 'Archive'); link('Render', 'Post to Slack'); link('Render', 'One email per recipient');
-link('One email per recipient', 'Send the brief'); link('Send the brief', 'Delivery log');
+link('Render', 'Archive'); link('Render', 'Post to Slack'); link('Render', 'One email per recipient'); link('Render', 'Sent as the template?');
+link('Sent as the template?', 'Alert: template sent', 0);
+link('One email per recipient', 'Send the brief'); link('Send the brief', 'Delivery log', 0); link('Send the brief', 'Report failed sends', 1); link('Report failed sends', 'Alert: failed sends');
 
 // ---------------------------------------------------------------- layout (three rows and a delivery column)
 const POS = {
@@ -290,7 +305,8 @@ const POS = {
   'Use the archived brief': [1760, -20],
   'Shopify orders': [220, 420], 'Stripe subscriptions': [420, 420], 'HubSpot deals': [620, 420], 'GA4 sessions': [820, 420], 'Bank statement': [1020, 420], 'Build facts': [1240, 420],
   Prompt: [220, 820], 'Claude writes the brief': [420, 820], 'Check numbers': [620, 820], 'Passed?': [820, 820], 'Try again?': [1020, 980], 'Plain template': [1240, 980], Render: [1440, 820],
-  Archive: [1760, 640], 'Post to Slack': [1760, 820], 'One email per recipient': [1760, 1000], 'Send the brief': [1960, 1000], 'Delivery log': [2160, 1000],
+  Archive: [1760, 640], 'Post to Slack': [1760, 820], 'One email per recipient': [1760, 1000], 'Send the brief': [1960, 1000], 'Delivery log': [2160, 940],
+  'Sent as the template?': [1440, 1000], 'Alert: template sent': [1440, 1160], 'Report failed sends': [2160, 1080], 'Alert: failed sends': [2160, 1220],
 };
 for (const n of nodes) if (POS[n.name]) n.position = POS[n.name];
 
@@ -298,8 +314,8 @@ for (const n of nodes) if (POS[n.name]) n.position = POS[n.name];
 const note = (name, position, width, height, content, color = 7) => add(name, 'n8n-nodes-base.stickyNote', 1, position, { content, width, height, color });
 note('1 · When', [-80, -220], 1500, 500, '## 1 · Who is due this hour?\nThe schedule fires hourly. Each reader gets the brief at **07:00 Monday in their own timezone**, across DST changes. It is written once a week, at the first reader\'s 07:00; later readers get the archived copy.');
 note('2 · Facts', [140, 300], 1280, 300, '## 2 · Facts first\nThe week and the 4 weeks before from Shopify, Stripe, HubSpot, GA4 and the bank CSV. **Build facts** computes every number in code (id, unit, source, query) and flags anomalies.');
-note('3 · Write', [140, 660], 1420, 500, '## 3 · Claude cites, code checks\nClaude writes `{fact.id}` where a number goes and never types one. **Check numbers** rejects typed numbers, unknown facts, wrong-way changes and missed anomalies. One retry, then the plain template.', 4);
-note('4 · Deliver', [1620, -220], 720, 1380, '## 4 · Deliver and archive\nThe HTML email with a footnote for every number (SMTP), a Slack-shaped post, the archive row, and a delivery log line per reader.');
+note('3 · Write', [140, 660], 1420, 680, '## 3 · Claude cites, code checks\nClaude writes `{fact.id}` where a number goes and never types one. **Check numbers** rejects typed numbers, unknown facts, wrong-way changes and missed anomalies. One retry, then the plain template.', 4);
+note('4 · Deliver', [1620, -220], 720, 1560, '## 4 · Deliver and archive\nThe HTML email with a footnote for every number (SMTP), a Slack-shaped post, the archive row, and a delivery log line per reader.');
 
 const workflow = {
   name: 'Hearthwood · Weekly brief',

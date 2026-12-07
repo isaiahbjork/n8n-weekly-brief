@@ -35,17 +35,18 @@ const tidy = async () => {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
 };
-const hidePanels = () => page.addStyleTag({ content: '[class*="productionChecklist" i],[class*="ProductionChecklist"],[data-test-id*="checklist" i]{display:none!important}' });
+// n8n's "Production checklist" opens as a popover over the canvas and the run list
+const hidePanels = () => page.addStyleTag({ content: '[class*="popoverContent"]{display:none!important}' });
+const canvasReady = () => page.waitForSelector('.vue-flow__node', { timeout: 20000 }).then(() => page.waitForTimeout(1200));
 
 await page.goto(`${base}/workflow/${wf.id}`);
-await tidy(); await hidePanels();
+await tidy(); await hidePanels(); await canvasReady();
 await page.keyboard.press('Shift+1');
 await page.waitForTimeout(800);
 await page.screenshot({ path: path.join(out, 'canvas.png') });
 
 await page.goto(`${base}/workflow/${wf.id}/executions/${retried.execution_id}`);
-await tidy(); await hidePanels();
-await page.waitForTimeout(1500);
+await tidy(); await hidePanels(); await canvasReady();
 await page.screenshot({ path: path.join(out, 'execution-retry.png') });
 
 // the n8n Evaluation over the 12 archived weeks

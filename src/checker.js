@@ -15,16 +15,23 @@ const NUMBER_WORDS = [
   'sixty', 'seventy', 'eighty', 'ninety', 'hundred', 'hundreds', 'thousand', 'thousands', 'million', 'millions',
   'billion', 'dozen', 'dozens', 'twice', 'double', 'doubled', 'doubling', 'triple', 'tripled', 'tripling',
   'quadrupled', 'halved', 'half', 'both', 'pair', 'couple', 'zero', 'single', 'percent', 'percentage',
+  'twofold', 'threefold', 'fourfold', 'fivefold', 'tenfold',
 ];
-const NUMBER_WORD_RE = new RegExp(`\\b(${NUMBER_WORDS.join('|')})\\b|(?<!\\b(?:no|any|every|some|each|this|that|which)\\s)\\bone\\b(?!\\s+of\\b|-|\\s+another\\b)`, 'gi');
+// Fractions: "a third", "by a quarter", "two fifths" (but not "the third week").
+const FRACTION = '(?:\\b(?:a|one|two|three)\\s+(?:third|quarter|fifth|tenth)s?\\b)';
+const NUMBER_WORD_RE = new RegExp(`${FRACTION}|\\b(${NUMBER_WORDS.join('|')})\\b|(?<!\\b(?:no|any|every|some|each|this|that|which)\\s)\\bone\\b(?!\\s+of\\b|-|\\s+another\\b)`, 'gi');
 const DIGIT_RE = /[$€£]?\d[\d,.:/%]*(?:[-–](?:\d[\d,.]*|[a-z]+))?/gi;
 
 // The report's comparison window is part of its method (named in the email's footer), not a fact about the
 // business, so it may be written out: "the 4-week average", "over the last four weeks".
 export const METHOD_PHRASES = ['4-week', 'four-week', '4 weeks', 'four weeks'];
 
-const UP = new Set(['rose', 'rise', 'rises', 'rising', 'up', 'increase', 'increased', 'increasing', 'grew', 'grow', 'growing', 'higher', 'above', 'jumped', 'jump', 'climbed', 'gained', 'gain', 'ahead', 'more', 'better']);
-const DOWN = new Set(['fell', 'fall', 'falls', 'falling', 'down', 'decrease', 'decreased', 'decreasing', 'dropped', 'drop', 'declined', 'decline', 'lower', 'below', 'slipped', 'slid', 'less', 'fewer', 'shrank', 'behind', 'lost', 'worse', 'off']);
+const UP = new Set(['rose', 'rise', 'rises', 'rising', 'up', 'increase', 'increased', 'increasing', 'grew', 'grow', 'growing', 'higher',
+  'above', 'jumped', 'jump', 'climbed', 'climb', 'gained', 'gain', 'ahead', 'more', 'better', 'improved', 'improving', 'surged', 'surge',
+  'rebounded', 'recovered', 'spiked', 'spike', 'soared', 'added', 'over', 'beat', 'outpaced', 'expanded', 'strengthened']);
+const DOWN = new Set(['fell', 'fall', 'falls', 'falling', 'down', 'decrease', 'decreased', 'decreasing', 'dropped', 'drop', 'declined',
+  'decline', 'lower', 'below', 'slipped', 'slid', 'less', 'fewer', 'shrank', 'behind', 'lost', 'worse', 'off', 'dipped', 'dip', 'sank',
+  'sunk', 'eased', 'tumbled', 'under', 'slumped', 'slump', 'softened', 'weakened', 'worsened', 'shed', 'contracted', 'plunged', 'cut', 'trailed']);
 
 /** Numbers written in plain text, in digits or words: [{found, kind: 'digits' | 'words'}]. */
 export function findNumbers(text) {

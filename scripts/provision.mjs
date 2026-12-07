@@ -14,7 +14,7 @@ const n8n = await n8nClient({ setupOwner: true });
 
 const TABLES = {
   brief_recipients: [['name', 'string'], ['role', 'string'], ['email', 'string'], ['timezone', 'string']],
-  weekly_briefs: [['week_start', 'string'], ['status', 'string'], ['model', 'string'], ['attempts', 'number'], ['rejected', 'string'], ['drafts', 'string'], ['subject', 'string'], ['html', 'string'], ['text', 'string'], ['slack', 'string'], ['facts', 'string'], ['anomalies', 'string'], ['input_tokens', 'number'], ['output_tokens', 'number'], ['cost_usd', 'number'], ['generated_at', 'string']],
+  weekly_briefs: [['week_start', 'string'], ['status', 'string'], ['model', 'string'], ['attempts', 'number'], ['rejected', 'string'], ['drafts', 'string'], ['subject', 'string'], ['html', 'string'], ['text', 'string'], ['slack', 'string'], ['facts', 'string'], ['anomalies', 'string'], ['input_tokens', 'number'], ['output_tokens', 'number'], ['cost_usd', 'number'], ['generated_at', 'string'], ['api_error', 'string']],
   brief_deliveries: [['week_start', 'string'], ['email', 'string'], ['timezone', 'string'], ['local_time', 'string'], ['sent_at', 'string'], ['from_archive', 'boolean']],
   brief_eval_weeks: [['week_start', 'string'], ['expected', 'string']],
 };

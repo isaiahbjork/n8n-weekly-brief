@@ -32,6 +32,7 @@ test('quantities in words count, including one, both and half, but not "one of" 
   assert.deepEqual(found('One wholesale win and both proposals moved.'), ['One', 'both']);
   assert.deepEqual(found('Refunds were roughly half of normal.'), ['half']);
   assert.deepEqual(found('One of the deals moved and no one called; a one-off order.'), []);
+  assert.deepEqual(found('Refunds took a third of sales, a threefold jump; the third week running.'), ['a third', 'threefold']);
 });
 
 test('names with digits, ordinals and the report\'s own 4-week window are not numbers', () => {
@@ -49,6 +50,8 @@ test('a direction word that contradicts the change is rejected', () => {
   assert.deepEqual(kinds(draft({ headline: 'Net sales were {sales.net.vs_base} higher than usual.' })), ['wrong_direction:{sales.net.vs_base}']);
   assert.deepEqual(kinds(draft({ headline: 'Orders rose, but net sales fell {sales.net.vs_base}.' })), []);
   assert.deepEqual(kinds(draft({ headline: 'Net sales fell {sales.net.vs_base} more than orders suggest.' })), []);
+  for (const verb of ['improved', 'surged', 'rebounded']) assert.deepEqual(kinds(draft({ headline: `Net sales ${verb} {sales.net.vs_base}.` })), ['wrong_direction:{sales.net.vs_base}'], verb);
+  for (const verb of ['dipped', 'sank', 'eased', 'tumbled']) assert.deepEqual(kinds(draft({ headline: `Net sales ${verb} {sales.net.vs_base}.` })), [], verb);
   assert.equal(claimedDirection('Sessions were flat at {x.y}.', 21, 5), null);
 });
 

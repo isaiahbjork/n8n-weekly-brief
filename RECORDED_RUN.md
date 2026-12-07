@@ -14,6 +14,8 @@ node scripts/run-evaluation.mjs        # the n8n Evaluation over the 12 archived
 node scripts/eval.mjs
 ```
 
+Since the recording, four nodes were added on paths it never took: a Slack alert when the brief goes out as the plain template, and the handling of a failed send (the rest are logged, the failure is posted, that reader is retried next hour). The checker also learned fractions and more direction words; the recorded drafts check the same way under it (a test holds that).
+
 `run-weeks.mjs` calls the workflow's "Run for a given time" webhook at the hours the hourly schedule would have matched (06:00 or 07:00 UTC for London, 11:00 or 12:00 for New York, 14:00 for Phoenix), oldest first, and waits for each run. Everything after the trigger is the path the schedule takes. The emails' "Date" headers are the time of the replay, not the Monday.
 
 ## What it cost
