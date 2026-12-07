@@ -1,0 +1,168 @@
+[
+  {
+    "execution_id": "1",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-11-09T07:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 1869,
+    "week_start": "2026-11-02",
+    "recipients": [
+      "Ines 2026-11-09 07:00 Europe/London"
+    ],
+    "outcome": "wrote the brief",
+    "brief": {
+      "subject": "Weekly brief: week of Nov 2",
+      "status": "plain_template",
+      "model": "test-writer (rules, not an LLM)",
+      "attempts": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "footnotes": 21
+    },
+    "checker": [
+      {
+        "ok": false,
+        "violations": [
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "18273641007.",
+            "detail": "a number written in the text instead of cited from the facts table"
+          },
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "18273641007.",
+            "detail": "a number written in the text instead of cited from the facts table"
+          },
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "18273641007.",
+            "detail": "a number written in the text instead of cited from the facts table"
+          },
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "3",
+            "detail": "a number written in the text instead of cited from the facts table"
+          }
+        ]
+      },
+      {
+        "ok": false,
+        "violations": [
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "18273641007.",
+            "detail": "a number written in the text instead of cited from the facts table"
+          },
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "18273641007.",
+            "detail": "a number written in the text instead of cited from the facts table"
+          },
+          {
+            "kind": "typed_number",
+            "where": "watch[0].sentence",
+            "found": "18273641007.",
+            "detail": "a number written in the text instead of cited from the facts table"
+          }
+        ]
+      }
+    ],
+    "source_pages": {
+      "shopify": 3,
+      "stripe": 3,
+      "hubspot": 1
+    },
+    "path": [
+      "Run for a given time (5 ms)",
+      "Clock (71 ms)",
+      "Recipients (14 ms)",
+      "Who is due now? (36 ms)",
+      "Anyone due? (39 ms)",
+      "Already written? (402 ms)",
+      "Written already? (7 ms)",
+      "Shopify orders (90 ms)",
+      "Stripe subscriptions (36 ms)",
+      "HubSpot deals (20 ms)",
+      "GA4 sessions (24 ms)",
+      "Bank statement (18 ms)",
+      "Build facts (77 ms)",
+      "Prompt #1 (24 ms)",
+      "Claude writes the brief #1 (13 ms)",
+      "Check numbers #1 (23 ms)",
+      "Passed? #1 (3 ms)",
+      "Try again? #1 (3 ms)",
+      "Prompt #2 (14 ms)",
+      "Claude writes the brief #2 (13 ms)",
+      "Check numbers #2 (18 ms)",
+      "Passed? #2 (1 ms)",
+      "Try again? #2 (0 ms)",
+      "Plain template (10 ms)",
+      "Render (19 ms)",
+      "Archive (41 ms)",
+      "Post to Slack (12 ms)",
+      "One email per recipient (10 ms)",
+      "Send the brief (42 ms)",
+      "Delivery log (22 ms)"
+    ]
+  },
+  {
+    "execution_id": "2",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-11-09T12:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 144,
+    "week_start": "2026-11-02",
+    "recipients": [
+      "Maya 2026-11-09 07:00 America/New_York"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (7 ms)",
+      "Recipients (4 ms)",
+      "Who is due now? (10 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (8 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (8 ms)",
+      "One email per recipient (7 ms)",
+      "Send the brief (14 ms)",
+      "Delivery log (12 ms)"
+    ]
+  },
+  {
+    "execution_id": "3",
+    "status": "success",
+    "mode": "webhook",
+    "acting_for": "2026-11-09T14:00:00.000Z",
+    "trigger": "run for a given time",
+    "ms": 156,
+    "week_start": "2026-11-02",
+    "recipients": [
+      "Theo 2026-11-09 07:00 America/Phoenix"
+    ],
+    "outcome": "sent the archived brief",
+    "path": [
+      "Run for a given time (0 ms)",
+      "Clock (12 ms)",
+      "Recipients (4 ms)",
+      "Who is due now? (9 ms)",
+      "Anyone due? (2 ms)",
+      "Already written? (10 ms)",
+      "Written already? (1 ms)",
+      "Use the archived brief (7 ms)",
+      "One email per recipient (8 ms)",
+      "Send the brief (12 ms)",
+      "Delivery log (12 ms)"
+    ]
+  }
+]

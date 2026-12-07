@@ -1,0 +1,116 @@
+// The number checker. Claude writes sentences that cite facts as {fact.id}; this file decides whether a draft
+// may be sent. It rejects a draft if any text outside a citation states a number, if a citation names a fact
+// that does not exist, if a sentence says "rose" next to a change that fell (or the reverse), or if a flagged
+// anomaly is missing or uncited. Inlined into the "Check numbers" Code node.
+
+const REF = /\{([a-z0-9_]+(?:\.[a-z0-9_]+)+)\}/gi;
+
+// Spelled-out quantities count as numbers. Ordinal words (first, second, third) do not, and "one" is left out
+// because it is mostly a pronoun ("no one", "one of").
+const NUMBER_WORDS = [
+  'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'thirty', 'forty', 'fifty',
+  'sixty', 'seventy', 'eighty', 'ninety', 'hundred', 'hundreds', 'thousand', 'thousands', 'million', 'millions',
+  'billion', 'dozen', 'dozens', 'twice', 'double', 'doubled', 'doubling', 'triple', 'tripled', 'tripling',
+  'quadrupled', 'halved', 'percent', 'percentage',
+];
+const NUMBER_WORD_RE = new RegExp(`\\b(${NUMBER_WORDS.join('|')})\\b`, 'gi');
+const DIGIT_RE = /[$€£]?\d[\d,.:/%]*(?:[-–](?:\d[\d,.]*|[a-z]+))?/gi;
+
+// The report's own method, named in its footer, may be referred to: "the 4-week average".
+export const METHOD_PHRASES = ['4-week', 'four-week'];
+
+const UP = new Set(['rose', 'rise', 'rises', 'rising', 'up', 'increase', 'increased', 'increasing', 'grew', 'grow', 'growing', 'higher', 'above', 'jumped', 'jump', 'climbed', 'gained', 'gain', 'ahead', 'more', 'better']);
+const DOWN = new Set(['fell', 'fall', 'falls', 'falling', 'down', 'decrease', 'decreased', 'decreasing', 'dropped', 'drop', 'declined', 'decline', 'lower', 'below', 'slipped', 'slid', 'less', 'fewer', 'shrank', 'behind', 'lost', 'worse', 'off']);
+
+/** Every string in a draft, with where it sits (for error messages). */
+export function draftStrings(draft) {
+  const out = [];
+  const push = (where, text) => { if (typeof text === 'string') out.push({ where, text }); };
+  push('subject', draft.subject);
+  push('headline', draft.headline);
+  (draft.watch ?? []).forEach((w, i) => { push(`watch[${i}].sentence`, w.sentence); push(`watch[${i}].action`, w.action); });
+  (draft.sections ?? []).forEach((s, i) => (s.sentences ?? []).forEach((t, j) => push(`${s.heading ?? 'section ' + i}[${j}]`, t)));
+  return out;
+}
+
+/** The literal text of a sentence with citations and allowed names blanked out (same length, so offsets hold). */
+function literalText(text, allowed) {
+  let t = text.replace(REF, m => ' '.repeat(m.length));
+  for (const phrase of allowed) {
+    if (!phrase) continue;
+    let i = t.toLowerCase().indexOf(phrase.toLowerCase());
+    while (i >= 0) {
+      t = t.slice(0, i) + ' '.repeat(phrase.length) + t.slice(i + phrase.length);
+      i = t.toLowerCase().indexOf(phrase.toLowerCase(), i + phrase.length);
+    }
+  }
+  return t;
+}
+
+const words = s => s.toLowerCase().match(/[a-z]+/g) ?? [];
+
+/** Which way a sentence says a cited change went: 'up', 'down' or null (it makes no claim). */
+export function claimedDirection(text, refIndex, refLength) {
+  const masked = text.replace(REF, m => ' '.repeat(m.length)); // fact ids contain dots; keep them out of clause breaks
+  const clauseStart = Math.max(masked.lastIndexOf('.', refIndex), masked.lastIndexOf(';', refIndex), masked.lastIndexOf(',', refIndex), -1) + 1;
+  const after = words(masked.slice(refIndex + refLength).split(/[.;,]/)[0]).slice(0, 3);
+  for (const w of after) {
+    if (UP.has(w)) return 'up';
+    if (DOWN.has(w)) return 'down';
+  }
+  const before = words(masked.slice(clauseStart, refIndex)).slice(-6).reverse();
+  for (const w of before) {
+    if (UP.has(w)) return 'up';
+    if (DOWN.has(w)) return 'down';
+  }
+  return null;
+}
+
+/**
+ * @param {object} draft      {subject, headline, watch: [{anomaly_id, sentence, action}], sections: [{heading, sentences}]}
+ * @param {object} table      the output of buildFacts(): {facts, anomalies}
+ * @returns {{ok: boolean, violations: object[], cited: string[]}}
+ */
+export function checkDraft(draft, table) {
+  const byId = new Map(table.facts.map(f => [f.id, f]));
+  const names = table.facts.filter(f => f.unit === 'text').map(f => String(f.value)).sort((a, b) => b.length - a.length);
+  const allowed = [...names, ...METHOD_PHRASES];
+  const violations = [];
+  const cited = new Set();
+
+  for (const { where, text } of draftStrings(draft)) {
+    for (const m of text.matchAll(REF)) {
+      const fact = byId.get(m[1]);
+      if (!fact) { violations.push({ kind: 'unknown_fact', where, found: m[0], detail: `there is no fact with id ${m[1]}` }); continue; }
+      cited.add(fact.id);
+      if (fact.unit === 'pct_change' && fact.value !== 0) {
+        const said = claimedDirection(text, m.index, m[0].length);
+        const is = fact.value > 0 ? 'up' : 'down';
+        if (said && said !== is) violations.push({ kind: 'wrong_direction', where, found: m[0], detail: `the sentence says ${said}, but ${fact.id} went ${is}` });
+      }
+    }
+    const lit = literalText(text, allowed);
+    for (const m of lit.matchAll(DIGIT_RE)) violations.push({ kind: 'typed_number', where, found: m[0].trim(), detail: 'a number written in the text instead of cited from the facts table' });
+    for (const m of lit.matchAll(NUMBER_WORD_RE)) violations.push({ kind: 'typed_number', where, found: m[0], detail: 'a quantity written in words instead of cited from the facts table' });
+  }
+
+  const anomalyIds = new Set(table.anomalies.map(a => a.id));
+  const watched = new Map((draft.watch ?? []).map(w => [w.anomaly_id, w]));
+  for (const w of draft.watch ?? []) {
+    if (!anomalyIds.has(w.anomaly_id)) violations.push({ kind: 'unknown_anomaly', where: 'watch', found: w.anomaly_id, detail: 'not one of this week\'s flagged anomalies' });
+  }
+  for (const a of table.anomalies) {
+    const w = watched.get(a.id);
+    if (!w) { violations.push({ kind: 'missed_anomaly', where: 'watch', found: a.id, detail: `flagged this week (${a.title}) but not in the brief` }); continue; }
+    const refs = [...`${w.sentence} ${w.action}`.matchAll(REF)].map(m => m[1]);
+    if (!refs.some(id => a.facts.includes(id))) violations.push({ kind: 'uncited_anomaly', where: 'watch', found: a.id, detail: `cite at least one of: ${a.facts.join(', ')}` });
+  }
+
+  return { ok: violations.length === 0, violations, cited: [...cited] };
+}
+
+/** One line per violation, for the retry prompt and the run log. */
+export function describeViolations(violations) {
+  return violations.map(v => `- ${v.where}: "${v.found}" (${v.kind}): ${v.detail}`).join('\n');
+}

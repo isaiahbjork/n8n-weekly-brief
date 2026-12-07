@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Maya",
+    "role": "Owner",
+    "email": "maya@hearthwood.example",
+    "timezone": "America/New_York"
+  },
+  {
+    "name": "Theo",
+    "role": "Bookkeeper",
+    "email": "theo@hearthwood.example",
+    "timezone": "America/Phoenix"
+  },
+  {
+    "name": "Ines",
+    "role": "Partner (London)",
+    "email": "ines@hearthwood.example",
+    "timezone": "Europe/London"
+  }
+]

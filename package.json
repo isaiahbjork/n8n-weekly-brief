@@ -1,0 +1,19 @@
+{
+  "name": "n8n-weekly-brief",
+  "version": "1.0.0",
+  "description": "A Monday business brief written by Claude in n8n, where every number comes from a facts table and a checker rejects any it cannot trace.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/",
+    "sample-data": "node scripts/make-sample-data.mjs",
+    "standins": "node standins/server.mjs",
+    "build": "node scripts/build-workflow.mjs",
+    "provision": "node scripts/provision.mjs",
+    "weeks": "node scripts/run-weeks.mjs",
+    "export": "node scripts/export-executions.mjs",
+    "eval": "node scripts/eval.mjs"
+  }
+}

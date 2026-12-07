@@ -1,0 +1,534 @@
+{
+ "results": [
+  {
+   "id": "18273641001",
+   "createdAt": "2026-08-11T14:00:00.000Z",
+   "updatedAt": "2026-09-08T18:52:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Laurel Park Cafe: house espresso",
+    "amount": "7800",
+    "pipeline": "default",
+    "dealstage": "closedwon",
+    "closedate": "2026-09-08T18:52:00.000Z",
+    "hs_object_id": "18273641001",
+    "createdate": "2026-08-11T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-09-08T18:52:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedwon",
+      "timestamp": "2026-09-08T18:52:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "contractsent",
+      "timestamp": "2026-08-28T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-08-21T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-08-14T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-08-11T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641002",
+   "createdAt": "2026-08-18T14:00:00.000Z",
+   "updatedAt": "2026-09-15T17:39:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Mountain Air Bakery: drip and retail shelf",
+    "amount": "5400",
+    "pipeline": "default",
+    "dealstage": "closedlost",
+    "closedate": "2026-09-15T17:39:00.000Z",
+    "hs_object_id": "18273641002",
+    "createdate": "2026-08-18T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-09-15T17:39:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedlost",
+      "timestamp": "2026-09-15T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-09-03T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-08-25T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-08-18T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641003",
+   "createdAt": "2026-08-24T14:00:00.000Z",
+   "updatedAt": "2026-10-02T18:52:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Pisgah Outfitters: office coffee",
+    "amount": "3600",
+    "pipeline": "default",
+    "dealstage": "closedwon",
+    "closedate": "2026-10-02T18:52:00.000Z",
+    "hs_object_id": "18273641003",
+    "createdate": "2026-08-24T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-10-02T18:52:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedwon",
+      "timestamp": "2026-10-02T18:52:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "contractsent",
+      "timestamp": "2026-09-22T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-09-10T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-09-01T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-08-24T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641004",
+   "createdAt": "2026-09-02T14:00:00.000Z",
+   "updatedAt": "2026-09-18T16:26:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "French Broad Yoga: retail bags",
+    "amount": "2100",
+    "pipeline": "default",
+    "dealstage": "closedlost",
+    "closedate": "2026-09-18T16:26:00.000Z",
+    "hs_object_id": "18273641004",
+    "createdate": "2026-09-02T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-09-18T16:26:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedlost",
+      "timestamp": "2026-09-18T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-09-09T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-09-02T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641005",
+   "createdAt": "2026-09-08T14:00:00.000Z",
+   "updatedAt": "2026-10-20T18:52:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Riverside Hotel: breakfast service",
+    "amount": "16800",
+    "pipeline": "default",
+    "dealstage": "closedwon",
+    "closedate": "2026-10-20T18:52:00.000Z",
+    "hs_object_id": "18273641005",
+    "createdate": "2026-09-08T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-10-20T18:52:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedwon",
+      "timestamp": "2026-10-20T18:52:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "contractsent",
+      "timestamp": "2026-10-05T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-09-24T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-09-14T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-09-08T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641006",
+   "createdAt": "2026-09-16T14:00:00.000Z",
+   "updatedAt": "2026-10-26T18:52:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Weaverville Diner: house blend",
+    "amount": "6000",
+    "pipeline": "default",
+    "dealstage": "closedlost",
+    "closedate": "2026-10-26T18:52:00.000Z",
+    "hs_object_id": "18273641006",
+    "createdate": "2026-09-16T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-10-26T18:52:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedlost",
+      "timestamp": "2026-10-26T18:52:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "contractsent",
+      "timestamp": "2026-10-12T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-10-01T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-09-23T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-09-16T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641007",
+   "createdAt": "2026-09-21T14:00:00.000Z",
+   "updatedAt": "2026-10-13T17:39:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Blue Ridge Food Co-op: house blend in every store",
+    "amount": "14400",
+    "pipeline": "default",
+    "dealstage": "contractsent",
+    "closedate": null,
+    "hs_object_id": "18273641007",
+    "createdate": "2026-09-21T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-10-13T17:39:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "contractsent",
+      "timestamp": "2026-10-13T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-10-02T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-09-25T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-09-21T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641008",
+   "createdAt": "2026-09-29T14:00:00.000Z",
+   "updatedAt": "2026-11-05T19:52:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Black Mountain Books: cafe counter",
+    "amount": "4200",
+    "pipeline": "default",
+    "dealstage": "closedwon",
+    "closedate": "2026-11-05T19:52:00.000Z",
+    "hs_object_id": "18273641008",
+    "createdate": "2026-09-29T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-11-05T19:52:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedwon",
+      "timestamp": "2026-11-05T19:52:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "contractsent",
+      "timestamp": "2026-10-27T17:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-10-16T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-10-06T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-09-29T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641009",
+   "createdAt": "2026-10-07T14:00:00.000Z",
+   "updatedAt": "2026-11-19T19:52:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Haywood Road Market: grab-and-go",
+    "amount": "3000",
+    "pipeline": "default",
+    "dealstage": "closedwon",
+    "closedate": "2026-11-19T19:52:00.000Z",
+    "hs_object_id": "18273641009",
+    "createdate": "2026-10-07T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-11-19T19:52:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "closedwon",
+      "timestamp": "2026-11-19T19:52:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "contractsent",
+      "timestamp": "2026-11-06T18:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-10-27T16:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-10-15T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-10-07T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641010",
+   "createdAt": "2026-10-19T14:00:00.000Z",
+   "updatedAt": "2026-11-16T18:39:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Grove Arcade Kiosk: espresso and retail",
+    "amount": "9600",
+    "pipeline": "default",
+    "dealstage": "contractsent",
+    "closedate": null,
+    "hs_object_id": "18273641010",
+    "createdate": "2026-10-19T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-11-16T18:39:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "contractsent",
+      "timestamp": "2026-11-16T18:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-11-04T17:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-10-26T15:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-10-19T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641011",
+   "createdAt": "2026-10-28T14:00:00.000Z",
+   "updatedAt": "2026-11-24T18:39:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Sunny Point Kitchen: brunch coffee",
+    "amount": "7200",
+    "pipeline": "default",
+    "dealstage": "contractsent",
+    "closedate": null,
+    "hs_object_id": "18273641011",
+    "createdate": "2026-10-28T14:00:00.000Z",
+    "hs_lastmodifieddate": "2026-11-24T18:39:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "contractsent",
+      "timestamp": "2026-11-24T18:39:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-11-12T17:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-11-03T16:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-10-28T14:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641012",
+   "createdAt": "2026-11-09T15:00:00.000Z",
+   "updatedAt": "2026-11-23T17:26:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Asheville Climbing Gym: lobby bar",
+    "amount": "2400",
+    "pipeline": "default",
+    "dealstage": "presentationscheduled",
+    "closedate": null,
+    "hs_object_id": "18273641012",
+    "createdate": "2026-11-09T15:00:00.000Z",
+    "hs_lastmodifieddate": "2026-11-23T17:26:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "presentationscheduled",
+      "timestamp": "2026-11-23T17:26:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-11-13T16:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-11-09T15:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "18273641013",
+   "createdAt": "2026-11-17T15:00:00.000Z",
+   "updatedAt": "2026-11-24T16:13:00.000Z",
+   "archived": false,
+   "properties": {
+    "dealname": "Montford Inn: guest rooms",
+    "amount": "3300",
+    "pipeline": "default",
+    "dealstage": "qualifiedtobuy",
+    "closedate": null,
+    "hs_object_id": "18273641013",
+    "createdate": "2026-11-17T15:00:00.000Z",
+    "hs_lastmodifieddate": "2026-11-24T16:13:00.000Z"
+   },
+   "propertiesWithHistory": {
+    "dealstage": [
+     {
+      "value": "qualifiedtobuy",
+      "timestamp": "2026-11-24T16:13:00.000Z",
+      "sourceType": "CRM_UI"
+     },
+     {
+      "value": "appointmentscheduled",
+      "timestamp": "2026-11-17T15:00:00.000Z",
+      "sourceType": "CRM_UI"
+     }
+    ]
+   }
+  }
+ ]
+}

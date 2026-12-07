@@ -1,0 +1,26 @@
+[
+  {
+    "week": "2026-11-02",
+    "now": "2026-11-09T07:00:00.000Z",
+    "status": 200,
+    "ms": 1985,
+    "due": "Ines (Europe/London)",
+    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"ines@hearthwood.example\",\"timezone\":\"Europe/London\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T00:57:43.619Z\",\"from_archive\":false,\"id\":1,\"createdAt\":\"2026-12-07T00:57:43.625Z\",\"updatedAt\":\"2026-12-07T00:57:43.625Z\"}"
+  },
+  {
+    "week": "2026-11-02",
+    "now": "2026-11-09T12:00:00.000Z",
+    "status": 200,
+    "ms": 173,
+    "due": "Maya (America/New_York)",
+    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"maya@hearthwood.example\",\"timezone\":\"America/New_York\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T00:57:43.826Z\",\"from_archive\":true,\"id\":2,\"createdAt\":\"2026-12-07T00:57:43.831Z\",\"updatedAt\":\"2026-12-07T00:57:43.831Z\"}"
+  },
+  {
+    "week": "2026-11-02",
+    "now": "2026-11-09T14:00:00.000Z",
+    "status": 200,
+    "ms": 186,
+    "due": "Theo (America/Phoenix)",
+    "response": "{\"week_start\":\"2026-11-02\",\"email\":\"theo@hearthwood.example\",\"timezone\":\"America/Phoenix\",\"local_time\":\"2026-11-09 07:00\",\"sent_at\":\"2026-12-07T00:57:44.018Z\",\"from_archive\":true,\"id\":3,\"createdAt\":\"2026-12-07T00:57:44.022Z\",\"updatedAt\":\"2026-12-07T00:57:44.022Z\"}"
+  }
+]

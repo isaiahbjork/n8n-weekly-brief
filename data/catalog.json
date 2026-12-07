@@ -1,0 +1,292 @@
+{
+ "source": "Shopify Admin GraphQL, store hearthwood-coffee-demo.myshopify.com, read 2026-12-06 (products and variants only)",
+ "products": [
+  {
+   "handle": "ethiopia-guji-hambela",
+   "title": "Ethiopia Guji Hambela",
+   "product_type": "Single Origin",
+   "variants": [
+    {
+     "sku": "HW-ETH-12OZ-WH",
+     "title": "12 oz / Whole bean",
+     "price": "22.00"
+    },
+    {
+     "sku": "HW-ETH-12OZ-PO",
+     "title": "12 oz / Pour-over grind",
+     "price": "22.00"
+    },
+    {
+     "sku": "HW-ETH-12OZ-ES",
+     "title": "12 oz / Espresso grind",
+     "price": "22.00"
+    },
+    {
+     "sku": "HW-ETH-2LB-WH",
+     "title": "2 lb / Whole bean",
+     "price": "52.00"
+    },
+    {
+     "sku": "HW-ETH-2LB-PO",
+     "title": "2 lb / Pour-over grind",
+     "price": "52.00"
+    },
+    {
+     "sku": "HW-ETH-2LB-ES",
+     "title": "2 lb / Espresso grind",
+     "price": "52.00"
+    }
+   ]
+  },
+  {
+   "handle": "kenya-nyeri-gatomboya",
+   "title": "Kenya Nyeri Gatomboya AA",
+   "product_type": "Single Origin",
+   "variants": [
+    {
+     "sku": "HW-KEN-12OZ-WH",
+     "title": "12 oz / Whole bean",
+     "price": "24.00"
+    },
+    {
+     "sku": "HW-KEN-12OZ-PO",
+     "title": "12 oz / Pour-over grind",
+     "price": "24.00"
+    },
+    {
+     "sku": "HW-KEN-12OZ-ES",
+     "title": "12 oz / Espresso grind",
+     "price": "24.00"
+    },
+    {
+     "sku": "HW-KEN-2LB-WH",
+     "title": "2 lb / Whole bean",
+     "price": "56.00"
+    },
+    {
+     "sku": "HW-KEN-2LB-PO",
+     "title": "2 lb / Pour-over grind",
+     "price": "56.00"
+    },
+    {
+     "sku": "HW-KEN-2LB-ES",
+     "title": "2 lb / Espresso grind",
+     "price": "56.00"
+    }
+   ]
+  },
+  {
+   "handle": "colombia-huila-el-mirador",
+   "title": "Colombia Huila El Mirador",
+   "product_type": "Single Origin",
+   "variants": [
+    {
+     "sku": "HW-COL-12OZ-WH",
+     "title": "12 oz / Whole bean",
+     "price": "19.00"
+    },
+    {
+     "sku": "HW-COL-12OZ-PO",
+     "title": "12 oz / Pour-over grind",
+     "price": "19.00"
+    },
+    {
+     "sku": "HW-COL-12OZ-ES",
+     "title": "12 oz / Espresso grind",
+     "price": "19.00"
+    },
+    {
+     "sku": "HW-COL-2LB-WH",
+     "title": "2 lb / Whole bean",
+     "price": "44.00"
+    },
+    {
+     "sku": "HW-COL-2LB-PO",
+     "title": "2 lb / Pour-over grind",
+     "price": "44.00"
+    },
+    {
+     "sku": "HW-COL-2LB-ES",
+     "title": "2 lb / Espresso grind",
+     "price": "44.00"
+    }
+   ]
+  },
+  {
+   "handle": "guatemala-huehuetenango",
+   "title": "Guatemala Huehuetenango La Libertad",
+   "product_type": "Single Origin",
+   "variants": [
+    {
+     "sku": "HW-GUA-12OZ-WH",
+     "title": "12 oz / Whole bean",
+     "price": "18.00"
+    },
+    {
+     "sku": "HW-GUA-12OZ-PO",
+     "title": "12 oz / Pour-over grind",
+     "price": "18.00"
+    },
+    {
+     "sku": "HW-GUA-12OZ-ES",
+     "title": "12 oz / Espresso grind",
+     "price": "18.00"
+    },
+    {
+     "sku": "HW-GUA-2LB-WH",
+     "title": "2 lb / Whole bean",
+     "price": "42.00"
+    },
+    {
+     "sku": "HW-GUA-2LB-PO",
+     "title": "2 lb / Pour-over grind",
+     "price": "42.00"
+    },
+    {
+     "sku": "HW-GUA-2LB-ES",
+     "title": "2 lb / Espresso grind",
+     "price": "42.00"
+    }
+   ]
+  },
+  {
+   "handle": "hearthside-house-blend",
+   "title": "Hearthside House Blend",
+   "product_type": "Blend",
+   "variants": [
+    {
+     "sku": "HW-HEA-12OZ-WH",
+     "title": "12 oz / Whole bean",
+     "price": "17.00"
+    },
+    {
+     "sku": "HW-HEA-12OZ-PO",
+     "title": "12 oz / Pour-over grind",
+     "price": "17.00"
+    },
+    {
+     "sku": "HW-HEA-12OZ-ES",
+     "title": "12 oz / Espresso grind",
+     "price": "17.00"
+    },
+    {
+     "sku": "HW-HEA-2LB-WH",
+     "title": "2 lb / Whole bean",
+     "price": "38.00"
+    },
+    {
+     "sku": "HW-HEA-2LB-PO",
+     "title": "2 lb / Pour-over grind",
+     "price": "38.00"
+    },
+    {
+     "sku": "HW-HEA-2LB-ES",
+     "title": "2 lb / Espresso grind",
+     "price": "38.00"
+    }
+   ]
+  },
+  {
+   "handle": "pour-over-kit",
+   "title": "The Pour-Over Kit",
+   "product_type": "Brew Gear",
+   "variants": [
+    {
+     "sku": "HW-KIT-ETH",
+     "title": "Ethiopia Guji Hambela",
+     "price": "64.00"
+    },
+    {
+     "sku": "HW-KIT-KEN",
+     "title": "Kenya Nyeri Gatomboya AA",
+     "price": "64.00"
+    },
+    {
+     "sku": "HW-KIT-COL",
+     "title": "Colombia Huila El Mirador",
+     "price": "64.00"
+    },
+    {
+     "sku": "HW-KIT-GUA",
+     "title": "Guatemala Huehuetenango La Libertad",
+     "price": "64.00"
+    },
+    {
+     "sku": "HW-KIT-HEA",
+     "title": "Hearthside House Blend",
+     "price": "64.00"
+    }
+   ]
+  },
+  {
+   "handle": "tasting-flight",
+   "title": "The Tasting Flight",
+   "product_type": "Sampler",
+   "variants": [
+    {
+     "sku": "HW-FLIGHT-WH",
+     "title": "Whole bean",
+     "price": "24.00"
+    },
+    {
+     "sku": "HW-FLIGHT-PO",
+     "title": "Pour-over grind",
+     "price": "24.00"
+    },
+    {
+     "sku": "HW-FLIGHT-ES",
+     "title": "Espresso grind",
+     "price": "24.00"
+    }
+   ]
+  },
+  {
+   "handle": "hand-burr-grinder",
+   "title": "Hand Burr Grinder",
+   "product_type": "Brew Gear",
+   "variants": [
+    {
+     "sku": "HW-GRINDER",
+     "title": "Default Title",
+     "price": "65.00"
+    }
+   ]
+  },
+  {
+   "handle": "cone-filters",
+   "title": "Unbleached Cone Filters, 100",
+   "product_type": "Brew Gear",
+   "variants": [
+    {
+     "sku": "HW-FILTERS",
+     "title": "Default Title",
+     "price": "8.00"
+    }
+   ]
+  },
+  {
+   "handle": "stoneware-mug",
+   "title": "Fern Hill Stoneware Mug",
+   "product_type": "Brew Gear",
+   "variants": [
+    {
+     "sku": "HW-MUG",
+     "title": "Default Title",
+     "price": "22.00"
+    }
+   ]
+  },
+  {
+   "handle": "roasters-choice-sample",
+   "title": "Roaster's Choice, 2 oz",
+   "product_type": "Gift",
+   "variants": [
+    {
+     "sku": "HW-GIFT-2OZ",
+     "title": "Default Title",
+     "price": "0.00"
+    }
+   ]
+  }
+ ]
+}
