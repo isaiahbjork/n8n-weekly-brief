@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 const n8n = await n8nClient();
 const wf = (await n8n.api('GET', '/workflows')).find(w => w.name === 'Hearthwood · Weekly brief');
 const runs = JSON.parse(fs.readFileSync(path.join(root, 'executions', 'executions.json'), 'utf8'));
-const retried = runs.find(r => r.week_start === '2026-10-05' && r.brief); // the first draft said "more than doubled"
+const retried = runs.find(r => r.week_start === '2026-09-14' && r.brief); // the first draft typed "Two deals were lost"
 const archive = await n8n.tableByName('weekly_briefs');
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });

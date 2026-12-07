@@ -148,8 +148,8 @@ footer .sig{width:150px}
 </div>
 
 <p class="label">In n8n</p>
-<div class="shot"><img src="img/execution-retry.png" alt="The n8n execution for the week of Oct 5: the first draft fails the number check, the loop runs Prompt and Claude again, and the second draft passes" loading="lazy"></div>
-<p class="cap">The run for the week of Oct 5 in n8n 3.4.4: the first draft's subject said new subscriptions "more than doubled", a quantity no fact backs, so the checker sent it back once and the second draft passed. 28 nodes; the logic in the Code nodes is <code>src/*.js</code>, inlined by the build script and unit-tested outside n8n.</p>
+<div class="shot"><img src="img/execution-retry.png" alt="The n8n execution for the week of Sep 14: the first draft fails the number check, the loop runs Prompt and Claude again, and the second draft passes" loading="lazy"></div>
+<p class="cap">The run for the week of Sep 14 in n8n 3.4.4: the first draft wrote "Two deals were lost", a count typed instead of cited, so the checker sent it back once; the second draft cites <code>{deals.lost.count}</code> and passed. 28 nodes; the logic in the Code nodes is <code>src/*.js</code>, inlined by the build script and unit-tested outside n8n.</p>
 <div class="two">
 <div><div class="shot"><img src="img/mailpit.png" alt="The refund-spike brief in the Mailpit inbox" loading="lazy"></div><p class="cap">The refund-spike week as Maya received it (real SMTP to a local catcher).</p></div>
 <div><div class="shot"><img src="img/slack.png" alt="The Slack-shaped channel stand-in with the weekly posts" loading="lazy"></div><p class="cap">The same brief, short form, in a Slack-shaped stand-in channel.</p></div>
@@ -215,6 +215,7 @@ function render() {
       steps.map(s => '<div><span>' + esc(s.n) + '</span><span class="n">' + s.ms + ' ms</span><span class="bar" style="width:' + Math.max(0.3, s.ms / max * 100) + '%"></span></div>').join('') + '</div>';
   }
 }
+addEventListener('hashchange', () => { const i = W.findIndex(w => w.week === location.hash.slice(1)); if (i >= 0 && i !== cur) { cur = i; render(); } });
 render();
 </script></body></html>
 `;
